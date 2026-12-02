@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://fdgsky.github.io/rappi-drivers-web/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://fdgsky.github.io/rappi-drivers-web/</loc><priority>1.0</priority></url>
+  <url><loc>https://fdgsky.github.io/rappi-drivers-web/privacidad.html</loc><priority>0.5</priority></url>
+  <url><loc>https://fdgsky.github.io/rappi-drivers-web/eliminar-datos.html</loc><priority>0.5</priority></url>
 </urlset>
