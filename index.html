@@ -649,29 +649,66 @@
       clip-path: inset(0 100% 0 0);
     }
 
-    .moto-bg-text {
+    .moto-reveal-brand {
       position: absolute;
       inset: 0;
+      z-index: 3;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-display);
-      font-size: clamp(1.3rem, 5.2vw, 3rem);
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(184, 235, 114, 0.1);
-      z-index: 1;
-      white-space: nowrap;
+      gap: 4px;
+      padding: 0 18px 18px;
       pointer-events: none;
-      transition: opacity 0.45s ease;
+      clip-path: inset(0 100% 0 0);
+      will-change: clip-path;
+    }
+
+    .moto-reveal-title {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 12px;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 6.2vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--rd-forest);
+    }
+
+    .moto-reveal-title .rd-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rd-lime), var(--rd-yellow));
+      border: 1.5px solid var(--rd-forest);
+      align-self: center;
+      flex-shrink: 0;
+    }
+
+    .moto-reveal-title .serif-city {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+      color: var(--rd-forest-3);
+    }
+
+    .moto-reveal-sub {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rd-muted);
     }
 
     .moto-actor {
       position: absolute;
-      bottom: 18px;
+      bottom: 16px;
       left: 0;
-      width: 170px;
+      width: 165px;
       z-index: 5;
       transform: translate3d(-240px, 0, 0);
       will-change: transform;
@@ -2317,10 +2354,11 @@
       .hero-strip-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
       .hero-mini-cards { max-width: 720px; flex: 1; }
       .hero-mini-card { height: 116px; }
-      .moto-transition { height: 215px; }
-      .moto-actor { width: 265px; bottom: 22px; }
-      .moto-road, .moto-road-light { bottom: 32px; }
+      .moto-transition { height: 176px; }
+      .moto-actor { width: 255px; bottom: 18px; }
+      .moto-road, .moto-road-light { bottom: 26px; }
       .section { padding: 82px 0; }
+      #servicios.section { padding-top: 44px; }
       .services-layout { grid-template-columns: 5fr 7fr; gap: 26px; align-items: stretch; }
       .svc-visual { height: 275px; }
       .partners-pay-grid { grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: stretch; }
@@ -2495,12 +2533,22 @@
          SCROLL-DRIVEN MOTORCYCLE WIPE TRANSITION (PORTADA -> SERVICIOS)
          ============================================================ -->
     <div id="moto-transition" class="moto-transition" aria-hidden="true">
-      <div class="moto-bg-text">RAPPI DRIVERS · BARINAS</div>
       <div class="moto-road"></div>
 
       <div id="moto-curtain" class="moto-wipe-curtain">
         <div class="moto-wipe-edge"></div>
       </div>
+
+      <!-- Brand Wordmark Painted / Revealed Behind the Motorcycle -->
+      <div id="moto-reveal-brand" class="moto-reveal-brand">
+        <div class="moto-reveal-title">
+          <span>RAPPI DRIVERS</span>
+          <span class="rd-dot"></span>
+          <span class="serif-city">Barinas</span>
+        </div>
+        <span class="moto-reveal-sub">Logística Integral · Venezuela</span>
+      </div>
+
       <div id="moto-road-light" class="moto-road-light"></div>
 
       <div id="moto-actor" class="moto-actor">
@@ -3504,7 +3552,7 @@
     const heroSection = document.getElementById('portada');
     const heroBg = document.getElementById('hero-bg-photo');
     const motoStage = document.getElementById('moto-transition');
-    const motoBgText = motoStage.querySelector('.moto-bg-text');
+    const motoRevealBrand = document.getElementById('moto-reveal-brand');
     const motoActor = document.getElementById('moto-actor');
     const motoCurtain = document.getElementById('moto-curtain');
     const motoRoadLight = document.getElementById('moto-road-light');
@@ -3522,10 +3570,6 @@
 
     function easeInOutQuart(t) {
       return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
-    }
-
-    function easeOutCubic(t) {
-      return 1 - Math.pow(1 - t, 3);
     }
 
     function renderMotoFrame(p, vel = 0) {
@@ -3551,13 +3595,12 @@
       const curtainShiftPx = Math.min(0, wipeEdgeX - curtainWidth * 0.96);
       motoCurtain.style.transform = `translate3d(${curtainShiftPx}px, 0, 0)`;
 
-      // Sync road dash color transition smoothly
+      // Reveal both the road dash AND the bold "RAPPI DRIVERS • Barinas" wordmark right behind the bike!
       const revealRight = Math.max(0, Math.min(100, 100 - (wipeEdgeX / vw) * 100));
-      motoRoadLight.style.clipPath = `inset(0 ${revealRight}% 0 0)`;
-
-      // Subtle fade on dark background label as bike sweeps through
-      if (motoBgText) {
-        motoBgText.style.opacity = String(Math.max(0, 1 - p * 1.8));
+      const clipVal = `inset(0 ${revealRight}% 0 0)`;
+      motoRoadLight.style.clipPath = clipVal;
+      if (motoRevealBrand) {
+        motoRevealBrand.style.clipPath = clipVal;
       }
     }
 
@@ -3606,7 +3649,7 @@
       isHeroGliding = true;
       const startY = window.scrollY;
       // Land cleanly so the motorcycle corridor sweeps in full view and flows right into Servicios
-      const targetY = Math.max(0, servicesSection.offsetTop - 72);
+      const targetY = Math.max(0, motoStage.offsetTop - 74);
       const dist = targetY - startY;
       const glideDuration = 980;
       const t0 = performance.now();
