@@ -1561,8 +1561,594 @@
     .reg-perk > div span { display: block; font-size: 12px; color: rgba(255, 253, 247, 0.74); margin-top: 2px; }
 
     /* ============================================================
-       SECTION 6: CHANNELS, DINODRIVERS & FAQ
+       SECTION 6: INTERACTIVE SOCIAL MEDIA POSTS, STORIES & CHANNELS
        ============================================================ */
+    .social-hub-head {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .social-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .s-filter-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--rd-paper);
+      border: 1px solid var(--rd-border);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--rd-muted);
+      transition: all 0.2s ease;
+    }
+
+    .s-filter-btn:hover { border-color: var(--rd-forest); color: var(--rd-forest); }
+    .s-filter-btn.active {
+      background: var(--rd-forest);
+      border-color: var(--rd-forest);
+      color: var(--rd-lime);
+      box-shadow: 0 10px 22px -12px rgba(2, 30, 8, 0.55);
+    }
+
+    /* Interactive Instagram-Style Stories Ring Strip */
+    .stories-strip {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .stories-strip::-webkit-scrollbar { display: none; }
+
+    .story-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+      width: 78px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .story-btn:hover { transform: translateY(-3px); }
+
+    .story-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--rd-lime) 0%, var(--rd-yellow) 55%, #198754 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px -10px rgba(2, 30, 8, 0.35);
+    }
+
+    .story-btn.seen .story-ring {
+      background: var(--rd-border);
+      box-shadow: none;
+    }
+
+    .story-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2.5px solid var(--rd-cream);
+      overflow: hidden;
+      background: var(--rd-forest);
+    }
+
+    .story-ring-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .story-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rd-forest);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 78px;
+    }
+
+    /* Interactive Social Posts Grid */
+    .social-posts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .sp-card {
+      background: var(--rd-paper);
+      border: 1px solid var(--rd-border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 38px -24px rgba(2, 30, 8, 0.2);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .sp-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(2, 30, 8, 0.3);
+      box-shadow: 0 26px 48px -24px rgba(2, 30, 8, 0.28);
+    }
+
+    .sp-head {
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sp-author {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .sp-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--rd-lime);
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+
+    .sp-handle-wrap { min-width: 0; }
+    .sp-handle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--rd-forest);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sp-verified {
+      width: 14px;
+      height: 14px;
+      color: #168A3E;
+      flex-shrink: 0;
+    }
+
+    .sp-loc {
+      font-size: 10.5px;
+      color: var(--rd-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sp-platform-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--rd-stone);
+      color: var(--rd-forest);
+      flex-shrink: 0;
+    }
+    .sp-platform-tag.ig { background: #FCEBF3; color: #A61C5B; }
+    .sp-platform-tag.tt { background: #0B1910; color: var(--rd-lime); }
+    .sp-platform-tag.yt { background: #FDECEB; color: #B91C1C; }
+    .sp-platform-tag.dd { background: #E7F7E9; color: #0F6B28; }
+
+    .sp-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--rd-forest);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sp-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sp-media.portrait-app img {
+      object-position: center 14%;
+    }
+
+    .sp-card:hover .sp-media img { transform: scale(1.04); }
+
+    .sp-media-badge {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(2, 30, 8, 0.78);
+      border: 1px solid rgba(184, 235, 114, 0.38);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sp-heart-burst {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .sp-heart-burst.pop {
+      animation: heartBurst 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .sp-heart-burst svg {
+      width: 76px;
+      height: 76px;
+      color: var(--rd-lime);
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    @keyframes heartBurst {
+      0% { opacity: 0; transform: scale(0.35); }
+      35% { opacity: 1; transform: scale(1.18); }
+      65% { opacity: 1; transform: scale(0.96); }
+      100% { opacity: 0; transform: scale(1.3); }
+    }
+
+    .sp-actions {
+      padding: 11px 14px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sp-action-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sp-ico-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--rd-forest);
+      transition: background 0.18s ease, transform 0.18s ease, color 0.18s ease;
+    }
+
+    .sp-ico-btn:hover { background: var(--rd-stone); transform: scale(1.08); }
+    .sp-ico-btn svg { width: 19px; height: 19px; }
+    .sp-ico-btn.liked { color: #E11D48; }
+    .sp-ico-btn.liked svg { fill: #E11D48; }
+    .sp-ico-btn.saved { color: var(--rd-forest); }
+    .sp-ico-btn.saved svg { fill: var(--rd-forest); }
+
+    .sp-body {
+      padding: 4px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .sp-caption {
+      font-size: 13px;
+      color: var(--rd-body);
+      line-height: 1.5;
+    }
+
+    .sp-caption strong { color: var(--rd-forest); font-weight: 800; }
+    .sp-tags { color: var(--rd-forest-3); font-weight: 700; font-size: 12px; margin-top: 4px; }
+
+    .sp-footer-cta {
+      padding-top: 10px;
+      border-top: 1px solid var(--rd-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sp-page-act {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--rd-stone);
+      color: var(--rd-forest);
+      font-size: 11.5px;
+      font-weight: 800;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .sp-page-act:hover { background: var(--rd-forest); color: var(--rd-lime); }
+
+    .sp-ext-link {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--rd-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sp-ext-link:hover { color: var(--rd-forest); text-decoration: underline; }
+
+    /* Story Viewer Modal */
+    .story-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(2, 16, 5, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .story-modal-bg.open { display: flex; }
+
+    .story-phone {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      height: min(680px, 88vh);
+      border-radius: 28px;
+      overflow: hidden;
+      background: #041308;
+      border: 1.5px solid rgba(184, 235, 114, 0.35);
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .story-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .story-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2, 20, 6, 0.78) 0%, rgba(2, 20, 6, 0.14) 35%, rgba(2, 20, 6, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .story-top {
+      position: relative;
+      z-index: 4;
+      padding: 14px 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-bars {
+      display: grid;
+      gap: 5px;
+    }
+
+    .story-bar-track {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+    }
+
+    .story-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rd-lime), var(--rd-yellow));
+    }
+
+    .story-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+    }
+
+    .story-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-tap-zones {
+      position: absolute;
+      inset: 76px 0 130px;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .story-bottom {
+      position: relative;
+      z-index: 4;
+      padding: 18px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .story-bottom h4 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .story-bottom p {
+      font-size: 13.5px;
+      color: rgba(255, 253, 247, 0.88);
+      line-height: 1.48;
+    }
+
+    /* Post Lightbox Modal */
+    .post-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 215;
+      background: rgba(2, 20, 6, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .post-modal-bg.open { display: flex; }
+
+    .post-modal-box {
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      background: var(--rd-paper);
+      color: var(--rd-forest);
+      border-radius: 26px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    .post-modal-img-wrap {
+      background: var(--rd-forest);
+      max-height: 300px;
+      overflow: hidden;
+    }
+
+    .post-modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .post-modal-content {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      max-height: 54vh;
+    }
+
+    .quick-reacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-react-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--rd-stone);
+      border: 1px solid var(--rd-border);
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+    .quick-react-chip:hover { background: var(--rd-forest); color: var(--rd-lime); border-color: var(--rd-forest); }
+
+    .pm-comments {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .pm-comment-item {
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--rd-stone);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .pm-reply-form {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .pm-reply-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--rd-border);
+      background: #FFFFFF;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .pm-reply-input:focus { border-color: var(--rd-forest); }
+
+    /* Floating Toast */
+    .social-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translate(-50%, 20px);
+      z-index: 250;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--rd-forest);
+      color: var(--rd-lime);
+      border: 1px solid rgba(184, 235, 114, 0.45);
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .social-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
     .channels-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 22px; }
     .channel-box {
       background: var(--rd-paper);
@@ -1709,6 +2295,7 @@
       .merchant-logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .payment-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+      .social-posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .store-row { grid-template-columns: auto auto; justify-content: start; }
       .reg-row-2 { grid-template-columns: 1fr 1fr; }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1738,6 +2325,11 @@
       .about-split { grid-template-columns: 5fr 7fr; gap: 56px; }
       .tl-thumb { width: 128px; height: 92px; }
       .pillars-grid { grid-template-columns: repeat(4, 1fr); }
+      .social-hub-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+      .social-posts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+      .post-modal-box { grid-template-columns: 1.05fr 1fr; }
+      .post-modal-img-wrap { max-height: 540px; }
+      .post-modal-content { max-height: 540px; padding: 24px; }
       .app-stage-grid { grid-template-columns: 1fr 1.15fr; gap: 40px; }
       .app-bg-scrim {
         background:
@@ -2582,14 +3174,31 @@
     </section>
 
     <!-- ============================================================
-         SECTION 6: CHANNELS, DINODRIVERS & FAQ
+         SECTION 6: INTERACTIVE SOCIAL POSTS, STORIES, CHANNELS & DINODRIVERS
          ============================================================ -->
     <section id="redes-oficiales" class="section">
       <div class="container">
-        <div class="reveal" style="max-width:600px">
-          <p class="eyebrow">Canales Oficiales</p>
-          <h2 class="section-title">Conecta con nuestra <span class="serif-accent">comunidad.</span></h2>
+        <div class="social-hub-head reveal">
+          <div style="max-width:560px">
+            <p class="eyebrow">Feed Social Interactivo</p>
+            <h2 class="section-title">Vive nuestra <span class="serif-accent">comunidad.</span></h2>
+            <p class="section-lead">Toca una historia, da doble toque para ♥, comenta o salta directo a nuestros servicios y redes oficiales.</p>
+          </div>
+
+          <div class="social-filter-bar" role="tablist" aria-label="Filtrar publicaciones por red">
+            <button type="button" data-sfilter="all" class="s-filter-btn active">Todos (6)</button>
+            <button type="button" data-sfilter="instagram" class="s-filter-btn">Instagram</button>
+            <button type="button" data-sfilter="tiktok" class="s-filter-btn">TikTok</button>
+            <button type="button" data-sfilter="youtube" class="s-filter-btn">YouTube</button>
+            <button type="button" data-sfilter="dinodrivers" class="s-filter-btn">DinoDrivers</button>
+          </div>
         </div>
+
+        <!-- Interactive Stories Ring Bar -->
+        <div id="stories-strip" class="stories-strip reveal" aria-label="Historias destacadas"></div>
+
+        <!-- Interactive Social Posts Feed Grid -->
+        <div id="social-posts-grid" class="social-posts-grid reveal"></div>
 
         <div class="channels-grid reveal">
           <div class="channel-box">
@@ -2796,6 +3405,89 @@
       <div id="legal-modal-body" class="legal-body"></div>
     </div>
   </div>
+
+  <!-- Story Viewer Modal -->
+  <div id="story-modal" class="story-modal-bg" role="dialog" aria-modal="true" aria-label="Historias Rappi Drivers">
+    <div class="story-phone">
+      <img id="story-bg-img" class="story-bg-img" src="" alt="" />
+      <div class="story-scrim" aria-hidden="true"></div>
+      <div class="story-top">
+        <div id="story-bars" class="story-bars"></div>
+        <div class="story-header-row">
+          <div style="display:flex;align-items:center;gap:9px">
+            <img id="story-avatar" src="" alt="" style="width:32px;height:32px;border-radius:50%;border:1.5px solid var(--rd-lime);background:#fff;object-fit:cover" />
+            <div>
+              <strong id="story-handle" style="display:block;font-family:var(--font-display);font-size:13px;line-height:1.1">@rappidrivers_ve</strong>
+              <span id="story-tag" style="font-size:10.5px;color:var(--rd-lime);font-weight:700">Barinas · Destacado</span>
+            </div>
+          </div>
+          <button id="story-close" type="button" class="story-close-btn" aria-label="Cerrar historia">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="story-tap-zones">
+        <button id="story-prev" type="button" aria-label="Historia anterior" style="width:100%;height:100%"></button>
+        <button id="story-next" type="button" aria-label="Siguiente historia" style="width:100%;height:100%"></button>
+      </div>
+
+      <div class="story-bottom">
+        <div>
+          <h4 id="story-title"></h4>
+          <p id="story-desc"></p>
+        </div>
+        <a id="story-cta" href="#descargar-app" class="btn btn-gradient btn-full">Ver ahora</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Lightbox Modal -->
+  <div id="post-modal" class="post-modal-bg" role="dialog" aria-modal="true" aria-label="Detalle de publicación">
+    <div class="post-modal-box">
+      <div class="post-modal-img-wrap">
+        <img id="pm-img" src="" alt="" />
+      </div>
+      <div class="post-modal-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--rd-border)">
+          <div style="display:flex;align-items:center;gap:9px">
+            <img id="pm-avatar" src="" alt="" class="sp-avatar" />
+            <div>
+              <strong id="pm-handle" style="display:block;font-family:var(--font-display);font-size:13.5px"></strong>
+              <span id="pm-loc" style="font-size:11px;color:var(--rd-muted);font-weight:600"></span>
+            </div>
+          </div>
+          <button id="pm-close" type="button" class="legal-close" aria-label="Cerrar publicación">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <p id="pm-caption" class="sp-caption"></p>
+        <p id="pm-tags" class="sp-tags"></p>
+
+        <div class="quick-reacts" aria-label="Reacciones rápidas">
+          <button type="button" class="quick-react-chip" data-qreact="🔥 ¡Me encanta!">+ 🔥 Genial</button>
+          <button type="button" class="quick-react-chip" data-qreact="🛵 ¡Quiero pedir hoy!">+ 🛵 Pedir hoy</button>
+          <button type="button" class="quick-react-chip" data-qreact="🏪 Quiero afiliar mi negocio">+ 🏪 Afiliar comercio</button>
+        </div>
+
+        <div id="pm-comments" class="pm-comments"></div>
+
+        <form id="pm-reply-form" class="pm-reply-form">
+          <input id="pm-reply-input" type="text" placeholder="Escribe un comentario o duda..." class="pm-reply-input" required />
+          <button type="submit" class="btn btn-dark" style="padding:10px 15px;font-size:12px">Enviar</button>
+        </form>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--rd-border);flex-wrap:wrap">
+          <button id="pm-page-btn" type="button" class="sp-page-act">Ir al servicio →</button>
+          <a id="pm-ext-link" href="https://www.instagram.com/rappidrivers_ve" target="_blank" rel="noopener noreferrer" class="btn btn-gradient" style="padding:8px 15px;font-size:12px">Abrir en red oficial ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast -->
+  <div id="social-toast" class="social-toast" role="status" aria-live="polite"></div>
 
   <!-- Floating WhatsApp -->
   <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20necesito%20ayuda." target="_blank" rel="noopener noreferrer" id="floating-wa" aria-label="WhatsApp Rappi Drivers" class="floating-wa">
@@ -3130,7 +3822,527 @@
     }));
     legalClose.addEventListener('click', closeLegal);
     legalBackdrop.addEventListener('click', (e) => { if (e.target === legalBackdrop) closeLegal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLegal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLegal(); closeStory(); closePostModal(); } });
+
+    // 9. Interactive Social Media Feed, Stories Viewer & Post Lightbox Engine
+    const rdAvatarSrc = document.querySelector('#brand-logo img').src;
+    const dinoAvatarSrc = document.querySelector('.dino-logo').src;
+    const heroPhotoSrc = document.getElementById('hero-bg-photo').src;
+
+    const socialToast = document.getElementById('social-toast');
+    let toastTimer = null;
+    function showToast(text) {
+      socialToast.textContent = text;
+      socialToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => socialToast.classList.remove('show'), 2200);
+    }
+
+    // Stories Data (reusing already-loaded page assets -> 0 extra bytes!)
+    const storiesData = [
+      {
+        id: 'mandadito',
+        label: 'Mandadito',
+        handle: '@rappidrivers_ve',
+        avatar: rdAvatarSrc,
+        tag: 'Barinas · En la App',
+        img: appScreens[3].img,
+        title: '¿Necesitas enviar o buscar algo urgente?',
+        desc: 'Con Mandadito marcas punto A y punto B en el mapa de Barinas, ves el costo antes de confirmar y despachamos al instante.',
+        ctaText: 'Ver Mandadito en la App →',
+        action: () => { closeStory(); renderPhones(3); document.getElementById('descargar-app').scrollIntoView({ behavior: 'smooth' }); }
+      },
+      {
+        id: 'flota',
+        label: 'Flota RD',
+        handle: '@rappidriversve',
+        avatar: rdAvatarSrc,
+        tag: 'TikTok · En Ruta',
+        img: heroPhotoSrc,
+        title: 'Cajas térmicas y drivers identificados',
+        desc: 'Cada pedido sale protegido y monitoreado por nuestro equipo real en Barinas. ¿Tienes moto o carro? Postúlate hoy.',
+        ctaText: 'Postularme como Conductor →',
+        action: () => { closeStory(); switchRegTab('conductor'); document.getElementById('registro').scrollIntoView({ behavior: 'smooth' }); }
+      },
+      {
+        id: 'comercios',
+        label: 'Aliados',
+        handle: '@rappidrivers_ve',
+        avatar: rdAvatarSrc,
+        tag: 'Comercios · Barinas',
+        img: servicesData.compras.photo,
+        title: 'Farmatodo, Garzón y tus favoritos',
+        desc: 'Explora comercios locales reales desde la app (incluso como invitado) o registra tu negocio en menos de 2 minutos.',
+        ctaText: 'Registrar mi Negocio →',
+        action: () => { closeStory(); switchRegTab('negocio'); document.getElementById('registro').scrollIntoView({ behavior: 'smooth' }); }
+      },
+      {
+        id: 'dinodrivers',
+        label: 'DinoDrivers',
+        handle: '@dinodriversapp',
+        avatar: dinoAvatarSrc,
+        tag: 'Aliado · Traslados',
+        img: servicesData.traslados.photo,
+        title: 'Traslados seguros desde las 5:00 a.m.',
+        desc: 'DinoDrivers está integrado directo en la categoría Traslados de nuestra app para moverte por Barinas y rutas interurbanas.',
+        ctaText: 'Abrir @dinodriversapp ↗',
+        href: 'https://www.instagram.com/dinodriversapp/'
+      },
+      {
+        id: 'nacional',
+        label: 'Envíos VE',
+        handle: '@rappidrivers',
+        avatar: rdAvatarSrc,
+        tag: 'Logística Nacional',
+        img: servicesData.envios.photo,
+        title: 'Paquetería desde Barinas a toda Venezuela',
+        desc: 'Documentos corporativos y paquetes de tiendas online con entregas verificadas y soporte directo por WhatsApp.',
+        ctaText: 'Cotizar un Envío →',
+        action: () => { closeStory(); switchRegTab('servicio'); document.getElementById('registro').scrollIntoView({ behavior: 'smooth' }); }
+      }
+    ];
+
+    // Interactive Social Posts Data
+    const socialPosts = [
+      {
+        id: 'post-mandadito',
+        platform: 'instagram',
+        badge: 'Instagram',
+        badgeClass: 'ig',
+        handle: '@rappidrivers_ve',
+        avatar: rdAvatarSrc,
+        loc: 'Barinas, Venezuela',
+        img: appScreens[3].img,
+        portraitApp: true,
+        mediaChip: '📍 Mandadito GPS',
+        caption: '¿Te faltó un medicamento, unas llaves o un paquete? Con <strong>Mandadito personalizado</strong> marcas recolección y entrega en el mapa y ves el costo antes de confirmar.',
+        tags: '#RappiDrivers #Barinas #Mandadito #DeliveryVenezuela',
+        pageActionLabel: 'Probar en la App →',
+        pageAction: () => { renderPhones(3); document.getElementById('descargar-app').scrollIntoView({ behavior: 'smooth' }); },
+        url: 'https://www.instagram.com/rappidrivers_ve'
+      },
+      {
+        id: 'post-flota-tiktok',
+        platform: 'tiktok',
+        badge: 'TikTok Reel',
+        badgeClass: 'tt',
+        handle: '@rappidriversve',
+        avatar: rdAvatarSrc,
+        loc: 'En ruta · Barinas',
+        img: heroPhotoSrc,
+        mediaChip: '▶ Día a día en ruta',
+        caption: 'Así se mueve nuestra flota oficial cada día en <strong>Barinas</strong>: cajas térmicas selladas, entregas rápidas y conductores verificados. ¿Quieres sumarte?',
+        tags: '#RappiDriversVE #DriversBarinas #MotoDelivery',
+        pageActionLabel: 'Ser Conductor →',
+        pageAction: () => { switchRegTab('conductor'); document.getElementById('registro').scrollIntoView({ behavior: 'smooth' }); },
+        url: 'https://www.tiktok.com/@rappidriversve'
+      },
+      {
+        id: 'post-comercios-ig',
+        platform: 'instagram',
+        badge: 'Instagram',
+        badgeClass: 'ig',
+        handle: '@rappidrivers_ve',
+        avatar: rdAvatarSrc,
+        loc: 'Comercios Aliados · Barinas',
+        img: servicesData.compras.photo,
+        mediaChip: '🛍️ Farmacias y Súper',
+        caption: 'Pide en <strong>Farmatodo</strong>, <strong>Hipermercados Garzón</strong>, <strong>La Cinqueña</strong> y más sin salir de casa. Paga con Pago Móvil, Efectivo o Transferencia.',
+        tags: '#AltoBarinas #Farmatodo #Garzon #PideEnApp',
+        pageActionLabel: 'Afiliar Comercio →',
+        pageAction: () => { switchRegTab('negocio'); document.getElementById('registro').scrollIntoView({ behavior: 'smooth' }); },
+        url: 'https://www.instagram.com/rappidrivers_ve'
+      },
+      {
+        id: 'post-dinodrivers',
+        platform: 'dinodrivers',
+        badge: 'DinoDrivers',
+        badgeClass: 'dd',
+        handle: '@dinodriversapp',
+        avatar: dinoAvatarSrc,
+        loc: 'Traslados · Desde 5:00 a.m.',
+        img: servicesData.traslados.photo,
+        mediaChip: '🚗 Integrado en Traslados',
+        caption: '¿Necesitas llegar puntual a una reunión o traslado interurbano? Encuentra a <strong>DinoDrivers</strong> directo en la categoría Traslados de Rappi Drivers.',
+        tags: '#DinoDrivers #TrasladosBarinas #MovilidadSegura',
+        pageActionLabel: 'Pedir Traslado →',
+        pageAction: () => { switchRegTab('servicio'); document.getElementById('srv-tipo').value = 'Traslado Ejecutivo (DinoDrivers)'; document.getElementById('registro').scrollIntoView({ behavior: 'smooth' }); },
+        url: 'https://www.instagram.com/dinodriversapp/'
+      },
+      {
+        id: 'post-youtube',
+        platform: 'youtube',
+        badge: 'YouTube',
+        badgeClass: 'yt',
+        handle: '@rappidrivers',
+        avatar: rdAvatarSrc,
+        loc: 'App Oficial · iOS & Android',
+        img: appScreens[1].img,
+        portraitApp: true,
+        mediaChip: '▶ Tour por la App',
+        caption: 'Conoce las <strong>8 categorías activas</strong> en nuestra app oficial: compra como invitado sin registro previo y cotiza tu ruta en segundos.',
+        tags: '#RappiDriversApp #iOS #Android #Barinas',
+        pageActionLabel: 'Descargar App →',
+        pageAction: () => { renderPhones(1); document.getElementById('descargar-app').scrollIntoView({ behavior: 'smooth' }); },
+        url: 'https://www.youtube.com/@rappidrivers'
+      },
+      {
+        id: 'post-envios-tt',
+        platform: 'tiktok',
+        badge: 'TikTok',
+        badgeClass: 'tt',
+        handle: '@rappidriversve',
+        avatar: rdAvatarSrc,
+        loc: 'Barinas → Toda Venezuela',
+        img: servicesData.envios.photo,
+        mediaChip: '📦 Envíos Nacionales',
+        caption: 'Emprendedores y empresas: despachamos tus paquetes y documentos desde <strong>Barinas</strong> con rutas urbanas, interurbanas y nacionales.',
+        tags: '#EnviosVenezuela #Paqueteria #EmprendedoresVE',
+        pageActionLabel: 'Cotizar Envío →',
+        pageAction: () => { switchRegTab('servicio'); document.getElementById('srv-tipo').value = 'Envío / Paquetería Nacional'; document.getElementById('registro').scrollIntoView({ behavior: 'smooth' }); },
+        url: 'https://www.tiktok.com/@rappidriversve'
+      }
+    ];
+
+    // Persistent interactive state (likes, saved, local comments, seen stories)
+    const storeKey = 'rd_social_v1';
+    let socialState = { likes: {}, saved: {}, comments: {}, seen: {} };
+    try {
+      const raw = localStorage.getItem(storeKey);
+      if (raw) socialState = Object.assign(socialState, JSON.parse(raw));
+    } catch (_) {}
+    function persistSocial() {
+      try { localStorage.setItem(storeKey, JSON.stringify(socialState)); } catch (_) {}
+    }
+
+    // Render Stories Strip
+    const storiesStrip = document.getElementById('stories-strip');
+    function renderStoriesStrip() {
+      storiesStrip.innerHTML = storiesData.map((st, idx) => `
+        <button type="button" class="story-btn ${socialState.seen[st.id] ? 'seen' : ''}" data-story-idx="${idx}">
+          <span class="story-ring">
+            <span class="story-ring-inner"><img src="${st.img}" alt="${st.label}" /></span>
+          </span>
+          <span class="story-label">${st.label}</span>
+        </button>
+      `).join('');
+      storiesStrip.querySelectorAll('.story-btn').forEach(btn => {
+        btn.addEventListener('click', () => openStory(Number(btn.dataset.storyIdx)));
+      });
+    }
+
+    // Story Viewer Modal Logic
+    const storyModal = document.getElementById('story-modal');
+    const storyBarsEl = document.getElementById('story-bars');
+    const storyBgImg = document.getElementById('story-bg-img');
+    const storyAvatar = document.getElementById('story-avatar');
+    const storyHandle = document.getElementById('story-handle');
+    const storyTag = document.getElementById('story-tag');
+    const storyTitle = document.getElementById('story-title');
+    const storyDesc = document.getElementById('story-desc');
+    const storyCta = document.getElementById('story-cta');
+    let curStory = 0, storyTimer = null;
+
+    function openStory(idx) {
+      curStory = (idx + storiesData.length) % storiesData.length;
+      const st = storiesData[curStory];
+      socialState.seen[st.id] = true;
+      persistSocial();
+      renderStoriesStrip();
+
+      storyBgImg.src = st.img;
+      storyBgImg.alt = st.title;
+      storyAvatar.src = st.avatar;
+      storyHandle.textContent = st.handle;
+      storyTag.textContent = st.tag;
+      storyTitle.textContent = st.title;
+      storyDesc.textContent = st.desc;
+      storyCta.textContent = st.ctaText;
+      if (st.href) {
+        storyCta.href = st.href;
+        storyCta.target = '_blank';
+        storyCta.rel = 'noopener noreferrer';
+        storyCta.onclick = null;
+      } else {
+        storyCta.href = '#';
+        storyCta.removeAttribute('target');
+        storyCta.onclick = (e) => { e.preventDefault(); st.action(); };
+      }
+
+      storyBarsEl.style.gridTemplateColumns = `repeat(${storiesData.length}, 1fr)`;
+      storyBarsEl.innerHTML = storiesData.map((_, i) => `
+        <div class="story-bar-track"><div class="story-bar-fill" style="width:${i < curStory ? '100%' : '0%'};${i === curStory ? 'transition:width 5.5s linear' : ''}"></div></div>
+      `).join('');
+
+      storyModal.classList.add('open');
+      document.body.classList.add('modal-open');
+
+      requestAnimationFrame(() => {
+        const fills = storyBarsEl.querySelectorAll('.story-bar-fill');
+        if (fills[curStory]) fills[curStory].style.width = '100%';
+      });
+
+      clearTimeout(storyTimer);
+      storyTimer = setTimeout(() => {
+        if (curStory < storiesData.length - 1) openStory(curStory + 1);
+        else closeStory();
+      }, 5600);
+    }
+
+    function closeStory() {
+      clearTimeout(storyTimer);
+      storyModal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    document.getElementById('story-close').addEventListener('click', closeStory);
+    document.getElementById('story-prev').addEventListener('click', () => openStory(curStory - 1));
+    document.getElementById('story-next').addEventListener('click', () => {
+      if (curStory < storiesData.length - 1) openStory(curStory + 1);
+      else closeStory();
+    });
+    storyModal.addEventListener('click', (e) => { if (e.target === storyModal) closeStory(); });
+
+    // Render Interactive Social Posts Grid
+    const postsGrid = document.getElementById('social-posts-grid');
+    let currentFilter = 'all';
+
+    function renderPostsGrid() {
+      const list = currentFilter === 'all' ? socialPosts : socialPosts.filter(p => p.platform === currentFilter);
+      postsGrid.innerHTML = list.map(p => {
+        const isLiked = !!socialState.likes[p.id];
+        const isSaved = !!socialState.saved[p.id];
+        const cCount = (socialState.comments[p.id] || []).length;
+        return `
+          <article class="sp-card" data-post-id="${p.id}">
+            <div class="sp-head">
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="sp-author">
+                <img src="${p.avatar}" alt="${p.handle}" class="sp-avatar" />
+                <div class="sp-handle-wrap">
+                  <span class="sp-handle">
+                    ${p.handle}
+                    <svg class="sp-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.4 3.4-.3.9 3.3 2.9 1.7-1.1 3.2 1.1 3.2-2.9 1.7-.9 3.3-3.4-.3L12 22l-2.4-2.4-3.4.3-.9-3.3-2.9-1.7 1.1-3.2-1.1-3.2 2.9-1.7.9-3.3 3.4.3L12 2zm-1.2 13.4l5.3-5.3-1.4-1.4-3.9 3.9-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>
+                  </span>
+                  <span class="sp-loc">${p.loc}</span>
+                </div>
+              </a>
+              <span class="sp-platform-tag ${p.badgeClass}">${p.badge}</span>
+            </div>
+
+            <div class="sp-media ${p.portraitApp ? 'portrait-app' : ''}" data-media-id="${p.id}">
+              <img src="${p.img}" alt="${p.mediaChip}" loading="lazy" />
+              <span class="sp-media-badge">${p.mediaChip}</span>
+              <div class="sp-heart-burst" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </div>
+            </div>
+
+            <div class="sp-actions">
+              <div class="sp-action-left">
+                <button type="button" class="sp-ico-btn ${isLiked ? 'liked' : ''}" data-like="${p.id}" aria-label="Me gusta">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button type="button" class="sp-ico-btn" data-open-post="${p.id}" aria-label="Ver y comentar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </button>
+                <button type="button" class="sp-ico-btn" data-share="${p.id}" aria-label="Compartir publicación">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+                <span style="font-size:11px;font-weight:700;color:var(--rd-muted);margin-left:2px">
+                  ${isLiked ? 'Te gustó' : (cCount ? `${cCount} coment.` : 'Doble toque ♥')}
+                </span>
+              </div>
+
+              <button type="button" class="sp-ico-btn ${isSaved ? 'saved' : ''}" data-save="${p.id}" aria-label="Guardar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+
+            <div class="sp-body">
+              <div>
+                <p class="sp-caption"><strong>${p.handle}</strong> ${p.caption}</p>
+                <p class="sp-tags">${p.tags}</p>
+              </div>
+              <div class="sp-footer-cta">
+                <button type="button" class="sp-page-act" data-pact="${p.id}">${p.pageActionLabel}</button>
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="sp-ext-link">Ver red ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach listeners
+      postsGrid.querySelectorAll('[data-like]').forEach(btn => {
+        btn.addEventListener('click', () => toggleLike(btn.dataset.like, false));
+      });
+      postsGrid.querySelectorAll('[data-save]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.save;
+          socialState.saved[id] = !socialState.saved[id];
+          persistSocial();
+          renderPostsGrid();
+          showToast(socialState.saved[id] ? 'Publicación guardada ✓' : 'Quitada de guardados');
+        });
+      });
+      postsGrid.querySelectorAll('[data-share]').forEach(btn => {
+        btn.addEventListener('click', () => sharePost(btn.dataset.share));
+      });
+      postsGrid.querySelectorAll('[data-open-post]').forEach(btn => {
+        btn.addEventListener('click', () => openPostModal(btn.dataset.openPost));
+      });
+      postsGrid.querySelectorAll('[data-pact]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = socialPosts.find(x => x.id === btn.dataset.pact);
+          if (p && p.pageAction) p.pageAction();
+        });
+      });
+
+      // Single click opens lightbox; double-click / double-tap triggers Like + Heart Burst!
+      postsGrid.querySelectorAll('[data-media-id]').forEach(mediaEl => {
+        let lastTap = 0;
+        let singleTimer = null;
+        mediaEl.addEventListener('click', () => {
+          const id = mediaEl.dataset.mediaId;
+          const now = Date.now();
+          if (now - lastTap < 300) {
+            clearTimeout(singleTimer);
+            lastTap = 0;
+            toggleLike(id, true, mediaEl);
+          } else {
+            lastTap = now;
+            singleTimer = setTimeout(() => openPostModal(id), 280);
+          }
+        });
+      });
+    }
+
+    function toggleLike(id, forceTrue, mediaEl) {
+      socialState.likes[id] = forceTrue ? true : !socialState.likes[id];
+      persistSocial();
+      if (mediaEl && socialState.likes[id]) {
+        const burst = mediaEl.querySelector('.sp-heart-burst');
+        if (burst) {
+          burst.classList.remove('pop');
+          void burst.offsetWidth;
+          burst.classList.add('pop');
+        }
+        setTimeout(() => renderPostsGrid(), 480);
+      } else {
+        renderPostsGrid();
+      }
+    }
+
+    async function sharePost(id) {
+      const p = socialPosts.find(x => x.id === id);
+      if (!p) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `Rappi Drivers (${p.handle})`, url: p.url });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(p.url);
+        showToast(`¡Enlace de ${p.handle} copiado!`);
+      } catch (_) {
+        showToast(`Red oficial: ${p.handle}`);
+      }
+    }
+
+    // Post Lightbox Modal Logic
+    const postModal = document.getElementById('post-modal');
+    const pmImg = document.getElementById('pm-img');
+    const pmAvatar = document.getElementById('pm-avatar');
+    const pmHandle = document.getElementById('pm-handle');
+    const pmLoc = document.getElementById('pm-loc');
+    const pmCaption = document.getElementById('pm-caption');
+    const pmTags = document.getElementById('pm-tags');
+    const pmComments = document.getElementById('pm-comments');
+    const pmPageBtn = document.getElementById('pm-page-btn');
+    const pmExtLink = document.getElementById('pm-ext-link');
+    const pmReplyInput = document.getElementById('pm-reply-input');
+    let activePostId = null;
+
+    function renderModalComments(id) {
+      const list = socialState.comments[id] || [];
+      pmComments.innerHTML = '';
+      if (!list.length) {
+        const empty = document.createElement('p');
+        empty.style.cssText = 'font-size:12px;color:var(--rd-muted)';
+        empty.textContent = 'Toca una reacción rápida o escribe un comentario aquí abajo.';
+        pmComments.appendChild(empty);
+        return;
+      }
+      list.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'pm-comment-item';
+        const strong = document.createElement('strong');
+        strong.textContent = 'Tú: ';
+        div.appendChild(strong);
+        div.appendChild(document.createTextNode(c));
+        pmComments.appendChild(div);
+      });
+      pmComments.scrollTop = pmComments.scrollHeight;
+    }
+
+    function openPostModal(id) {
+      const p = socialPosts.find(x => x.id === id);
+      if (!p) return;
+      activePostId = id;
+      pmImg.src = p.img;
+      pmImg.alt = p.mediaChip;
+      pmAvatar.src = p.avatar;
+      pmHandle.textContent = p.handle;
+      pmLoc.textContent = `${p.badge} · ${p.loc}`;
+      pmCaption.innerHTML = `<strong>${p.handle}</strong> ${p.caption}`;
+      pmTags.textContent = p.tags;
+      pmPageBtn.textContent = p.pageActionLabel;
+      pmPageBtn.onclick = () => { closePostModal(); p.pageAction(); };
+      pmExtLink.href = p.url;
+      renderModalComments(id);
+      postModal.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closePostModal() {
+      postModal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    function addComment(text) {
+      if (!activePostId || !text.trim()) return;
+      socialState.comments[activePostId] = socialState.comments[activePostId] || [];
+      socialState.comments[activePostId].push(text.trim());
+      persistSocial();
+      renderModalComments(activePostId);
+      renderPostsGrid();
+      showToast('Comentario agregado ✓');
+    }
+
+    document.getElementById('pm-close').addEventListener('click', closePostModal);
+    postModal.addEventListener('click', (e) => { if (e.target === postModal) closePostModal(); });
+    document.querySelectorAll('[data-qreact]').forEach(btn => {
+      btn.addEventListener('click', () => addComment(btn.dataset.qreact));
+    });
+    document.getElementById('pm-reply-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      addComment(pmReplyInput.value);
+      pmReplyInput.value = '';
+    });
+
+    // Filter buttons
+    document.querySelectorAll('.s-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.s-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.sfilter;
+        renderPostsGrid();
+      });
+    });
+
+    renderStoriesStrip();
+    renderPostsGrid();
   </script>
 </body>
 </html>
