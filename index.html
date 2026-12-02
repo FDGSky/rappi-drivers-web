@@ -2515,6 +2515,277 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
 
+    /* ============================================================
+       DELIVERY-APP "PLUS" MODULES: MARQUEE, ROUTE SIMULATOR & QR DOCK
+       ============================================================ */
+    .cat-marquee {
+      width: 100%;
+      background: var(--rd-forest);
+      color: var(--rd-cream);
+      border-top: 1px solid rgba(184, 235, 114, 0.22);
+      border-bottom: 1px solid rgba(184, 235, 114, 0.22);
+      padding: 13px 0;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .cat-marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .cat-marquee:hover .cat-marquee-track { animation-play-state: paused; }
+
+    .cat-marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 247, 0.92);
+      white-space: nowrap;
+    }
+
+    .cat-marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rd-lime), var(--rd-yellow));
+      flex-shrink: 0;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* Interactive Route & Mandadito Simulator Card */
+    .route-sim-card {
+      margin-top: 26px;
+      border-radius: 28px;
+      background: var(--rd-obsidian);
+      color: var(--rd-cream);
+      border: 1px solid rgba(184, 235, 114, 0.24);
+      padding: 20px;
+      box-shadow: 0 26px 56px -26px rgba(2, 30, 8, 0.45);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      overflow: hidden;
+    }
+
+    .rsim-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0 14px;
+    }
+
+    .rsim-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 253, 247, 0.07);
+      border: 1px solid rgba(255, 253, 247, 0.16);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 253, 247, 0.85);
+      transition: all 0.2s ease;
+    }
+    .rsim-chip:hover { border-color: var(--rd-lime); color: #FFFFFF; }
+    .rsim-chip.active {
+      background: linear-gradient(135deg, var(--rd-lime), var(--rd-yellow));
+      border-color: transparent;
+      color: var(--rd-forest);
+      font-weight: 800;
+    }
+
+    .rsim-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .rsim-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .rsim-preset-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(184, 235, 114, 0.1);
+      border: 1px solid rgba(184, 235, 114, 0.26);
+      color: var(--rd-lime);
+      font-size: 10.5px;
+      font-weight: 700;
+      transition: background 0.18s ease;
+    }
+    .rsim-preset-btn:hover { background: rgba(184, 235, 114, 0.22); }
+
+    .rsim-stage-box {
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 40%, rgba(184, 235, 114, 0.12) 0%, transparent 72%),
+        #071E0C;
+      border: 1px solid rgba(184, 235, 114, 0.2);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .rsim-map-svg-wrap {
+      position: relative;
+      width: 100%;
+      height: 128px;
+      border-radius: 16px;
+      background:
+        repeating-linear-gradient(0deg, rgba(184, 235, 114, 0.045) 0 1px, transparent 1px 24px),
+        repeating-linear-gradient(90deg, rgba(184, 235, 114, 0.045) 0 1px, transparent 1px 24px),
+        #041508;
+      border: 1px solid rgba(255, 253, 247, 0.08);
+      overflow: hidden;
+    }
+
+    .rsim-pin-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: rgba(255, 253, 247, 0.8);
+      font-weight: 700;
+    }
+    .rsim-pin-labels span {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rsim-steps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .rsim-step {
+      padding: 9px 10px;
+      border-radius: 13px;
+      background: rgba(255, 253, 247, 0.04);
+      border: 1px solid rgba(255, 253, 247, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 253, 247, 0.56);
+      transition: all 0.3s ease;
+    }
+
+    .rsim-step.done {
+      background: rgba(184, 235, 114, 0.14);
+      border-color: rgba(184, 235, 114, 0.45);
+      color: #FFFFFF;
+    }
+
+    .rsim-step-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 253, 247, 0.12);
+      color: rgba(255, 253, 247, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .rsim-step.done .rsim-step-dot {
+      background: var(--rd-lime);
+      color: var(--rd-forest);
+    }
+
+    /* Real Scannable QR Download Dock inside App Section */
+    .qr-dock {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 22px;
+      background: rgba(2, 24, 7, 0.66);
+      border: 1px solid rgba(184, 235, 114, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .qr-frame {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      background: #FFFDF7;
+      padding: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-info { flex: 1; min-width: 0; }
+    .qr-info strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .qr-info p {
+      font-size: 11.5px;
+      color: rgba(255, 253, 247, 0.78);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .qr-tabs {
+      display: inline-flex;
+      gap: 5px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .qr-tab-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 253, 247, 0.1);
+      border: 1px solid rgba(255, 253, 247, 0.18);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: rgba(255, 253, 247, 0.86);
+      transition: all 0.2s ease;
+    }
+    .qr-tab-btn.active {
+      background: linear-gradient(135deg, var(--rd-lime), var(--rd-yellow));
+      color: var(--rd-forest);
+      border-color: transparent;
+    }
+
     /* Responsive Breakpoints */
     @media (min-width: 640px) {
       .container { padding: 0 24px; }
@@ -2563,6 +2834,8 @@
       #servicios.section { padding-top: 44px; }
       .services-layout { grid-template-columns: 5fr 7fr; gap: 26px; align-items: stretch; }
       .svc-visual { height: 275px; }
+      .route-sim-card { grid-template-columns: 1fr 1.15fr; padding: 28px; gap: 28px; align-items: center; }
+      .rsim-inputs { grid-template-columns: 1fr 1fr; }
       .partners-pay-grid { grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: stretch; }
       .about-split { grid-template-columns: 5fr 7fr; gap: 56px; }
       .tl-thumb { width: 128px; height: 92px; }
@@ -2811,8 +3084,35 @@
       </div>
     </div>
 
+    <!-- EDITORIAL CATEGORY MARQUEE (8 REAL APP CATEGORIES) -->
+    <div id="cat-marquee" class="cat-marquee" aria-label="Categorías activas en la app">
+      <div class="cat-marquee-track">
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Mandadito Personalizado</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Traslados DinoDrivers</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Farmacias · Farmatodo</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Supermercados · Garzón</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Comida Rápida</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Pizzería</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Heladería · La Cinqueña</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Pastelerías</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Purificadoras</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Envíos Nacionales</span>
+        <!-- Duplicate track for seamless infinite loop -->
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Mandadito Personalizado</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Traslados DinoDrivers</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Farmacias · Farmatodo</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Supermercados · Garzón</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Comida Rápida</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Pizzería</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Heladería · La Cinqueña</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Pastelerías</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Purificadoras</span>
+        <span class="cat-marquee-item"><span class="cat-marquee-dot"></span>Envíos Nacionales</span>
+      </div>
+    </div>
+
     <!-- ============================================================
-         SECTION 2: SERVICES + CLICKABLE MERCHANT LOGOS + PAYMENT LOGOS
+         SECTION 2: SERVICES + ROUTE SIMULATOR + CLICKABLE MERCHANT & PAYMENT LOGOS
          ============================================================ -->
     <section id="servicios" class="section">
       <div class="container">
@@ -2892,6 +3192,95 @@
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE ROUTE & MANDADITO SIMULATOR -->
+        <div id="simulador-ruta" class="route-sim-card reveal">
+          <div>
+            <p class="eyebrow" style="color:var(--rd-lime);margin-bottom:6px">Simulador de Ruta</p>
+            <h3 style="font-family:var(--font-display);font-size:clamp(1.35rem,4.8vw,1.95rem);font-weight:800;line-height:1.1;color:#FFFFFF">
+              Traza tu <span class="serif-accent" style="color:var(--rd-lime)">Mandadito</span> o envío en segundos.
+            </h3>
+            <p style="font-size:13px;color:rgba(255,253,247,0.75);margin-top:6px">
+              Elige servicio, origen y destino para ver el recorrido y cotizar directo por WhatsApp.
+            </p>
+
+            <div class="rsim-chips" role="tablist" aria-label="Tipo de recorrido">
+              <button type="button" class="rsim-chip active" data-rsvc="Mandadito Personalizado">🛵 Mandadito</button>
+              <button type="button" class="rsim-chip" data-rsvc="Compra en Comercio">🛍️ Comercio</button>
+              <button type="button" class="rsim-chip" data-rsvc="Envío Nacional">📦 Envío VE</button>
+              <button type="button" class="rsim-chip" data-rsvc="Traslado DinoDrivers">🚗 Traslado</button>
+            </div>
+
+            <div class="rsim-inputs">
+              <div>
+                <label for="rsim-from" class="glass-label">Punto A · Recolección</label>
+                <input id="rsim-from" type="text" value="Farmatodo Alto Barinas" placeholder="Ej. Av. Los Llanos..." class="glass-input" />
+              </div>
+              <div>
+                <label for="rsim-to" class="glass-label">Punto B · Entrega</label>
+                <input id="rsim-to" type="text" value="Urb. Cuatricentenaria" placeholder="Ej. Barinas Centro..." class="glass-input" />
+              </div>
+            </div>
+
+            <div class="rsim-presets">
+              <button type="button" class="rsim-preset-btn" data-preset="Farmatodo Alto Barinas|Urb. Cuatricentenaria">Farmatodo → Cuatricentenaria</button>
+              <button type="button" class="rsim-preset-btn" data-preset="Garzón C.C. El Dorado|Av. Los Llanos">Garzón → Av. Los Llanos</button>
+              <button type="button" class="rsim-preset-btn" data-preset="Barinas Centro|Envío Nacional">Barinas → Nacional</button>
+            </div>
+          </div>
+
+          <div class="rsim-stage-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <span id="rsim-live-label" style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--rd-lime)">● Ruta lista · Mandadito Personalizado</span>
+              <button id="rsim-play-btn" type="button" class="rsim-preset-btn" style="background:rgba(255,253,247,0.12);color:#FFFFFF;border-color:rgba(255,253,247,0.28)">▶ Simular recorrido</button>
+            </div>
+
+            <div class="rsim-map-svg-wrap">
+              <svg viewBox="0 0 420 128" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#B8EB72"/>
+                    <stop offset="100%" stop-color="#F3D632"/>
+                  </linearGradient>
+                </defs>
+                <!-- Dashed background path -->
+                <path id="rsim-track-bg" d="M 48 86 C 130 22, 260 112, 372 44" fill="none" stroke="rgba(184,235,114,0.25)" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+                <!-- Glowing active progress path -->
+                <path id="rsim-track-fg" d="M 48 86 C 130 22, 260 112, 372 44" fill="none" stroke="url(#routeGrad)" stroke-width="4" stroke-linecap="round"/>
+                <!-- Pin A -->
+                <circle cx="48" cy="86" r="10" fill="#B8EB72" opacity="0.22"/>
+                <circle cx="48" cy="86" r="5.5" fill="#B8EB72" stroke="#021E08" stroke-width="2"/>
+                <text x="48" y="112" text-anchor="middle" fill="#B8EB72" font-size="10" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">A</text>
+                <!-- Pin B -->
+                <circle cx="372" cy="44" r="10" fill="#F3D632" opacity="0.24"/>
+                <circle cx="372" cy="44" r="5.5" fill="#F3D632" stroke="#021E08" stroke-width="2"/>
+                <text x="372" y="25" text-anchor="middle" fill="#F3D632" font-size="10" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">B</text>
+                <!-- Animated Driver Dot along the route -->
+                <g id="rsim-driver-dot" transform="translate(48, 86)">
+                  <circle r="13" fill="#021E08" stroke="#B8EB72" stroke-width="2"/>
+                  <text y="4" text-anchor="middle" fill="#F3D632" font-size="11" font-weight="800" font-family="Bricolage Grotesque, sans-serif">R</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="rsim-pin-labels">
+              <span style="color:var(--rd-lime)">A: <em id="rsim-lbl-a" style="font-style:normal;color:#FFFFFF">Farmatodo Alto Barinas</em></span>
+              <span style="color:var(--rd-yellow);text-align:right">B: <em id="rsim-lbl-b" style="font-style:normal;color:#FFFFFF">Urb. Cuatricentenaria</em></span>
+            </div>
+
+            <div class="rsim-steps">
+              <div class="rsim-step done" data-rstep="0"><span class="rsim-step-dot">1</span><span>Orden confirmada</span></div>
+              <div class="rsim-step" data-rstep="1"><span class="rsim-step-dot">2</span><span>Driver asignado</span></div>
+              <div class="rsim-step" data-rstep="2"><span class="rsim-step-dot">3</span><span>Recolección en A</span></div>
+              <div class="rsim-step" data-rstep="3"><span class="rsim-step-dot">4</span><span>Entrega en puerta</span></div>
+            </div>
+
+            <a id="rsim-wa-btn" href="https://wa.me/584221808998" target="_blank" rel="noopener noreferrer" class="btn btn-gradient btn-full">
+              Cotizar / Pedir esta Ruta por WhatsApp
+              <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
           </div>
         </div>
 
@@ -3177,6 +3566,20 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1 2.96 1.07.08 2.15-.52 2.82-1.33z"/></svg>
                 <div><span class="store-sm">Descárgalo en</span><span class="store-lg">App Store</span></div>
               </a>
+            </div>
+
+            <!-- Real Scannable QR Code Dock (Android / iOS / Linktree) -->
+            <div class="qr-dock">
+              <div id="qr-frame" class="qr-frame" aria-label="Código QR escaneable para descargar la app"></div>
+              <div class="qr-info">
+                <strong id="qr-title">Escanea desde tu teléfono</strong>
+                <p id="qr-desc">Apunta la cámara y abre Google Play directo en tu Android.</p>
+                <div class="qr-tabs" role="tablist">
+                  <button type="button" class="qr-tab-btn active" data-qr="android">Android</button>
+                  <button type="button" class="qr-tab-btn" data-qr="ios">iPhone (iOS)</button>
+                  <button type="button" class="qr-tab-btn" data-qr="all">Linktree</button>
+                </div>
+              </div>
             </div>
 
             <div class="app-points">
@@ -3782,8 +4185,8 @@
     let motoRafId = null;
     let isHeroGliding = false;
 
-    function easeInOutQuart(t) {
-      return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
 
     function renderMotoFrame(p, vel = 0) {
@@ -3794,12 +4197,12 @@
       const bikeX = startX + (endX - startX) * p;
 
       // Smooth dynamic forward lean proportional to velocity + gentle suspension cruise
-      const leanDeg = -Math.min(5.2, vel * 3.8);
+      const leanDeg = -Math.min(4.8, vel * 3.4);
       const bounceY = p > 0.01 && p < 0.99 ? Math.sin(p * Math.PI * 8) * 1.4 : 0;
       motoActor.style.transform = `translate3d(${bikeX}px, ${bounceY}px, 0) rotate(${leanDeg}deg)`;
 
       // Spin wheels fluidly across full sweep
-      const spinDeg = p * 1680;
+      const spinDeg = p * 1800;
       wheelBack.setAttribute('transform', `translate(76, 104) rotate(${spinDeg})`);
       wheelFront.setAttribute('transform', `translate(204, 104) rotate(${spinDeg})`);
 
@@ -3818,7 +4221,7 @@
       }
     }
 
-    function triggerMotoSweep(duration = 1080) {
+    function triggerMotoSweep(duration = 1620) {
       if (reducedMotion) {
         motoProgress = 1;
         motoCompleted = true;
@@ -3832,7 +4235,7 @@
 
       function step(now) {
         const t = Math.min(1, (now - startTime) / duration);
-        const eased = easeInOutQuart(t);
+        const eased = easeInOutCubic(t);
         const vel = Math.max(0, (eased - prevEased) * 60);
         prevEased = eased;
         motoProgress = eased;
@@ -3865,15 +4268,15 @@
       // Land cleanly so the motorcycle corridor sweeps in full view and flows right into Servicios
       const targetY = Math.max(0, motoStage.offsetTop - 74);
       const dist = targetY - startY;
-      const glideDuration = 980;
+      const glideDuration = 1080;
       const t0 = performance.now();
 
       // Fire the motorcycle sweep right as the corridor slides into view
-      setTimeout(() => triggerMotoSweep(1050), 120);
+      setTimeout(() => triggerMotoSweep(1620), 140);
 
       function scrollStep(now) {
         const t = Math.min(1, (now - t0) / glideDuration);
-        const eased = easeInOutQuart(t);
+        const eased = easeInOutCubic(t);
         window.scrollTo({ top: startY + dist * eased, behavior: 'instant' });
         if (t < 1) {
           requestAnimationFrame(scrollStep);
@@ -3920,7 +4323,7 @@
       // Auto-trigger one-shot fluid sweep whenever the corridor enters viewport (mobile swipe, scrollbar, etc.)
       const rect = motoStage.getBoundingClientRect();
       if (!motoCompleted && !motoAnimating && rect.top < vh * 0.94 && rect.bottom > 0) {
-        triggerMotoSweep(1080);
+        triggerMotoSweep(1620);
       }
 
       // Subtle GPU parallax on Registration twilight backdrop
@@ -4749,6 +5152,136 @@
 
     renderStoriesStrip();
     renderPostsGrid();
+
+    // 10. Interactive Route & Mandadito Simulator Engine
+    const rsimFrom = document.getElementById('rsim-from');
+    const rsimTo = document.getElementById('rsim-to');
+    const rsimLblA = document.getElementById('rsim-lbl-a');
+    const rsimLblB = document.getElementById('rsim-lbl-b');
+    const rsimLiveLabel = document.getElementById('rsim-live-label');
+    const rsimWaBtn = document.getElementById('rsim-wa-btn');
+    const rsimTrackFg = document.getElementById('rsim-track-fg');
+    const rsimDriverDot = document.getElementById('rsim-driver-dot');
+    const rsimSteps = document.querySelectorAll('.rsim-step');
+    let rsimService = 'Mandadito Personalizado';
+    let rsimRaf = null;
+    const rsimPathLen = rsimTrackFg ? rsimTrackFg.getTotalLength() : 360;
+    if (rsimTrackFg) {
+      rsimTrackFg.style.strokeDasharray = `${rsimPathLen}`;
+      rsimTrackFg.style.strokeDashoffset = `${rsimPathLen}`;
+    }
+
+    function syncRouteLabels() {
+      const a = rsimFrom.value.trim() || 'Barinas';
+      const b = rsimTo.value.trim() || 'Tu destino';
+      rsimLblA.textContent = a;
+      rsimLblB.textContent = b;
+      rsimLiveLabel.textContent = `● Ruta lista · ${rsimService}`;
+      const msg = [
+        `🛵 *COTIZACIÓN DE RUTA — Rappi Drivers, C.A.*`,
+        `• *Servicio:* ${rsimService}`,
+        `• *Punto A (Recolección):* ${a}`,
+        `• *Punto B (Entrega):* ${b}`
+      ].join('\n');
+      rsimWaBtn.href = `https://wa.me/584221808998?text=${encodeURIComponent(msg)}`;
+    }
+
+    function playRouteSimulation() {
+      if (!rsimTrackFg || !rsimDriverDot) return;
+      if (rsimRaf) cancelAnimationFrame(rsimRaf);
+      syncRouteLabels();
+      const dur = 2100;
+      const t0 = performance.now();
+      rsimLiveLabel.textContent = `● Simulando · ${rsimService}...`;
+
+      function frame(now) {
+        const t = Math.min(1, (now - t0) / dur);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const dist = eased * rsimPathLen;
+        rsimTrackFg.style.strokeDashoffset = `${rsimPathLen - dist}`;
+        const pt = rsimTrackFg.getPointAtLength(dist);
+        rsimDriverDot.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+
+        rsimSteps.forEach((el, idx) => {
+          el.classList.toggle('done', eased >= idx * 0.31);
+        });
+
+        if (t < 1) {
+          rsimRaf = requestAnimationFrame(frame);
+        } else {
+          rsimLiveLabel.textContent = `✓ Recorrido trazado · ${rsimService}`;
+        }
+      }
+      rsimRaf = requestAnimationFrame(frame);
+    }
+
+    document.querySelectorAll('.rsim-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.rsim-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        rsimService = btn.dataset.rsvc;
+        playRouteSimulation();
+      });
+    });
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [a, b] = btn.dataset.preset.split('|');
+        rsimFrom.value = a;
+        rsimTo.value = b;
+        playRouteSimulation();
+      });
+    });
+    rsimFrom.addEventListener('input', syncRouteLabels);
+    rsimTo.addEventListener('input', syncRouteLabels);
+    document.getElementById('rsim-play-btn').addEventListener('click', playRouteSimulation);
+    syncRouteLabels();
+
+    // Auto-run route preview once when scrolled into view
+    const simCardEl = document.getElementById('simulador-ruta');
+    if (simCardEl && 'IntersectionObserver' in window) {
+      const simIo = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setTimeout(playRouteSimulation, 320);
+            simIo.unobserve(simCardEl);
+          }
+        });
+      }, { threshold: 0.25 });
+      simIo.observe(simCardEl);
+    }
+
+    // 11. Real Verified Scannable QR Code Dock (ISO/IEC 18004 via segno)
+    const qrCatalog = {
+      android: {
+        title: 'Escanea para Android (Google Play)',
+        desc: 'Apunta la cámara de tu teléfono y abre Rappi Drivers directo en Google Play.',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41"><path fill="#fffdf7" d="M0 0h41v41h-41z"/><path stroke="#021e08" d="M2 2.5h7m1 0h1m6 0h1m1 0h1m3 0h2m7 0h7m-37 1h1m5 0h1m1 0h1m2 0h1m2 0h2m1 0h5m2 0h1m5 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m4 0h2m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m5 0h1m1 0h2m1 0h3m1 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h3m4 0h3m1 0h2m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m2 0h1m2 0h1m1 0h1m5 0h1m1 0h1m4 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m1 0h1m1 0h3m1 0h2m1 0h4m-29 1h1m2 0h6m1 0h1m1 0h2m4 0h2m3 0h1m2 0h1m1 0h2m2 0h1m1 0h3m-37 1h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h2m1 0h4m3 0h1m2 0h3m2 0h5m-36 1h1m1 0h6m1 0h4m2 0h2m4 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1m-37 1h2m1 0h1m3 0h2m2 0h2m3 0h2m2 0h1m1 0h3m1 0h1m1 0h4m2 0h3m-36 1h2m3 0h2m1 0h3m2 0h2m3 0h1m4 0h1m3 0h1m1 0h1m5 0h1m-36 1h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m4 0h6m3 0h2m-34 1h1m2 0h1m2 0h1m3 0h1m2 0h4m1 0h2m2 0h1m2 0h1m1 0h1m4 0h5m-35 1h3m2 0h1m2 0h1m1 0h3m3 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h4m-37 1h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m2 0h2m-36 1h2m2 0h2m1 0h2m1 0h1m6 0h5m3 0h3m3 0h1m1 0h1m-31 1h6m3 0h1m1 0h1m1 0h2m1 0h1m3 0h3m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h4m1 0h1m1 0h3m1 0h3m1 0h2m1 0h3m1 0h6m2 0h1m2 0h1m2 0h1m-37 1h2m1 0h1m1 0h2m1 0h1m2 0h3m2 0h2m2 0h1m3 0h1m1 0h8m-32 1h3m3 0h4m2 0h2m1 0h3m3 0h1m2 0h2m4 0h1m1 0h1m-35 1h2m1 0h2m1 0h1m3 0h2m1 0h1m1 0h2m6 0h1m2 0h2m1 0h3m1 0h1m2 0h1m-36 1h1m3 0h1m5 0h1m4 0h1m1 0h1m8 0h1m1 0h1m1 0h4m-35 1h2m2 0h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h2m1 0h1m5 0h1m1 0h2m-32 1h3m1 0h2m2 0h2m2 0h1m5 0h1m4 0h1m1 0h1m1 0h3m1 0h2m-33 1h5m1 0h2m1 0h1m2 0h1m1 0h2m3 0h1m2 0h1m1 0h4m2 0h1m4 0h2m-37 1h1m1 0h4m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1m6 0h3m1 0h4m-37 1h1m1 0h2m2 0h1m1 0h2m4 0h2m3 0h2m1 0h13m-27 1h3m3 0h2m1 0h1m1 0h4m5 0h1m3 0h1m1 0h1m-35 1h7m1 0h3m3 0h2m1 0h3m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m-37 1h1m5 0h1m1 0h3m1 0h1m1 0h1m8 0h4m1 0h1m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m1 0h1m5 0h1m1 0h7m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m4 0h1m2 0h2m1 0h6m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m5 0h2m3 0h1m3 0h3m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m2 0h2m4 0h1m1 0h3m3 0h2m5 0h1m1 0h5m-37 1h7m1 0h4m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m3 0h4m1 0h1m2 0h1"/></svg>`
+      },
+      ios: {
+        title: 'Escanea para iPhone (App Store)',
+        desc: 'Apunta la cámara de tu iPhone y descarga Rappi Drivers en la App Store.',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37"><path fill="#fffdf7" d="M0 0h37v37h-37z"/><path stroke="#021e08" d="M2 2.5h7m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m2 0h1m3 0h2m1 0h1m4 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h5m1 0h3m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h2m2 0h2m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m2 0h2m1 0h1m2 0h1m4 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h2m2 0h4m2 0h1m2 0h1m-25 1h1m3 0h1m1 0h3m1 0h3m4 0h6m1 0h6m2 0h1m-33 1h1m1 0h2m3 0h1m2 0h4m1 0h2m1 0h1m3 0h4m3 0h3m-32 1h3m1 0h4m1 0h2m4 0h3m2 0h1m1 0h3m4 0h1m1 0h1m-32 1h1m1 0h2m1 0h1m1 0h2m2 0h2m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m4 0h1m-29 1h2m1 0h2m1 0h1m2 0h3m3 0h2m1 0h1m4 0h4m-30 1h1m1 0h4m1 0h4m1 0h2m2 0h3m1 0h1m1 0h3m2 0h1m1 0h2m-29 1h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h3m1 0h2m1 0h2m1 0h1m-31 1h4m4 0h2m2 0h1m3 0h2m2 0h6m1 0h1m-29 1h1m4 0h2m2 0h1m2 0h1m2 0h3m1 0h4m3 0h1m1 0h2m1 0h1m-32 1h4m6 0h9m3 0h2m1 0h1m3 0h3m-29 1h6m2 0h1m1 0h1m1 0h1m2 0h1m3 0h2m3 0h1m1 0h1m-28 1h1m4 0h1m3 0h2m1 0h1m4 0h3m1 0h1m1 0h3m3 0h1m-29 1h4m1 0h1m6 0h2m4 0h1m2 0h3m1 0h2m1 0h1m-32 1h3m1 0h1m2 0h2m2 0h2m5 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m-29 1h1m1 0h2m3 0h3m1 0h2m1 0h1m2 0h5m2 0h1m1 0h3m-29 1h1m1 0h1m2 0h2m2 0h1m2 0h5m1 0h3m1 0h1m2 0h1m2 0h1m-32 1h2m1 0h2m1 0h2m1 0h3m5 0h1m1 0h10m3 0h1m-25 1h3m2 0h1m1 0h1m4 0h1m2 0h2m3 0h1m1 0h2m-32 1h7m1 0h1m1 0h3m1 0h4m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m5 0h1m2 0h10m1 0h3m1 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m9 0h1m3 0h3m1 0h1m1 0h3m-29 1h1m1 0h3m1 0h1m6 0h1m2 0h2m2 0h2m1 0h1m1 0h4m-29 1h1m5 0h1m3 0h3m4 0h1m1 0h8m-27 1h7m1 0h1m1 0h1m1 0h6m1 0h6m4 0h1m2 0h1"/></svg>`
+      },
+      all: {
+        title: 'Todos los enlaces (Linktree Oficial)',
+        desc: 'Escanea para abrir App, WhatsApp y todas nuestras redes desde un solo menú.',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path fill="#fffdf7" d="M0 0h33v33h-33z"/><path stroke="#021e08" d="M2 2.5h7m1 0h1m1 0h1m1 0h3m2 0h4m1 0h7m-29 1h1m5 0h1m2 0h3m2 0h2m1 0h1m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h2m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h2m1 0h1m6 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h1m1 0h1m3 0h1m-16 1h7m1 0h1m1 0h2m4 0h1m1 0h2m2 0h2m3 0h1m-29 1h1m2 0h3m1 0h5m1 0h1m1 0h3m1 0h8m1 0h1m-29 1h1m2 0h2m1 0h1m10 0h2m1 0h3m1 0h3m-27 1h1m1 0h1m1 0h1m3 0h2m4 0h1m6 0h2m1 0h2m1 0h1m-27 1h1m2 0h1m1 0h3m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m-28 1h2m1 0h1m3 0h2m1 0h1m1 0h4m2 0h4m1 0h2m1 0h2m-29 1h2m3 0h3m3 0h4m1 0h3m2 0h3m3 0h1m-27 1h3m4 0h3m5 0h1m1 0h1m1 0h1m3 0h2m-26 1h1m1 0h1m3 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m-27 1h1m1 0h1m2 0h1m2 0h5m1 0h3m2 0h6m2 0h2m-29 1h1m5 0h4m2 0h1m1 0h1m7 0h1m1 0h1m1 0h1m-27 1h1m2 0h1m5 0h2m1 0h1m3 0h1m1 0h2m2 0h1m1 0h2m1 0h2m-29 1h1m4 0h2m1 0h7m2 0h1m2 0h5m1 0h1m1 0h1m-21 1h1m1 0h2m2 0h1m1 0h1m3 0h1m3 0h2m1 0h2m-29 1h7m1 0h4m1 0h3m1 0h4m1 0h1m1 0h1m-25 1h1m5 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h2m3 0h2m3 0h1m1 0h7m-27 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m2 0h4m1 0h1m-24 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h1m1 0h9m1 0h1m-28 1h1m5 0h1m1 0h2m5 0h1m2 0h3m3 0h2m1 0h1m-28 1h7m2 0h1m3 0h3m1 0h3m1 0h1m2 0h3"/></svg>`
+      }
+    };
+    const qrFrame = document.getElementById('qr-frame');
+    const qrTitle = document.getElementById('qr-title');
+    const qrDesc = document.getElementById('qr-desc');
+    const qrBtns = document.querySelectorAll('.qr-tab-btn');
+    function renderQr(key) {
+      const q = qrCatalog[key];
+      if (!q || !qrFrame) return;
+      qrFrame.innerHTML = q.svg;
+      qrTitle.textContent = q.title;
+      qrDesc.textContent = q.desc;
+      qrBtns.forEach(b => b.classList.toggle('active', b.dataset.qr === key));
+    }
+    qrBtns.forEach(b => b.addEventListener('click', () => renderQr(b.dataset.qr)));
+    renderQr('android');
   </script>
 </body>
 </html>
