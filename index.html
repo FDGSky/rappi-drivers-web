@@ -2928,9 +2928,20 @@
       .scroll-cue svg { animation: none !important; }
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--rd-lime);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute; left: -999px; top: 8px; z-index: 600;
+      background: #1A1404; color: #FFD400; padding: 10px 16px; border-radius: 8px; font-weight: 700;
+    }
+    .skip-link:focus { left: 12px; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#servicios">Ir al contenido principal</a>
 
   <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -3814,6 +3825,10 @@
                   <input id="drv-carnet" type="checkbox" required />
                   <span>Carnet de circulación / título de propiedad y seguro RCV vigente.</span>
                 </label>
+                <label class="glass-check-row">
+                  <input id="drv-consent" type="checkbox" required />
+                  <span>Acepto la <button type="button" data-legal="privacidad" style="color:var(--rd-lime);text-decoration:underline;font-weight:700">Política de Privacidad</button> para el envío de esta postulación.</span>
+                </label>
               </div>
 
               <button type="submit" class="btn btn-gradient btn-full">
@@ -4086,6 +4101,8 @@
             <li><button type="button" data-legal="privacidad">Política de Privacidad</button></li>
             <li><button type="button" data-legal="terminos">Términos y Condiciones</button></li>
             <li><button type="button" data-legal="prohibidos">Artículos Prohibidos</button></li>
+            <li><button type="button" data-legal="reembolsos">Cancelaciones y Reembolsos</button></li>
+            <li><button type="button" data-legal="cookies">Política de Cookies</button></li>
             <li><button type="button" data-legal="datos">Eliminación de Cuenta y Datos</button></li>
           </ul>
         </div>
@@ -4098,6 +4115,8 @@
           <button type="button" data-legal="privacidad">Privacidad</button>
           <button type="button" data-legal="terminos">Términos</button>
           <button type="button" data-legal="prohibidos">Envíos Restringidos</button>
+          <button type="button" data-legal="reembolsos">Cancelaciones</button>
+          <button type="button" data-legal="cookies">Cookies</button>
           <button type="button" data-legal="datos">Eliminar mis Datos</button>
         </div>
         <p>
@@ -4658,6 +4677,14 @@
       prohibidos: {
         title: 'Artículos Prohibidos y Envíos Restringidos',
         body: `<p>Por seguridad de clientes y conductores de <strong>Rappi Drivers, C.A.</strong>, queda prohibido transportar:</p><ul><li>Sustancias ilícitas o mercancía ilegal.</li><li>Armas, explosivos o materiales inflamables/corrosivos.</li><li>Dinero en efectivo o valores sin declaración previa.</li><li>Animales vivos o artículos frágiles sin embalaje seguro.</li></ul>`
+      },
+      reembolsos: {
+        title: 'Cancelaciones y Reembolsos',
+        body: `<p>Puedes cancelar una solicitud sin costo antes de que el repartidor haya retirado el pedido o realizado la compra.</p><p>Si ocurre algún inconveniente con un envío o cobro, escríbenos de inmediato a nuestro WhatsApp oficial <strong>+58 422-1808998</strong> con el detalle del pedido para revisar el caso y coordinar la solución o devolución correspondiente.</p>`
+      },
+      cookies: {
+        title: 'Política de Cookies',
+        body: `<p><strong>Este sitio web no instala cookies propias de rastreo, analítica ni publicidad.</strong></p><p>No utilizamos Google Analytics, píxeles publicitarios ni rastreadores de comportamiento. Únicamente cargamos tipografías web para mostrar correctamente el diseño y los enlaces externos (como WhatsApp, Google Play o redes sociales) aplican sus propias políticas al abrirlos.</p>`
       },
       datos: {
         title: 'Eliminación de Cuenta y Datos',
