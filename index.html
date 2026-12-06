@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rappi Drivers — Delivery, Mandaditos y Envíos en Barinas</title>
-  <meta name="description" content="Mandaditos, compras en farmacias y supermercados, delivery local y envíos nacionales en Barinas. Pide desde la app o cotiza directo por WhatsApp.">
+  <meta name="description" content="Mandaditos, compras locales, delivery y envíos nacionales en Barinas. Descarga la app o cotiza directo por WhatsApp.">
   <meta name="theme-color" content="#161207">
   <link rel="icon" href="./assets/rappi_logo.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,8 @@
       --border: #E5E4DE;
       --dark-card: #211C0D;
       --dark-border: rgba(255, 255, 255, 0.14);
-      --green-wa: #16803C;
+      --wa-green: #169C46;
+      --wa-green-hover: #128039;
       --radius-sm: 12px;
       --radius-md: 18px;
       --radius-lg: 24px;
@@ -75,14 +76,14 @@
       padding: 0 24px;
     }
 
-    /* ===== TOP HEADER (Transparent over full-bleed hero -> White on scroll) ===== */
+    /* ===== TOP HEADER (Transparent -> White on Scroll, CTA = Descargar App) ===== */
     .site-header {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 120;
-      background: linear-gradient(180deg, rgba(14, 11, 4, 0.82) 0%, rgba(14, 11, 4, 0) 100%);
+      background: linear-gradient(180deg, rgba(14, 11, 4, 0.84) 0%, rgba(14, 11, 4, 0) 100%);
       transition: background 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
       border-bottom: 1px solid transparent;
     }
@@ -99,12 +100,7 @@
       gap: 20px;
       min-height: 74px;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
     .brand img {
       width: 44px;
       height: 44px;
@@ -122,12 +118,7 @@
       color: var(--white);
       transition: color 0.2s ease;
     }
-    .brand-city {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--yellow);
-      transition: color 0.2s ease;
-    }
+    .brand-city { font-size: 14px; font-weight: 600; color: var(--yellow); transition: color 0.2s ease; }
     .site-header.scrolled .brand-name { color: var(--ink); }
     .site-header.scrolled .brand-city { color: var(--muted); }
     .site-header.scrolled .brand img { border-color: var(--ink); }
@@ -146,7 +137,7 @@
     }
     .nav-links a:hover { background: rgba(255, 255, 255, 0.14); color: var(--yellow); }
     .site-header.scrolled .nav-links a { color: var(--ink); }
-    .site-header.scrolled .nav-links a:hover { background: var(--surface); color: var(--ink); }
+    .site-header.scrolled .nav-links a:hover { background: var(--surface); }
 
     .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .btn {
@@ -169,6 +160,8 @@
     .btn-yellow:hover { background: var(--yellow-hover); box-shadow: 0 8px 20px rgba(255, 212, 0, 0.3); }
     .btn-dark { background: var(--ink); color: var(--white); }
     .btn-dark:hover { background: #2D2614; }
+    .btn-wa { background: var(--wa-green); color: var(--white); }
+    .btn-wa:hover { background: var(--wa-green-hover); box-shadow: 0 8px 22px rgba(22, 156, 70, 0.3); }
     .site-header.scrolled .header-cta { background: var(--ink); color: var(--yellow); }
 
     .menu-toggle {
@@ -248,11 +241,7 @@
       z-index: 3;
       pointer-events: none;
     }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 600px;
-    }
+    .hero-content { position: relative; z-index: 2; max-width: 600px; }
     .hero h1 {
       font-family: var(--font-display);
       font-weight: 800;
@@ -272,7 +261,7 @@
       max-width: 530px;
     }
 
-    /* Clean Direct Quote Widget (¿Qué servicio quieres? + ¿Dónde te encuentras?) */
+    /* Direct Quote Widget (WhatsApp Green Submit) */
     .order-widget {
       background: var(--white);
       border-radius: var(--radius-lg);
@@ -280,12 +269,7 @@
       box-shadow: var(--shadow-lg);
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
-    .widget-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
+    .widget-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .widget-tab {
       min-height: 40px;
       padding: 8px 15px;
@@ -299,22 +283,9 @@
       transition: all 0.15s ease;
     }
     .widget-tab:hover { border-color: var(--ink); }
-    .widget-tab.active {
-      background: var(--ink);
-      color: var(--yellow);
-      border-color: var(--ink);
-    }
-    .widget-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .widget-tab.active { background: var(--ink); color: var(--yellow); border-color: var(--ink); }
+    .widget-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .input-box { position: relative; display: flex; align-items: center; }
     .input-box svg {
       position: absolute;
       left: 14px;
@@ -333,7 +304,6 @@
       color: var(--ink);
       font-size: 15px;
       font-weight: 500;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
     .input-box input:focus { background: var(--white); border-color: var(--ink); outline: none; }
     .input-box input::placeholder { color: #6B6454; }
@@ -351,27 +321,21 @@
       padding: 12px 22px;
       border-radius: 14px;
       border: 0;
-      background: var(--ink);
-      color: var(--yellow);
+      background: var(--wa-green);
+      color: var(--white);
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      transition: background 0.15s ease, transform 0.14s ease;
+      gap: 9px;
+      transition: background 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
     }
-    .widget-submit:hover { background: #2D2614; }
+    .widget-submit:hover { background: var(--wa-green-hover); box-shadow: 0 8px 20px rgba(22, 156, 70, 0.3); }
     .widget-submit:active { transform: scale(0.98); }
 
-    /* Beloved Store Buttons */
-    .hero-meta-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-    }
+    /* Store Buttons */
+    .hero-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
     .store-pill {
       display: inline-flex;
       align-items: center;
@@ -391,7 +355,7 @@
     .store-pill span { display: block; font-size: 14px; font-weight: 800; line-height: 1.2; }
 
     /* ===== COMMON SECTIONS ===== */
-    section { padding: 54px 0; }
+    section { padding: 58px 0; }
     section[id] { scroll-margin-top: 86px; }
     .sec-head {
       display: flex;
@@ -399,29 +363,32 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
     .sec-head h2 {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
-      line-height: 1.15;
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      line-height: 1.13;
       letter-spacing: -0.02em;
-      margin: 0 0 6px;
+      margin: 0 0 8px;
     }
-    .sec-head p { margin: 0; font-size: 15.5px; color: var(--muted); max-width: 600px; }
+    .sec-head p { margin: 0; font-size: 16px; color: var(--muted); max-width: 620px; }
+    .sec-head-center {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-inline: auto;
+    }
+    .sec-head-center p { margin-inline: auto; }
 
-    /* ===== COMERCIOS ALIADOS (Right below the Hero!) ===== */
+    /* ===== COMERCIOS ALIADOS ===== */
     .allies-sec {
-      padding: 28px 0 44px;
+      padding: 28px 0 46px;
       background: var(--white);
       border-bottom: 1px solid var(--border);
     }
-    .allies-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .allies-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
     .ally-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -455,33 +422,15 @@
       flex-shrink: 0;
     }
     .ally-icon img { width: 100%; height: 100%; object-fit: cover; }
-    .ally-card strong {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.2;
-      color: var(--ink);
-    }
-    .ally-card span {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.3;
-    }
-    .ally-join {
-      background: var(--yellow-soft);
-      border: 1.5px dashed rgba(22, 18, 7, 0.35);
-    }
+    .ally-card strong { font-family: var(--font-display); font-size: 15px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+    .ally-card span { font-size: 13.5px; color: var(--muted); line-height: 1.3; }
+    .ally-join { background: var(--yellow-soft); border: 1.5px dashed rgba(22, 18, 7, 0.35); }
     .ally-join:hover { background: var(--yellow); border-style: solid; }
     .ally-join .ally-icon { background: var(--ink); color: var(--yellow); font-size: 20px; font-weight: 800; }
 
-    /* ===== SINGLE COMPACT INTERACTIVE SERVICES PANEL ===== */
-    .services-sec { padding: 52px 0; background: var(--white); }
-    .svc-selector {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
+    /* ===== SINGLE COMPACT INTERACTIVE SERVICES (NO BADGES ON PHOTOS) ===== */
+    .services-sec { padding: 54px 0; background: var(--white); }
+    .svc-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .svc-tab {
       display: inline-flex;
       align-items: center;
@@ -498,20 +447,7 @@
       transition: all 0.16s ease;
     }
     .svc-tab:hover { border-color: var(--ink); background: var(--yellow-soft); }
-    .svc-tab.active {
-      background: var(--ink);
-      color: var(--yellow);
-      border-color: var(--ink);
-      box-shadow: var(--shadow-sm);
-    }
-    .svc-tab .tab-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--yellow);
-      display: none;
-    }
-    .svc-tab.active .tab-dot { display: inline-block; }
+    .svc-tab.active { background: var(--ink); color: var(--yellow); border-color: var(--ink); box-shadow: var(--shadow-sm); }
 
     .svc-stage {
       background: var(--surface);
@@ -520,35 +456,10 @@
       overflow: hidden;
       box-shadow: var(--shadow-sm);
     }
-    .svc-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      align-items: stretch;
-    }
+    .svc-panel { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: stretch; }
     .svc-panel.hidden { display: none; }
-    .svc-panel-media {
-      position: relative;
-      min-height: 290px;
-      max-height: 360px;
-      background: var(--ink);
-      overflow: hidden;
-    }
-    .svc-panel-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .svc-panel-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: var(--yellow);
-      color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-    }
+    .svc-panel-media { min-height: 290px; max-height: 360px; background: var(--ink); overflow: hidden; }
+    .svc-panel-media img { width: 100%; height: 100%; object-fit: cover; }
     .svc-panel-body {
       padding: 28px 32px;
       display: flex;
@@ -557,39 +468,12 @@
       gap: 12px;
       background: var(--white);
     }
-    .svc-panel-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .svc-panel-title { display: flex; align-items: center; gap: 10px; }
     .svc-panel-title img { width: 32px; height: 32px; border-radius: 8px; }
-    .svc-panel-body h3 {
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 800;
-      margin: 0;
-      letter-spacing: -0.015em;
-    }
-    .svc-panel-body > p {
-      font-size: 15.5px;
-      color: var(--muted);
-      margin: 0;
-    }
-    .svc-bullets {
-      list-style: none;
-      padding: 0;
-      margin: 4px 0 8px;
-      display: grid;
-      gap: 8px;
-    }
-    .svc-bullets li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--ink-2);
-    }
+    .svc-panel-body h3 { font-family: var(--font-display); font-size: 25px; font-weight: 800; margin: 0; letter-spacing: -0.015em; }
+    .svc-panel-body > p { font-size: 15.5px; color: var(--muted); margin: 0; }
+    .svc-bullets { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 8px; }
+    .svc-bullets li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); }
     .svc-bullets li::before {
       content: "✓";
       width: 22px;
@@ -604,31 +488,12 @@
       font-weight: 800;
       flex-shrink: 0;
     }
-    .svc-panel-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
+    .svc-panel-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
 
     /* ===== HOW IT WORKS ===== */
-    .steps-sec {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .step-card {
-      background: var(--white);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px;
-    }
+    .steps-sec { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .step-card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 24px; }
     .step-num {
       width: 42px;
       height: 42px;
@@ -646,43 +511,20 @@
     .step-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 800; margin: 0 0 6px; }
     .step-card p { font-size: 15px; color: var(--muted); margin: 0; }
 
-    /* ===== DARK APP SHOWCASE ===== */
+    /* ===== DARK APP SHOWCASE (NO KICKER TAG + ANIMATED PHONE SWAP) ===== */
     .app-sec { background: var(--ink); color: var(--white); }
-    .app-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 48px;
-      align-items: center;
-    }
-    .app-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 212, 0, 0.14);
-      color: var(--yellow);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 16px;
-    }
+    .app-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px; align-items: center; }
     .app-copy h2 {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
-      line-height: 1.12;
+      font-size: clamp(2.1rem, 3.6vw, 2.95rem);
+      line-height: 1.1;
       letter-spacing: -0.02em;
-      margin: 0 0 14px;
+      margin: 0 0 16px;
     }
-    .app-copy > p { font-size: 16px; color: #D7D2C5; margin: 0 0 22px; }
-    .app-points {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 26px;
-      display: grid;
-      gap: 13px;
-    }
-    .app-points li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: #EFECE4; }
+    .app-copy > p { font-size: 16.5px; color: #D7D2C5; margin: 0 0 24px; }
+    .app-points { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }
+    .app-points li { display: flex; align-items: flex-start; gap: 12px; font-size: 15.5px; color: #EFECE4; }
     .app-check {
       width: 24px;
       height: 24px;
@@ -701,23 +543,57 @@
     .store-pill-dark-surface { background: var(--white); color: var(--ink); border-color: transparent; }
     .store-pill-dark-surface:hover { background: var(--yellow); border-color: var(--yellow); }
 
-    .app-stage { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    /* Animated 3D Phone Swap Stage */
+    .app-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      perspective: 1100px;
+    }
     .phone-frame {
-      width: 288px;
+      width: 292px;
       max-width: 100%;
       background: #0D0B05;
       border-radius: 38px;
       padding: 12px;
       border: 3px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease;
+      transform-style: preserve-3d;
+    }
+    .phone-frame.swap-left {
+      transform: rotateY(-12deg) translateX(-8px) scale(0.96);
+      box-shadow: 0 18px 42px rgba(255, 212, 0, 0.14);
+    }
+    .phone-frame.swap-right {
+      transform: rotateY(12deg) translateX(8px) scale(0.96);
+      box-shadow: 0 18px 42px rgba(255, 212, 0, 0.14);
     }
     .phone-screen {
       border-radius: 28px;
       overflow: hidden;
       background: #141414;
       aspect-ratio: 384 / 774;
+      position: relative;
     }
-    .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
+    .phone-track {
+      display: flex;
+      width: 400%;
+      height: 100%;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .phone-slide {
+      width: 25%;
+      height: 100%;
+      flex-shrink: 0;
+    }
+    .phone-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
     .screen-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .screen-tab {
       min-height: 42px;
@@ -729,19 +605,27 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.18s ease;
     }
     .screen-tab:hover { border-color: var(--yellow); }
     .screen-tab.active { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
-    .screen-caption { font-size: 14px; color: #D7D2C5; text-align: center; min-height: 22px; }
+    .screen-caption { font-size: 14.5px; color: #D7D2C5; text-align: center; min-height: 22px; }
 
-    /* ===== DUAL PARTNER SECTION (Conductores + Comercios) ===== */
+    /* ===== EQUAL-HEIGHT DUAL PARTNER SECTION (Conductores + Comercios) ===== */
+    .partner-head h2 {
+      font-size: clamp(2.15rem, 3.8vw, 3.05rem);
+    }
     .partner-grid {
       display: grid;
       grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: 36px;
-      align-items: start;
+      gap: 32px;
+      align-items: stretch;
     }
-    .partner-cards { display: grid; gap: 16px; }
+    .partner-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
     .partner-photo {
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -754,18 +638,23 @@
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 20px 22px;
     }
+    .partner-info-card:last-child { flex: 1; display: flex; flex-direction: column; justify-content: center; }
     .partner-info-card h3 { font-family: var(--font-display); font-size: 19px; font-weight: 800; margin: 0 0 8px; }
     .partner-info-card p { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
+    .partner-info-card p:last-child { margin-bottom: 0; }
     .req-list { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; display: grid; gap: 6px; }
 
     .form-card {
       background: var(--white);
       border: 2px solid var(--ink);
       border-radius: var(--radius-lg);
-      padding: 26px;
+      padding: 28px;
       box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
     .form-switch {
       display: grid;
@@ -775,10 +664,10 @@
       padding: 6px;
       border-radius: 16px;
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .form-switch button {
-      min-height: 44px;
+      min-height: 46px;
       border: 0;
       border-radius: 12px;
       background: transparent;
@@ -788,7 +677,15 @@
       cursor: pointer;
     }
     .form-switch button.active { background: var(--ink); color: var(--yellow); }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .partner-form {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
     .field label {
@@ -813,8 +710,8 @@
       cursor: pointer;
     }
     .field input, .field select {
-      min-height: 48px;
-      padding: 11px 14px;
+      min-height: 50px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1.5px solid #CFCBC0;
       background: var(--white);
@@ -827,12 +724,12 @@
       box-shadow: 0 0 0 3px rgba(255, 212, 0, 0.45);
     }
 
-    .checks-group { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: 4px; }
+    .checks-group { grid-column: 1 / -1; display: grid; gap: 12px; margin-top: 6px; }
     .check-row {
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--ink-2);
       cursor: pointer;
       line-height: 1.45;
@@ -850,7 +747,7 @@
       cursor: pointer;
       position: relative;
     }
-    .check-row input[type="checkbox"]:checked { background: var(--ink); }
+    .check-row input[type="checkbox"]:checked { background: var(--wa-green); border-color: var(--wa-green); }
     .check-row input[type="checkbox"]:checked::after {
       content: "";
       position: absolute;
@@ -858,17 +755,16 @@
       top: 2px;
       width: 6px;
       height: 11px;
-      border: solid var(--yellow);
+      border: solid var(--white);
       border-width: 0 2.5px 2.5px 0;
       transform: rotate(45deg);
     }
     .form-submit {
       width: 100%;
-      margin-top: 16px;
-      min-height: 52px;
+      min-height: 54px;
       border-radius: 14px;
-      background: var(--yellow);
-      color: var(--ink);
+      background: var(--wa-green);
+      color: var(--white);
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
@@ -876,15 +772,21 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      border: 2px solid var(--ink);
+      border: 0;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
     }
-    .form-submit:hover { background: var(--yellow-hover); }
-    .form-feedback { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--green-wa); min-height: 20px; }
+    .form-submit:hover { background: var(--wa-green-hover); box-shadow: 0 10px 24px rgba(22, 156, 70, 0.28); }
+    .form-feedback { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--wa-green); min-height: 20px; }
     .hidden { display: none !important; }
 
-    /* ===== FAQ ===== */
+    /* ===== CENTERED FAQ ===== */
     .faq-sec { background: var(--surface); border-top: 1px solid var(--border); }
-    .faq-list { display: grid; gap: 12px; max-width: 860px; }
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
     .faq-item {
       background: var(--white);
       border: 1.5px solid var(--border);
@@ -894,7 +796,7 @@
     .faq-item summary {
       list-style: none;
       cursor: pointer;
-      padding: 18px 22px;
+      padding: 19px 24px;
       font-size: 16.5px;
       font-weight: 700;
       display: flex;
@@ -918,28 +820,37 @@
       transition: transform 0.2s ease, background 0.2s ease;
     }
     .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--yellow); }
-    .faq-body { padding: 0 22px 18px; font-size: 15px; color: var(--muted); }
+    .faq-body { padding: 0 24px 20px; font-size: 15px; color: var(--muted); }
 
-    /* ===== SOCIAL + FOOTER ===== */
-    .social-strip { background: var(--white); border-top: 1px solid var(--border); padding: 36px 0; }
-    .social-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .social-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    /* ===== CENTERED OFFICIAL CHANNELS (NO LINKTREE) ===== */
+    .social-strip { background: var(--white); border-top: 1px solid var(--border); padding: 48px 0; }
+    .social-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+    .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .social-btn {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      min-height: 46px;
-      padding: 10px 16px;
+      min-height: 48px;
+      padding: 10px 20px;
       border-radius: var(--radius-pill);
       border: 1.5px solid var(--border);
       background: var(--surface);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--ink);
+      transition: all 0.15s ease;
     }
-    .social-btn:hover { border-color: var(--ink); background: var(--yellow-soft); }
-    .social-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .social-btn:hover { border-color: var(--ink); background: var(--yellow-soft); transform: translateY(-1px); }
+    .social-btn-wa:hover { border-color: var(--wa-green); background: #E9F9EF; color: var(--wa-green-hover); }
+    .social-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
 
+    /* ===== FOOTER ===== */
     .site-footer { background: var(--ink); color: #E8E4D8; padding: 52px 0 34px; }
     .footer-grid {
       display: grid;
@@ -1060,9 +971,7 @@
     .modal-body li { margin-bottom: 6px; }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 1080px) {
-      .allies-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
+    @media (max-width: 1080px) { .allies-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 980px) {
       .nav-links { display: none; }
       .menu-toggle { display: inline-flex; }
@@ -1073,7 +982,7 @@
     }
     @media (max-width: 640px) {
       .wrap { padding: 0 16px; }
-      section { padding: 42px 0; }
+      section { padding: 44px 0; }
       .hero { min-height: auto; padding: 94px 0 66px; }
       .hero-bg { object-position: 78% 18%; }
       .hero-scrim {
@@ -1087,6 +996,9 @@
       .widget-submit { width: 100%; justify-content: center; }
       .cookie-bar { left: 10px; right: 10px; bottom: 8px; max-width: none; padding: 8px 10px; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .phone-track, .phone-frame { transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1095,7 +1007,7 @@
   <!-- HEADER -->
   <header class="site-header" id="topHeader">
     <div class="wrap header-inner">
-      <a href="#inicio" class="brand" aria-label="Rappi Drivers inicio">
+      <a href="./index.html" class="brand" aria-label="Rappi Drivers inicio">
         <img src="./assets/rappi_logo.webp" alt="Logo Rappi Drivers" width="44" height="44">
         <span class="brand-text">
           <span class="brand-name">Rappi Drivers</span>
@@ -1105,16 +1017,14 @@
 
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#comercios-aliados">Comercios Aliados</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#app">La App</a>
-        <a href="#aliados">Conductores y Comercios</a>
+        <a href="./mandadito.html">Mandadito</a>
+        <a href="./conductores.html">Conductores</a>
+        <a href="./comercios.html">Afiliar Comercio</a>
         <a href="#faq">Preguntas</a>
       </nav>
 
       <div class="header-actions">
-        <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20servicio%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-yellow header-cta">
-          Pedir por WhatsApp
-        </a>
+        <a href="#app" class="btn btn-yellow header-cta">Descargar App</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menú">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -1123,11 +1033,11 @@
 
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#comercios-aliados">Comercios Aliados</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#app">La App</a>
-      <a href="#aliados">Conductores y Comercios</a>
+      <a href="./mandadito.html">Landing Mandadito</a>
+      <a href="./conductores.html">Landing Conductores</a>
+      <a href="./comercios.html">Landing Comercios</a>
       <a href="#faq">Preguntas frecuentes</a>
-      <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20servicio%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-dark">Pedir por WhatsApp</a>
+      <a href="#app" class="btn btn-dark">Descargar App</a>
     </div>
   </header>
 
@@ -1142,7 +1052,7 @@
           <h1>Tu ciudad en la puerta de <span>tu casa.</span></h1>
           <p class="hero-lead">Mandaditos, compras locales, delivery y envíos con motorizados en Barinas. Indícanos qué necesitas y dónde te encuentras.</p>
 
-          <!-- Simplified Quote Widget: ¿Qué servicio quieres? + ¿Dónde te encuentras? -->
+          <!-- Direct Quote Widget -->
           <form class="order-widget" id="quickOrderForm" novalidate>
             <div class="widget-tabs" role="tablist" aria-label="Elige tu servicio">
               <button type="button" class="widget-tab active" data-service="Mandadito" data-ph="¿Qué servicio quieres?" role="tab" aria-selected="true">Mandadito</button>
@@ -1165,8 +1075,8 @@
             <div class="widget-footer">
               <span class="widget-note">Te cotizamos al instante por WhatsApp</span>
               <button type="submit" class="widget-submit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.29.15.46.12.64-.07.17-.2.74-.86.93-1.16.2-.29.39-.24.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
                 Cotizar por WhatsApp
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </button>
             </div>
           </form>
@@ -1193,15 +1103,15 @@
       </div>
     </section>
 
-    <!-- COMERCIOS ALIADOS (Directly in the white transition area after the Hero) -->
+    <!-- COMERCIOS ALIADOS -->
     <section class="allies-sec" id="comercios-aliados">
       <div class="wrap">
         <div class="sec-head">
           <div>
             <h2>Comercios Aliados</h2>
-            <p>Rubros y aliados disponibles en nuestra red de entregas en Barinas y dentro de la app oficial.</p>
+            <p>Rubros y aliados disponibles en nuestra red de entregas en Barinas y dentro de la app.</p>
           </div>
-          <button type="button" class="btn btn-dark" id="openBizFromAllies">Afiliar mi comercio →</button>
+          <a href="./comercios.html" class="btn btn-dark">Afiliar mi comercio →</a>
         </div>
 
         <div class="allies-grid">
@@ -1211,7 +1121,7 @@
             <span>Aliado de traslados urbanos en carro y moto</span>
           </a>
 
-          <button type="button" class="ally-card" data-quote-cat="Delivery" data-quote-txt="Pedido de comida rápida o pizzería">
+          <button type="button" class="ally-card" data-quote-cat="Delivery" data-quote-txt="Pedido de comida o pizzería">
             <span class="ally-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M16 3v18M16 3c3 0 4 2.5 4 6s-1 5-4 5"/></svg>
             </span>
@@ -1219,7 +1129,7 @@
             <span>Restaurantes y pizzerías en la app</span>
           </button>
 
-          <button type="button" class="ally-card" data-quote-cat="Delivery" data-quote-txt="Pedido de heladería o postres">
+          <button type="button" class="ally-card" data-quote-cat="Delivery" data-quote-txt="Pedido de heladería">
             <span class="ally-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11a5 5 0 0 1 10 0c0 1.5-.8 2.8-2 3.5L12 21l-3-6.5A4 4 0 0 1 7 11Z"/></svg>
             </span>
@@ -1243,16 +1153,16 @@
             <span>Compras del día y bodegones</span>
           </button>
 
-          <button type="button" class="ally-card ally-join" id="allyJoinCard">
+          <a href="./comercios.html" class="ally-card ally-join">
             <span class="ally-icon" aria-hidden="true">+</span>
             <strong>Suma tu negocio</strong>
             <span>Registra tu marca como comercio aliado</span>
-          </button>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- SINGLE COMPACT INTERACTIVE SERVICES SECTION -->
+    <!-- SINGLE COMPACT INTERACTIVE SERVICES SECTION (ZERO PHOTO BADGES) -->
     <section class="services-sec" id="servicios">
       <div class="wrap">
         <div class="sec-head">
@@ -1260,29 +1170,20 @@
             <h2>Nuestros servicios</h2>
             <p>Selecciona un servicio para ver en qué consiste y solicitarlo al instante.</p>
           </div>
+          <a href="./mandadito.html" class="btn btn-dark">Ver página de Mandadito →</a>
         </div>
 
         <div class="svc-selector" role="tablist" aria-label="Servicios de Rappi Drivers">
-          <button type="button" class="svc-tab active" data-svc="mandadito" role="tab" aria-selected="true" aria-controls="panel-mandadito">
-            <span class="tab-dot" aria-hidden="true"></span>Mandadito Express
-          </button>
-          <button type="button" class="svc-tab" data-svc="delivery" role="tab" aria-selected="false" aria-controls="panel-delivery">
-            <span class="tab-dot" aria-hidden="true"></span>Delivery de Compras y Comida
-          </button>
-          <button type="button" class="svc-tab" data-svc="envios" role="tab" aria-selected="false" aria-controls="panel-envios">
-            <span class="tab-dot" aria-hidden="true"></span>Envíos Nacionales
-          </button>
-          <button type="button" class="svc-tab" data-svc="traslados" role="tab" aria-selected="false" aria-controls="panel-traslados">
-            <span class="tab-dot" aria-hidden="true"></span>Traslados DinoDrivers
-          </button>
+          <button type="button" class="svc-tab active" data-svc="mandadito" role="tab" aria-selected="true" aria-controls="panel-mandadito">Mandadito Express</button>
+          <button type="button" class="svc-tab" data-svc="delivery" role="tab" aria-selected="false" aria-controls="panel-delivery">Delivery de Compras y Comida</button>
+          <button type="button" class="svc-tab" data-svc="envios" role="tab" aria-selected="false" aria-controls="panel-envios">Envíos Nacionales</button>
+          <button type="button" class="svc-tab" data-svc="traslados" role="tab" aria-selected="false" aria-controls="panel-traslados">Traslados DinoDrivers</button>
         </div>
 
         <div class="svc-stage">
-          <!-- Panel 1: Mandadito -->
           <article class="svc-panel" id="panel-mandadito" role="tabpanel">
             <div class="svc-panel-media">
               <img src="./assets/svc_mandadito.webp" alt="Servicio Mandadito Express de Rappi Drivers en Barinas" width="760" height="424" loading="eager">
-              <span class="svc-panel-badge">Más solicitado</span>
             </div>
             <div class="svc-panel-body">
               <div class="svc-panel-title"><h3>Mandadito Express</h3></div>
@@ -1293,16 +1194,14 @@
                 <li>Comunicación directa con el motorizado hasta la entrega.</li>
               </ul>
               <div class="svc-panel-actions">
-                <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Mandadito%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-dark">Cotizar Mandadito →</a>
+                <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Mandadito%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-wa">Pedir por WhatsApp →</a>
               </div>
             </div>
           </article>
 
-          <!-- Panel 2: Delivery -->
           <article class="svc-panel hidden" id="panel-delivery" role="tabpanel">
             <div class="svc-panel-media">
               <img src="./assets/svc_delivery.webp" alt="Delivery de compras en farmacias, supermercados y comercios de Barinas" width="760" height="567" loading="eager">
-              <span class="svc-panel-badge">Compras locales</span>
             </div>
             <div class="svc-panel-body">
               <div class="svc-panel-title"><h3>Delivery de Compras y Comida</h3></div>
@@ -1313,16 +1212,14 @@
                 <li>Pago por Pago Móvil, efectivo o transferencia.</li>
               </ul>
               <div class="svc-panel-actions">
-                <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Delivery%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-dark">Cotizar Delivery →</a>
+                <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Delivery%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-wa">Pedir por WhatsApp →</a>
               </div>
             </div>
           </article>
 
-          <!-- Panel 3: Envíos -->
           <article class="svc-panel hidden" id="panel-envios" role="tabpanel">
             <div class="svc-panel-media">
               <img src="./assets/svc_envios.webp" alt="Retiro de paquetes para agencias de envíos nacionales en Barinas" width="760" height="424" loading="eager">
-              <span class="svc-panel-badge">Encomiendas</span>
             </div>
             <div class="svc-panel-body">
               <div class="svc-panel-title"><h3>Envíos Nacionales</h3></div>
@@ -1333,16 +1230,14 @@
                 <li>Te enviamos el soporte del despacho realizado.</li>
               </ul>
               <div class="svc-panel-actions">
-                <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Env%C3%ADo%20Nacional%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-dark">Coordinar Envío →</a>
+                <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Env%C3%ADo%20Nacional%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-wa">Coordinar por WhatsApp →</a>
               </div>
             </div>
           </article>
 
-          <!-- Panel 4: Traslados -->
           <article class="svc-panel hidden" id="panel-traslados" role="tabpanel">
             <div class="svc-panel-media">
               <img src="./assets/svc_traslados.webp" alt="Traslados urbanos en carro y moto con DinoDrivers" width="760" height="424" loading="eager">
-              <span class="svc-panel-badge">App aliada</span>
             </div>
             <div class="svc-panel-body">
               <div class="svc-panel-title">
@@ -1393,11 +1288,10 @@
       </div>
     </section>
 
-    <!-- DARK APP SHOWCASE -->
+    <!-- DARK APP SHOWCASE (NO KICKER LABEL + SMOOTH PHONE SWAP ANIMATION) -->
     <section class="app-sec on-dark" id="app">
       <div class="wrap app-grid">
         <div class="app-copy">
-          <span class="app-kicker">Aplicación oficial · iOS y Android</span>
           <h2>Pide desde tu teléfono en pocos toques</h2>
           <p>Explora las pantallas reales de Rappi Drivers. Gestiona tus mandaditos, direcciones en el mapa y categorías desde un solo lugar.</p>
           <ul class="app-points">
@@ -1425,26 +1319,31 @@
         </div>
 
         <div class="app-stage">
-          <div class="phone-frame">
+          <div class="phone-frame" id="phoneFrame">
             <div class="phone-screen">
-              <img id="appScreenImg" src="./assets/app_mandadito.webp" alt="Pantalla Mandadito de la app Rappi Drivers" width="384" height="774" loading="lazy">
+              <div class="phone-track" id="phoneTrack">
+                <div class="phone-slide"><img src="./assets/app_mandadito.webp" alt="Pantalla Mandadito de Rappi Drivers" width="384" height="774" loading="eager"></div>
+                <div class="phone-slide"><img src="./assets/app_home.webp" alt="Pantalla Inicio de Rappi Drivers" width="384" height="774" loading="eager"></div>
+                <div class="phone-slide"><img src="./assets/app_map.webp" alt="Pantalla Mapa de Rappi Drivers" width="384" height="774" loading="eager"></div>
+                <div class="phone-slide"><img src="./assets/app_cats.webp" alt="Pantalla Categorías de Rappi Drivers" width="384" height="774" loading="eager"></div>
+              </div>
             </div>
           </div>
           <div class="screen-tabs" role="tablist" aria-label="Pantallas de la aplicación">
-            <button type="button" class="screen-tab active" data-src="./assets/app_mandadito.webp" data-caption="Mandadito: indica los detalles de tu encargo." role="tab" aria-selected="true">Mandadito</button>
-            <button type="button" class="screen-tab" data-src="./assets/app_home.webp" data-caption="Inicio: acceso directo a tus servicios principales." role="tab" aria-selected="false">Inicio</button>
-            <button type="button" class="screen-tab" data-src="./assets/app_map.webp" data-caption="Mapa: fija tu ubicación precisa dentro de Barinas." role="tab" aria-selected="false">Mapa</button>
-            <button type="button" class="screen-tab" data-src="./assets/app_cats.webp" data-caption="Categorías: explora rubros y comercios locales." role="tab" aria-selected="false">Categorías</button>
+            <button type="button" class="screen-tab active" data-idx="0" data-caption="Mandadito: indica los detalles de tu encargo." role="tab" aria-selected="true">Mandadito</button>
+            <button type="button" class="screen-tab" data-idx="1" data-caption="Inicio: acceso directo a tus servicios principales." role="tab" aria-selected="false">Inicio</button>
+            <button type="button" class="screen-tab" data-idx="2" data-caption="Mapa: fija tu ubicación precisa dentro de Barinas." role="tab" aria-selected="false">Mapa</button>
+            <button type="button" class="screen-tab" data-idx="3" data-caption="Categorías: explora rubros y comercios locales." role="tab" aria-selected="false">Categorías</button>
           </div>
           <div class="screen-caption" id="screenCaption">Mandadito: indica los detalles de tu encargo.</div>
         </div>
       </div>
     </section>
 
-    <!-- DUAL PARTNERS: CONDUCTORES & COMERCIOS -->
+    <!-- EQUAL-HEIGHT PARTNERS: CONDUCTORES & COMERCIOS (BIGGER TITLE + GREEN WHATSAPP CTA) -->
     <section id="aliados">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head partner-head">
           <div>
             <h2>Crece con Rappi Drivers</h2>
             <p>Únete como motorizado repartidor o registra tu comercio como aliado en Barinas.</p>
@@ -1469,7 +1368,7 @@
 
             <div class="partner-info-card">
               <h3>Registra tu comercio aliado</h3>
-              <p>Restaurantes, farmacias, heladerías, pizzerías y emprendimientos en Barinas pueden afiliarse a nuestra red de entregas.</p>
+              <p>Restaurantes, farmacias, heladerías, pizzerías y emprendimientos en Barinas pueden afiliarse a nuestra red de entregas locales.</p>
             </div>
           </div>
 
@@ -1480,7 +1379,7 @@
             </div>
 
             <!-- Driver Form -->
-            <form id="driverForm" novalidate>
+            <form id="driverForm" class="partner-form" novalidate>
               <div class="form-grid">
                 <div class="field full">
                   <label for="dName">Nombre y apellido</label>
@@ -1521,12 +1420,17 @@
                   </label>
                 </div>
               </div>
-              <button type="submit" class="form-submit">Enviar solicitud por WhatsApp →</button>
-              <div class="form-feedback" id="driverFeedback" role="status" aria-live="polite"></div>
+              <div>
+                <button type="submit" class="form-submit">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.29.15.46.12.64-.07.17-.2.74-.86.93-1.16.2-.29.39-.24.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
+                  Enviar solicitud por WhatsApp →
+                </button>
+                <div class="form-feedback" id="driverFeedback" role="status" aria-live="polite"></div>
+              </div>
             </form>
 
             <!-- Business Form -->
-            <form id="bizForm" class="hidden" novalidate>
+            <form id="bizForm" class="partner-form hidden" novalidate>
               <div class="form-grid">
                 <div class="field full">
                   <label for="bName">Nombre del comercio</label>
@@ -1563,22 +1467,25 @@
                   </label>
                 </div>
               </div>
-              <button type="submit" class="form-submit">Enviar solicitud de comercio →</button>
-              <div class="form-feedback" id="bizFeedback" role="status" aria-live="polite"></div>
+              <div>
+                <button type="submit" class="form-submit">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.29.15.46.12.64-.07.17-.2.74-.86.93-1.16.2-.29.39-.24.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
+                  Enviar solicitud por WhatsApp →
+                </button>
+                <div class="form-feedback" id="bizFeedback" role="status" aria-live="polite"></div>
+              </div>
             </form>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- CENTERED FAQ -->
     <section class="faq-sec" id="faq">
       <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2>Preguntas frecuentes</h2>
-            <p>Respuestas claras sobre cobertura, pagos y condiciones del servicio.</p>
-          </div>
+        <div class="sec-head sec-head-center">
+          <h2>Preguntas frecuentes</h2>
+          <p>Respuestas claras sobre cobertura, pagos y condiciones del servicio.</p>
         </div>
         <div class="faq-list">
           <details class="faq-item" open>
@@ -1601,15 +1508,15 @@
       </div>
     </section>
 
-    <!-- OFFICIAL CHANNELS -->
+    <!-- CENTERED OFFICIAL CHANNELS (LINKTREE REMOVED) -->
     <section class="social-strip" aria-label="Canales oficiales de Rappi Drivers">
       <div class="wrap social-row">
         <div>
-          <h2 style="font-family:var(--font-display);font-size:22px;margin:0 0 4px;">Canales oficiales</h2>
-          <p style="margin:0;color:var(--muted);font-size:15px;">Síguenos o contáctanos únicamente a través de nuestras cuentas verificadas.</p>
+          <h2 style="font-family:var(--font-display);font-size:clamp(1.6rem,2.6vw,2.1rem);margin:0 0 6px;">Canales oficiales</h2>
+          <p style="margin:0;color:var(--muted);font-size:15.5px;">Síguenos o contáctanos únicamente a través de nuestras cuentas verificadas.</p>
         </div>
         <div class="social-links">
-          <a href="https://wa.me/584221808998" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <a href="https://wa.me/584221808998" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-wa">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.29.15.46.12.64-.07.17-.2.74-.86.93-1.16.2-.29.39-.24.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
             WhatsApp
           </a>
@@ -1628,10 +1535,6 @@
           <a href="https://www.facebook.com/profile.php?id=61595426690166" target="_blank" rel="noopener noreferrer" class="social-btn">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.87.24-1.46 1.5-1.46h1.6V4.45c-.28-.04-1.22-.12-2.32-.12-2.3 0-3.88 1.4-3.88 3.98v2.19H8v3h2.4V21h3.1Z"/></svg>
             Facebook
-          </a>
-          <a href="https://linktr.ee/rappidrivers" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l2.46-2.46a5 5 0 0 0-7.07-7.07L11.5 5.43"/><path d="M14 11a5 5 0 0 0-7.54-.54L4 12.92a5 5 0 0 0 7.07 7.07l1.42-1.41"/></svg>
-            Linktree
           </a>
         </div>
       </div>
@@ -1654,21 +1557,21 @@
         </div>
 
         <div class="footer-col">
-          <h4>Servicios</h4>
+          <h4>Páginas dedicadas</h4>
           <ul>
-            <li><a href="#comercios-aliados">Comercios Aliados</a></li>
-            <li><a href="#servicios">Mandadito y Delivery</a></li>
-            <li><a href="#servicios">Envíos Nacionales</a></li>
+            <li><a href="./mandadito.html">Landing Mandadito y Delivery</a></li>
+            <li><a href="./conductores.html">Landing Conductores</a></li>
+            <li><a href="./comercios.html">Landing Comercios Aliados</a></li>
             <li><a href="https://fdgsky.github.io/dino-drivers-web/" target="_blank" rel="noopener noreferrer">Traslados DinoDrivers ↗</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Comunidad</h4>
+          <h4>Accesos rápidos</h4>
           <ul>
+            <li><a href="#comercios-aliados">Comercios Aliados</a></li>
+            <li><a href="#servicios">Servicios</a></li>
             <li><a href="#app">Descargar la App</a></li>
-            <li><a href="#aliados">Trabaja como Conductor</a></li>
-            <li><a href="#aliados">Registra tu Comercio</a></li>
             <li><a href="#faq">Preguntas frecuentes</a></li>
           </ul>
         </div>
@@ -1820,7 +1723,7 @@
         });
       });
 
-      // Hero Simplified Quote Widget
+      // Hero Quote Widget
       let selectedService = 'Mandadito';
       const widgetTabs = document.querySelectorAll('.widget-tab');
       const detailInput = document.getElementById('serviceDetailInput');
@@ -1847,7 +1750,6 @@
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
 
-      // Comercios Aliados quick-quote cards
       document.querySelectorAll('.ally-card[data-quote-cat]').forEach(card => {
         card.addEventListener('click', () => {
           selectHeroTab(card.dataset.quoteCat);
@@ -1857,7 +1759,7 @@
         });
       });
 
-      // Single Interactive Services Panel Tabs
+      // Single Interactive Services Panel
       const svcTabs = document.querySelectorAll('.svc-tab');
       const svcPanels = document.querySelectorAll('.svc-panel');
       svcTabs.forEach(tab => {
@@ -1872,20 +1774,36 @@
         });
       });
 
-      // Interactive App Screens
-      const screenImg = document.getElementById('appScreenImg');
+      // Animated 3D Phone Swap Carousel
+      const phoneTrack = document.getElementById('phoneTrack');
+      const phoneFrame = document.getElementById('phoneFrame');
       const screenCaption = document.getElementById('screenCaption');
+      let currentIdx = 0;
+      let swapTimer = null;
+
       document.querySelectorAll('.screen-tab').forEach(tab => {
         tab.addEventListener('click', () => {
+          const nextIdx = Number(tab.dataset.idx);
+          if (nextIdx === currentIdx) return;
+          const dirClass = nextIdx > currentIdx ? 'swap-left' : 'swap-right';
+          currentIdx = nextIdx;
+
           document.querySelectorAll('.screen-tab').forEach(t => {
-            t.classList.remove('active');
-            t.setAttribute('aria-selected', 'false');
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
           });
-          tab.classList.add('active');
-          tab.setAttribute('aria-selected', 'true');
-          screenImg.src = tab.dataset.src;
-          screenImg.alt = `Pantalla ${tab.textContent.trim()} de la app Rappi Drivers`;
+
+          phoneFrame.classList.remove('swap-left', 'swap-right');
+          void phoneFrame.offsetWidth;
+          phoneFrame.classList.add(dirClass);
+          phoneTrack.style.transform = `translateX(-${nextIdx * 25}%)`;
           screenCaption.textContent = tab.dataset.caption;
+
+          clearTimeout(swapTimer);
+          swapTimer = setTimeout(() => {
+            phoneFrame.classList.remove('swap-left', 'swap-right');
+          }, 260);
         });
       });
 
@@ -1906,14 +1824,6 @@
       }
       tabDriver.addEventListener('click', () => showForm('driver'));
       tabBiz.addEventListener('click', () => showForm('biz'));
-
-      function jumpToBizForm() {
-        showForm('biz');
-        document.getElementById('aliados').scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => document.getElementById('bName').focus(), 400);
-      }
-      document.getElementById('openBizFromAllies').addEventListener('click', jumpToBizForm);
-      document.getElementById('allyJoinCard').addEventListener('click', jumpToBizForm);
 
       driverForm.addEventListener('submit', e => {
         e.preventDefault();
@@ -1938,7 +1848,7 @@
           return;
         }
         const msg = `Hola Rappi Drivers, deseo postularme como CONDUCTOR en Barinas:\n• Nombre: ${name}\n• Cédula: ${ced}\n• WhatsApp: ${phone}\n• Moto: ${moto}\n• Sector: ${zone}\n• Documentos: Licencia vigente, Carnet de circulación y RCV confirmados.`;
-        fb.style.color = '#16803C';
+        fb.style.color = '#169C46';
         fb.textContent = 'Abriendo WhatsApp con tu postulación lista para enviar.';
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
@@ -1964,7 +1874,7 @@
           return;
         }
         const msg = `Hola Rappi Drivers, quiero afiliar mi COMERCIO ALIADO en Barinas:\n• Comercio: ${name}\n• Contacto: ${contact}\n• WhatsApp: ${phone}\n• Rubro: ${cat}\n• Ubicación: ${zone}`;
-        fb.style.color = '#16803C';
+        fb.style.color = '#169C46';
         fb.textContent = 'Abriendo WhatsApp con los datos de tu comercio listos para enviar.';
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
