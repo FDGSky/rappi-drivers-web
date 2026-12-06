@@ -1,1016 +1,2090 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-VE">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070604" />
-  <title>Rappi Drivers, C.A. — Mandadito y Delivery en Barinas</title>
-  <meta name="description" content="Rappi Drivers, C.A. en Barinas: Mandadito personalizado, delivery local desde farmacias y supermercados, envíos nacionales y traslados con DinoDrivers." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Rappi Drivers, C.A. — Mandadito y Delivery en Barinas" />
-  <meta property="og:description" content="Logística local en Barinas: Mandadito punto a punto, delivery, envíos y traslados. Tarifa visible previa y soporte directo por WhatsApp." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rappi Drivers — Delivery, Mandaditos y Envíos en Barinas</title>
+  <meta name="description" content="Mandaditos, compras en farmacias y supermercados, delivery local y envíos nacionales en Barinas. Pide desde la app o cotiza directo por WhatsApp.">
+  <meta name="theme-color" content="#FFD400">
+  <link rel="icon" href="./assets/rappi_logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070604;
-      --bg-2: #110F0A;
-      --gold: #FFD400;
-      --gold-deep: #D9B000;
-      --cream: #F6F2E7;
-      --cream-2: #ECE5D3;
-      --ink-dark: #141108;
-      --body-dark: #3B3420;
-      --muted-dark: #63583B;
-      --ink-light: #F5F1E6;
-      --muted-light: #A29A84;
-      --line-light: rgba(245, 241, 230, 0.13);
-      --line-light-strong: rgba(245, 241, 230, 0.28);
-      --line-dark: rgba(20, 17, 8, 0.15);
-      --line-dark-strong: rgba(20, 17, 8, 0.32);
-      --font-poster: "Anton", Impact, -apple-system, sans-serif;
-      --font-serif: "Instrument Serif", Georgia, serif;
-      --font-sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --yellow: #FFD400;
+      --yellow-hover: #F2C700;
+      --yellow-soft: #FFF8D6;
+      --ink: #161207;
+      --ink-2: #2D2614;
+      --muted: #524B3B;
+      --white: #FFFFFF;
+      --surface: #F7F7F4;
+      --border: #E5E4DE;
+      --dark-card: #211C0D;
+      --dark-border: rgba(255, 255, 255, 0.14);
+      --green-wa: #16803C;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 4px 16px rgba(22, 18, 7, 0.06);
+      --shadow-md: 0 14px 36px rgba(22, 18, 7, 0.11);
+      --shadow-lg: 0 24px 60px rgba(22, 18, 7, 0.16);
+      --max: 1200px;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--ink-light);
-      line-height: 1.58;
-      overflow-x: clip;
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--white);
+      overflow-x: hidden;
     }
-    body.modal-open { overflow: hidden; }
-    img, svg { display: block; max-width: 100%; }
-    img { height: auto; }
+    img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; text-decoration: none; }
-    input, select, textarea { font-family: inherit; font-size: 16px; color: inherit; }
-    button { font-family: inherit; font-size: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+    button, input, select, textarea { font-family: inherit; font-size: 15px; }
 
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 3px;
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
     }
-    .on-cream a:focus-visible, .on-cream button:focus-visible, .on-cream input:focus-visible, .on-cream select:focus-visible, .on-cream summary:focus-visible {
-      outline-color: var(--ink-dark);
+    .on-dark :focus-visible, .site-footer :focus-visible {
+      outline-color: var(--yellow);
     }
 
     .skip-link {
-      position: absolute; left: -999px; top: 10px; z-index: 600;
-      background: var(--gold); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-weight: 700;
-    }
-    .skip-link:focus { left: 14px; }
-
-    .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 22px; }
-    section[id] { scroll-margin-top: 28px; }
-
-    /* ============================================================
-       HERO: MONUMENTAL OBSIDIAN & SOLAR GOLD STAGE (LUMA CRAFT)
-       ============================================================ */
-    .stage-hero {
-      position: relative;
-      min-height: 100svh;
-      background: var(--bg);
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      padding: clamp(20px, 3vw, 34px) clamp(20px, 4vw, 48px) 92px;
-      overflow: hidden;
-    }
-    .stage-hero::before {
-      content: "";
       position: absolute;
-      inset: 0;
-      background: radial-gradient(circle 460px at 50% 52%, rgba(255, 212, 0, 0.085) 0%, transparent 70%);
-      pointer-events: none;
+      left: -9999px;
+      top: 12px;
+      z-index: 999;
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .skip-link:focus { left: 16px; }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    .corner-row {
-      position: relative; z-index: 4;
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    /* ===== TOP HEADER (Glovo / Yummy / PedidosYa style) ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--yellow);
+      border-bottom: 1px solid rgba(22, 18, 7, 0.08);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
     }
-    .c-blk { display: flex; flex-direction: column; gap: 2px; }
-    .c-blk.right { text-align: right; align-items: flex-end; }
-    .c-k { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-light); }
-    .c-v { font-size: 14px; font-weight: 600; color: var(--ink-light); }
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(22, 18, 7, 0.07);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 74px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .brand-city {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
 
-    .stage-center {
-      position: relative;
-      display: flex; align-items: center; justify-content: center;
-      min-height: 54svh;
-      padding: 20px 0;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .wordmark-behind {
-      position: relative; z-index: 1;
-      font-family: var(--font-poster);
-      font-size: clamp(6.9rem, 26vw, 24rem);
-      line-height: 0.85;
-      letter-spacing: 0.015em;
-      color: var(--gold);
-      text-transform: uppercase;
-      user-select: none;
-      text-align: center;
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background 0.16s ease;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a:hover { background: rgba(22, 18, 7, 0.08); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease;
       white-space: nowrap;
     }
-    .helmet-subject {
-      position: absolute; z-index: 2;
-      width: clamp(195px, 34vw, 465px);
-      pointer-events: none;
-      filter: drop-shadow(0 36px 52px rgba(0, 0, 0, 0.85));
-      animation: subtleFloat 6.8s ease-in-out infinite;
+    .btn:active { transform: scale(0.98); }
+    .btn-dark {
+      background: var(--ink);
+      color: var(--white);
     }
-    @keyframes subtleFloat {
-      0%, 100% { transform: translate3d(0, 0px, 0); }
-      50% { transform: translate3d(0, -9px, 0); }
+    .btn-dark:hover { background: #2D2614; box-shadow: 0 8px 20px rgba(22, 18, 7, 0.22); }
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+    .btn-yellow:hover { background: var(--yellow-hover); }
+    .btn-outline {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--ink); background: var(--surface); }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid rgba(22, 18, 7, 0.2);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
-    .hero-tagline {
-      position: relative; z-index: 4;
-      text-align: center;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(1.25rem, 2.5vw, 1.9rem);
-      color: var(--ink-light);
+    .mobile-drawer {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 14px 24px 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-drawer a:last-child { border-bottom: 0; margin-top: 12px; }
+
+    /* ===== HERO (Solar Yellow Super-App Billboard + Action Pill) ===== */
+    .hero {
+      background: var(--yellow);
+      padding: 36px 0 64px;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 36px;
+      background: var(--white);
+      border-radius: 36px 36px 0 0;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 18px;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(22, 18, 7, 0.09);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green-wa);
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.25rem, 4.3vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      margin: 0 0 24px;
+      max-width: 560px;
+    }
+
+    /* Action-First Order Pill Widget (Glovo / PedidosYa / DoorDash) */
+    .order-widget {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(22, 18, 7, 0.08);
+    }
+    .widget-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .widget-tab {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .widget-tab:hover { border-color: var(--ink); }
+    .widget-tab.active {
+      background: var(--ink);
+      color: var(--yellow);
+      border-color: var(--ink);
+    }
+    .widget-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
       margin-bottom: 12px;
     }
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-box svg {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .input-box input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px 11px 40px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .input-box input:focus {
+      background: var(--white);
+      border-color: var(--ink);
+      outline: none;
+    }
+    .input-box input::placeholder { color: #6B6454; }
+    .widget-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .widget-note {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .widget-submit {
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 0;
+      background: var(--ink);
+      color: var(--yellow);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.14s ease;
+    }
+    .widget-submit:hover { background: #2D2614; }
+    .widget-submit:active { transform: scale(0.98); }
 
-    /* ============================================================
-       FLOATING BOTTOM PILL DOCK (SINGLE UNIFIED NAV + WHATSAPP)
-       ============================================================ */
-    .dock-wrap {
-      position: fixed; left: 0; right: 0;
-      bottom: max(18px, env(safe-area-inset-bottom));
-      z-index: 220;
-      display: flex; justify-content: center; padding: 0 14px; pointer-events: none;
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
     }
-    .dock {
-      pointer-events: auto;
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 7px 6px 12px; border-radius: 999px;
-      background: rgba(15, 13, 8, 0.88);
-      border: 1px solid rgba(255, 212, 0, 0.24);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    .store-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
-    .dock-brand {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding-right: 10px; border-right: 1px solid var(--line-light);
-      font-family: var(--font-poster); font-size: 16px; letter-spacing: 0.04em; color: var(--gold); white-space: nowrap;
+    .store-pill:hover { background: #2D2614; transform: translateY(-1px); }
+    .store-pill small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.8;
+      line-height: 1.1;
     }
-    .dock-brand img { width: 24px; height: 24px; border-radius: 6px; }
-    .dock-links { display: none; align-items: center; gap: 2px; padding: 0 4px; }
-    .dock-links a {
-      font-size: 13px; font-weight: 500; color: rgba(245, 241, 230, 0.8);
-      padding: 9px 12px; border-radius: 999px; transition: color 0.2s ease, background-color 0.2s ease;
+    .store-pill span {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
     }
-    .dock-links a:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
-    .dock-cta {
-      display: inline-flex; align-items: center; gap: 7px;
-      min-height: 40px; padding: 0 18px; border-radius: 999px;
-      background: var(--gold); color: var(--bg);
-      font-size: 13px; font-weight: 700; white-space: nowrap;
-      transition: background-color 0.2s ease;
+    .store-pill-light {
+      background: var(--white);
+      color: var(--ink);
+      border: 1.5px solid rgba(22, 18, 7, 0.18);
     }
-    .dock-cta:hover { background: #FFFFFF; }
-    .dock-burger {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.09); color: var(--ink-light);
-      display: inline-flex; align-items: center; justify-content: center;
+    .store-pill-light:hover { background: var(--surface); }
+
+    .pay-inline {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pay-chip {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(22, 18, 7, 0.12);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
     }
 
-    .rd-drawer {
-      position: fixed; inset: 0; z-index: 280;
-      background: rgba(7, 6, 4, 0.97); backdrop-filter: blur(18px);
-      display: none; flex-direction: column; justify-content: space-between; padding: 26px;
+    .hero-visual {
+      position: relative;
     }
-    .rd-drawer.open { display: flex; }
-    .drawer-nav { display: flex; flex-direction: column; margin-top: 24px; }
-    .drawer-nav a {
-      font-family: var(--font-serif); font-style: italic; font-size: 34px;
-      padding: 14px 0; border-bottom: 1px solid var(--line-light); color: var(--ink-light);
+    .hero-photo-frame {
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--ink);
+      box-shadow: var(--shadow-lg);
+      border: 4px solid rgba(255, 255, 255, 0.72);
+      aspect-ratio: 4 / 3;
+    }
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+    .hero-caption-pill {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .hero-caption-pill img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
     }
 
-    /* ============================================================
-       EDITORIAL BANDS (Alternating Warm Cream & Obsidian)
-       ============================================================ */
-    .sec { padding: clamp(68px, 9vw, 112px) 0; }
-    .band-cream { background: var(--cream); color: var(--ink-dark); }
-    .band-dark { background: var(--bg); color: var(--ink-light); border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
-
+    /* ===== SECTIONS COMMON ===== */
+    section { padding: 64px 0; }
     .sec-head {
-      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px;
-      padding-bottom: 24px; margin-bottom: 40px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
     }
-    .band-cream .sec-head { border-bottom: 1px solid var(--line-dark); }
-    .band-dark .sec-head { border-bottom: 1px solid var(--line-light); }
-
-    .kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
-    .band-cream .kicker { color: var(--muted-dark); }
-    .band-dark .kicker { color: var(--gold); }
-
-    .sec-h2 {
-      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.03; letter-spacing: -0.025em;
+    .sec-head h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
     }
-    .sec-h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.12em; }
-    .band-dark .sec-h2 em { color: var(--gold); }
-
-    /* ============================================================
-       SECTION 2: SERVICIOS (HAIRLINE INDEX + EDITORIAL PHOTO STAGE)
-       ============================================================ */
-    .svc-layout { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: start; }
-    .svc-list { display: flex; flex-direction: column; border-top: 1px solid var(--line-dark); }
-    .svc-row {
-      width: 100%; text-align: left; padding: 24px 0;
-      border-bottom: 1px solid var(--line-dark);
-      display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: start;
-      transition: opacity 0.2s ease, padding-left 0.25s ease;
+    .sec-head p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 620px;
     }
-    .svc-row:hover { padding-left: 6px; }
-    .svc-idx { font-family: var(--font-serif); font-style: italic; font-size: 22px; color: var(--muted-dark); line-height: 1.1; }
-    .svc-row.active .svc-idx { color: var(--ink-dark); font-weight: 700; }
-    .svc-name { font-size: clamp(1.25rem, 2.4vw, 1.65rem); font-weight: 700; color: var(--ink-dark); line-height: 1.15; }
-    .svc-desc { font-size: 14.5px; color: var(--body-dark); margin-top: 6px; max-width: 500px; }
-    .svc-tag {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line-dark-strong); color: var(--ink-dark); white-space: nowrap;
-    }
-    .svc-row.active .svc-tag { background: var(--ink-dark); color: var(--gold); border-color: var(--ink-dark); }
 
-    .svc-stage { position: sticky; top: 32px; }
-    .svc-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line-dark); }
-    .svc-stage-foot {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding-top: 14px; font-size: 14px; color: var(--body-dark);
+    /* ===== CATEGORY QUICK STRIP + 4 SERVICE CARDS ===== */
+    .cat-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
     }
-    .link-under { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: var(--ink-dark); }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .cat-pill:hover {
+      background: var(--yellow-soft);
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .cat-pill svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-    /* ============================================================
-       SECTION 3: LA APP REAL + COTIZADOR DIRECTO (OBSIDIAN SPLIT)
-       ============================================================ */
-    .app-quote-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start; }
-    .phone-area { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .svc-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .svc-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(22, 18, 7, 0.25);
+    }
+    .svc-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .svc-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .svc-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+    }
+    .svc-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .svc-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .svc-title-row img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .svc-body h3 {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .svc-body p {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 18px;
+      flex: 1;
+    }
+    .svc-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 8px 0;
+      width: fit-content;
+      border-bottom: 2px solid var(--yellow);
+    }
+    .svc-cta:hover { border-bottom-color: var(--ink); }
+
+    /* ===== HOW IT WORKS (DoorDash / Glovo 3 steps) ===== */
+    .steps-sec {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .step-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .step-card h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+    .step-card p {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ===== DARK APP SHOWCASE (Interactive Real Screens) ===== */
+    .app-sec {
+      background: var(--ink);
+      color: var(--white);
+    }
+    .app-sec .sec-head p { color: #D7D2C5; }
+    .app-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .app-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 212, 0, 0.14);
+      color: var(--yellow);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+    .app-copy h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+    }
+    .app-copy > p {
+      font-size: 16px;
+      color: #D7D2C5;
+      margin: 0 0 24px;
+    }
+    .app-points {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      display: grid;
+      gap: 14px;
+    }
+    .app-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: #EFECE4;
+    }
+    .app-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .app-stores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .store-pill-dark-surface {
+      background: var(--white);
+      color: var(--ink);
+    }
+    .store-pill-dark-surface:hover { background: var(--yellow); }
+
+    .app-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
     .phone-frame {
-      width: min(290px, 78vw); padding: 8px; border-radius: 32px;
-      background: #17140D; border: 1px solid var(--line-light-strong);
-      box-shadow: 0 32px 60px rgba(0, 0, 0, 0.7);
+      width: 296px;
+      max-width: 100%;
+      background: #0D0B05;
+      border-radius: 38px;
+      padding: 12px;
+      border: 3px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
     }
-    .phone-frame img { width: 100%; border-radius: 24px; }
-    .shot-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-    .shot-tab {
-      font-size: 13.5px; font-weight: 600; color: var(--muted-light);
-      padding: 8px 2px; border-bottom: 2px solid transparent; min-height: 44px;
+    .phone-screen {
+      border-radius: 28px;
+      overflow: hidden;
+      background: #141414;
+      aspect-ratio: 384 / 774;
     }
-    .shot-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
-    .store-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
-    .store-btn {
-      display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 18px;
-      border-radius: 999px; border: 1px solid var(--line-light-strong); color: var(--ink-light);
-      font-size: 13.5px; font-weight: 700; transition: border-color 0.2s ease, background-color 0.2s ease;
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
-    .store-btn:hover { border-color: var(--gold); background: rgba(255, 212, 0, 0.1); }
-    .store-btn svg { width: 16px; height: 16px; }
-
-    /* Underlined Quote Form */
-    .quote-box { padding: 32px; background: var(--bg-2); border: 1px solid var(--line-light); }
-    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
-    .preset-btn {
-      min-height: 40px; padding: 7px 14px; border-radius: 999px;
-      border: 1px solid var(--line-light-strong); color: var(--muted-light); font-size: 13px; font-weight: 600;
+    .screen-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
     }
-    .preset-btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
-
-    .f-stack { display: flex; flex-direction: column; gap: 22px; }
-    .f-lbl-light {
-      display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--muted-light); margin-bottom: 6px;
+    .screen-tab {
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--dark-border);
+      background: var(--dark-card);
+      color: #E8E4D8;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .f-line-light {
-      width: 100%; min-height: 46px; padding: 10px 2px;
-      background: transparent; border: 0; border-bottom: 1px solid var(--line-light-strong);
-      color: var(--ink-light); font-size: 15.5px; outline: none;
+    .screen-tab:hover { border-color: var(--yellow); }
+    .screen-tab.active {
+      background: var(--yellow);
+      color: var(--ink);
+      border-color: var(--yellow);
     }
-    .f-line-light:focus { border-bottom-color: var(--gold); }
-    .f-line-light::placeholder { color: rgba(162, 154, 132, 0.72); }
-
-    .btn-gold {
-      width: 100%; min-height: 50px; border-radius: 999px;
-      background: var(--gold); color: var(--bg); font-size: 14.5px; font-weight: 700;
-      transition: background-color 0.2s ease;
-    }
-    .btn-gold:hover { background: #FFFFFF; }
-    .pay-strip {
-      margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-light);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px;
-      font-size: 13px; color: var(--muted-light);
+    .screen-caption {
+      font-size: 14px;
+      color: #D7D2C5;
+      text-align: center;
+      min-height: 22px;
     }
 
-    /* ============================================================
-       SECTION 4: AFILIACIÓN (WARM CREAM EDITORIAL FORM)
-       ============================================================ */
-    .tab-bar-dark { display: flex; gap: 24px; border-bottom: 1px solid var(--line-dark); margin-bottom: 30px; }
-    .tab-dark {
-      font-size: 15px; font-weight: 700; color: var(--muted-dark);
-      padding: 12px 0; border-bottom: 2px solid transparent; min-height: 46px;
+    /* ===== DUAL PARTNER SECTION (Conductores + Comercios) ===== */
+    .partner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 36px;
+      align-items: start;
     }
-    .tab-dark.active { color: var(--ink-dark); border-bottom-color: var(--ink-dark); }
-    .reg-panel { display: none; }
-    .reg-panel.active { display: flex; flex-direction: column; gap: 22px; }
-    .row-2 { display: grid; grid-template-columns: 1fr; gap: 22px; }
-    .f-lbl-dark {
-      display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--muted-dark); margin-bottom: 6px;
+    .partner-cards {
+      display: grid;
+      gap: 18px;
     }
-    .f-line-dark {
-      width: 100%; min-height: 46px; padding: 10px 2px;
-      background: transparent; border: 0; border-bottom: 1px solid var(--line-dark-strong);
-      color: var(--ink-dark); font-size: 15.5px; outline: none;
+    .partner-photo {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      aspect-ratio: 16 / 9;
+      background: var(--surface);
     }
-    .f-line-dark:focus { border-bottom-color: var(--ink-dark); }
-    .f-line-dark::placeholder { color: #7C7051; }
-    .f-line-dark option { background: var(--cream); color: var(--ink-dark); }
-    .chk-dark { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--body-dark); cursor: pointer; }
-    .chk-dark input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--ink-dark); flex-shrink: 0; }
-    .btn-ink {
-      min-height: 50px; padding: 0 28px; border-radius: 999px;
-      background: var(--ink-dark); color: var(--gold); font-size: 14.5px; font-weight: 700;
-      width: fit-content; transition: opacity 0.2s ease;
+    .partner-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
-    .btn-ink:hover { opacity: 0.9; }
-    .form-msg { display: none; padding: 13px 16px; font-size: 14px; font-weight: 600; border-left: 3px solid transparent; }
-    .form-msg.err { display: block; background: #FEE2E2; color: #7F1D1D; border-left-color: #DC2626; }
-    .form-msg.ok { display: block; background: #DCFCE7; color: #14532D; border-left-color: #16A34A; }
+    .partner-info-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .partner-info-card h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+    .partner-info-card p {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .req-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-2);
+      font-size: 15px;
+      display: grid;
+      gap: 6px;
+    }
 
-    /* ============================================================
-       SECTION 5: FAQ & REDES + FOOTER LEGAL
-       ============================================================ */
-    .faq-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
-    .faq-list { border-top: 1px solid var(--line-light); }
-    .faq-row { border-bottom: 1px solid var(--line-light); }
-    .faq-row summary {
-      min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      font-size: 16px; font-weight: 600; color: var(--ink-light); cursor: pointer; list-style: none; padding: 12px 0;
+    .form-card {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
     }
-    .faq-row summary::-webkit-details-marker { display: none; }
-    .faq-row summary::after { content: "+"; font-size: 20px; color: var(--gold); font-weight: 400; }
-    .faq-row[open] summary::after { content: "−"; }
-    .faq-row p { padding-bottom: 18px; font-size: 14.5px; color: var(--muted-light); max-width: 620px; }
+    .form-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .form-switch button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .form-switch button.active {
+      background: var(--ink);
+      color: var(--yellow);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .inline-privacy-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .field input, .field select {
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #CFCBC0;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 15px;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--ink);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255, 212, 0, 0.45);
+    }
 
-    .net-index { border-top: 1px solid var(--line-light); }
-    .net-row {
-      display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 12px 0;
-      border-bottom: 1px solid var(--line-light); font-size: 15px; font-weight: 500; color: var(--ink-light);
-      transition: padding-left 0.2s ease, color 0.2s ease;
+    .checks-group {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
     }
-    .net-row:hover { padding-left: 8px; color: var(--gold); }
-    .net-l { display: inline-flex; align-items: center; gap: 12px; }
-    .net-l svg { width: 18px; height: 18px; opacity: 0.85; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--ink-2);
+      cursor: pointer;
+      line-height: 1.45;
+    }
+    .check-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      margin: 1px 0 0;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.14s ease;
+    }
+    .check-row input[type="checkbox"]:checked {
+      background: var(--ink);
+    }
+    .check-row input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid var(--yellow);
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+    .form-submit {
+      width: 100%;
+      margin-top: 16px;
+      min-height: 52px;
+      border-radius: 14px;
+      border: 0;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 2px solid var(--ink);
+      transition: background 0.15s ease;
+    }
+    .form-submit:hover { background: var(--yellow-hover); }
+    .form-feedback {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--green-wa);
+      min-height: 20px;
+    }
+    .hidden { display: none !important; }
 
-    .rd-footer { background: #050403; padding: 54px 0 110px; border-top: 1px solid var(--line-light); }
-    .f-grid { display: grid; grid-template-columns: 1fr; gap: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line-light); }
-    .f-h { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
-    .f-ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: rgba(245, 241, 230, 0.8); }
-    .f-ul a, .f-ul button { min-height: 34px; display: inline-flex; align-items: center; text-align: left; }
-    .f-ul a:hover, .f-ul button:hover { color: var(--gold); text-decoration: underline; }
-    .f-bot { margin-top: 22px; font-size: 13px; color: var(--muted-light); display: flex; flex-direction: column; gap: 6px; }
+    /* ===== FAQ ===== */
+    .faq-sec {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 860px;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--yellow-soft);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      background: var(--yellow);
+    }
+    .faq-body {
+      padding: 0 24px 20px;
+      font-size: 15px;
+      color: var(--muted);
+    }
 
-    /* Legal Modal */
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 340; background: rgba(7, 6, 4, 0.86); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
+    /* ===== SOCIAL + FOOTER ===== */
+    .social-strip {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
     }
-    .modal-bg.open { display: flex; }
-    .modal-panel {
-      width: 100%; max-width: 600px; max-height: 86vh; overflow-y: auto;
-      background: var(--cream); color: var(--ink-dark); padding: 26px; border: 1px solid var(--line-dark);
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
     }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line-dark); }
-    .modal-close { width: 42px; height: 42px; border: 1px solid var(--line-dark-strong); color: var(--ink-dark); font-size: 18px; }
-    .modal-body { margin-top: 16px; font-size: 14.5px; color: var(--body-dark); display: flex; flex-direction: column; gap: 12px; line-height: 1.65; }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .social-btn:hover { border-color: var(--ink); background: var(--yellow-soft); }
+    .social-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-    @media (min-width: 680px) {
-      .dock-links { display: inline-flex; }
-      .dock-burger { display: none; }
-      .row-2 { grid-template-columns: 1fr 1fr; }
-      .f-grid { grid-template-columns: repeat(2, 1fr); }
+    .site-footer {
+      background: var(--ink);
+      color: #E8E4D8;
+      padding: 56px 0 36px;
     }
-    @media (min-width: 960px) {
-      .svc-layout { grid-template-columns: 1.15fr 0.85fr; gap: 52px; }
-      .app-quote-grid { grid-template-columns: 0.9fr 1.1fr; gap: 56px; }
-      .faq-grid { grid-template-columns: 1.25fr 0.75fr; gap: 56px; }
-      .f-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
-      .f-bot { flex-direction: row; justify-content: space-between; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--dark-border);
     }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .helmet-subject { animation: none !important; transform: none !important; }
-      *, *::before, *::after { transition: none !important; }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .footer-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--yellow);
+    }
+    .footer-brand strong {
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--white);
+      display: block;
+    }
+    .footer-col h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--yellow);
+      margin: 0 0 14px;
+    }
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .footer-col a, .footer-col button {
+      font-size: 14px;
+      font-weight: 500;
+      color: #E8E4D8;
+      background: none;
+      border: 0;
+      padding: 2px 0;
+      text-align: left;
+      cursor: pointer;
+    }
+    .footer-col a:hover, .footer-col button:hover { color: var(--yellow); text-decoration: underline; }
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      color: #C4BEB0;
+    }
+
+    /* ===== COOKIE NOTICE BAR ===== */
+    .cookie-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      max-width: 440px;
+      background: var(--ink);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 212, 0, 0.45);
+      border-radius: 16px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 200;
+    }
+    .cookie-bar p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: #EFECE4;
+    }
+    .cookie-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cookie-link {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cookie-ok {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 0;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ===== LEGAL MODALS ===== */
+    dialog.legal-modal {
+      width: min(680px, calc(100vw - 32px));
+      max-height: 85vh;
+      border: 0;
+      border-radius: 22px;
+      padding: 0;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+      background: var(--white);
+      color: var(--ink);
+    }
+    dialog.legal-modal::backdrop { background: rgba(22, 18, 7, 0.68); backdrop-filter: blur(4px); }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--white);
+    }
+    .modal-head h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      margin: 0;
+    }
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 22px 24px 28px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+    .modal-body h4 { margin: 18px 0 6px; font-size: 16px; color: var(--ink); }
+    .modal-body p { margin: 0 0 12px; }
+    .modal-body ul { margin: 0 0 14px; padding-left: 20px; }
+    .modal-body li { margin-bottom: 6px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero-grid, .app-grid, .partner-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      section { padding: 48px 0; }
+      .hero { padding: 22px 0 54px; }
+      .header-actions .btn-dark { display: none; }
+      .widget-inputs, .services-grid, .form-grid, .footer-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 20px; }
+      .widget-submit { width: 100%; justify-content: center; }
+      .cookie-bar { left: 10px; right: 10px; bottom: 8px; max-width: none; padding: 8px 10px; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#servicios">Ir a servicios</a>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
 
-  <main>
-    <!-- HERO: OBSIDIAN & SOLAR GOLD EDITORIAL STAGE (LUMA CRAFT) -->
-    <section id="inicio" class="stage-hero">
-      <div class="corner-row">
-        <div class="c-blk">
-          <span class="c-k">Logística Local</span>
-          <span class="c-v">Rappi Drivers, C.A. · Barinas</span>
-        </div>
-        <div class="c-blk right">
-          <span class="c-k">WhatsApp Directo</span>
-          <span class="c-v">+58 422-1808998</span>
-        </div>
+  <!-- HEADER -->
+  <header class="site-header" id="topHeader">
+    <div class="wrap header-inner">
+      <a href="#inicio" class="brand" aria-label="Rappi Drivers inicio">
+        <img src="./assets/rappi_logo.webp" alt="Logo Rappi Drivers" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">Rappi Drivers</span>
+          <span class="brand-city">Barinas, Venezuela</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#app">La App</a>
+        <a href="#aliados">Conductores y Comercios</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20servicio%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+          Pedir por WhatsApp
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menú">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
+    </div>
 
-      <div class="stage-center">
-        <h1 class="wordmark-behind">RAPPI</h1>
-        <img src="./assets/rappi_helmet_cutout.webp" width="636" height="559" fetchpriority="high" alt="Casco negro mate con detalles amarillo solar y caja térmica de Rappi Drivers" class="helmet-subject" />
-      </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#servicios">Servicios</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#app">La App</a>
+      <a href="#aliados">Conductores y Comercios</a>
+      <a href="#faq">Preguntas frecuentes</a>
+      <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20servicio%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-dark">Pedir por WhatsApp</a>
+    </div>
+  </header>
 
-      <div>
-        <p class="hero-tagline">Tu ciudad, hasta tu puerta — Mandadito y delivery en Barinas con tarifa visible previa.</p>
-        <div class="corner-row">
-          <div class="c-blk">
-            <span class="c-k">Servicios</span>
-            <span class="c-v">Mandadito · Delivery · Envíos · Traslados</span>
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-kicker">
+            <span class="hero-dot" aria-hidden="true"></span>
+            Delivery, mandaditos y envíos en Barinas
           </div>
-          <div class="c-blk right">
-            <span class="c-k">Pagos Aceptados</span>
-            <span class="c-v">Pago Móvil · Efectivo · Transferencia</span>
+          <h1>Tu ciudad en la puerta de tu casa.</h1>
+          <p class="hero-lead">Mandaditos, compras en farmacias y supermercados, delivery local y entregas a agencias de envíos con motorizados en Barinas.</p>
+
+          <!-- Action-First Order Pill -->
+          <form class="order-widget" id="quickOrderForm" novalidate>
+            <div class="widget-tabs" role="tablist" aria-label="Tipo de servicio">
+              <button type="button" class="widget-tab active" data-service="Mandadito" role="tab" aria-selected="true">Mandadito</button>
+              <button type="button" class="widget-tab" data-service="Delivery" role="tab" aria-selected="false">Delivery</button>
+              <button type="button" class="widget-tab" data-service="Envío Nacional" role="tab" aria-selected="false">Envíos</button>
+              <button type="button" class="widget-tab" data-service="Traslado" role="tab" aria-selected="false">Traslados</button>
+            </div>
+            <div class="widget-inputs">
+              <div class="input-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7 11.5 7.3 11.8a1 1 0 0 0 1.4 0C13 21.5 20 15.4 20 10a8 8 0 0 0-8-8Z"/></svg>
+                <label class="skip-link" for="originInput">Punto de recogida o compra</label>
+                <input id="originInput" type="text" placeholder="¿Dónde recogemos o compramos?">
+              </div>
+              <div class="input-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><path d="m9 10 2 2 4-4"/></svg>
+                <label class="skip-link" for="destInput">Dirección de entrega</label>
+                <input id="destInput" type="text" placeholder="¿Dónde entregamos?">
+              </div>
+            </div>
+            <div class="widget-footer">
+              <span class="widget-note">Te confirmamos la tarifa antes de salir</span>
+              <button type="submit" class="widget-submit">
+                Cotizar por WhatsApp
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="hero-meta-row">
+            <a href="https://play.google.com/store/apps/details?id=com.virtech.rappidrivers.client" target="_blank" rel="noopener noreferrer" class="store-pill" aria-label="Descargar en Google Play">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
+                <path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
+                <path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/>
+                <path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/>
+              </svg>
+              <div><small>Disponible en</small><span>Google Play</span></div>
+            </a>
+            <a href="https://apps.apple.com/app/rappi-drivers/id6823273016" target="_blank" rel="noopener noreferrer" class="store-pill" aria-label="Descargar en App Store">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
+              </svg>
+              <div><small>Descárgala en</small><span>App Store</span></div>
+            </a>
+          </div>
+
+          <div class="pay-inline" aria-label="Métodos de pago">
+            <span>Pagos aceptados:</span>
+            <span class="pay-chip">Pago Móvil</span>
+            <span class="pay-chip">Efectivo</span>
+            <span class="pay-chip">Transferencia</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="./assets/rappi_hero.webp" alt="Motorizado de Rappi Drivers listo para entregas en Barinas" width="1376" height="768">
+          </div>
+          <div class="hero-caption-pill">
+            <img src="./assets/rappi_logo.webp" alt="" width="28" height="28">
+            <span>Atención local en Barinas · App iOS y Android</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: SERVICIOS (WARM CREAM EDITORIAL INDEX) -->
-    <section id="servicios" class="sec band-cream on-cream">
+    <!-- SERVICES & CATEGORIES -->
+    <section id="servicios">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <p class="kicker">Qué hacemos en Barinas</p>
-            <h2 class="sec-h2">Cuatro soluciones, <em>un solo canal</em></h2>
+            <h2>¿Qué necesitas resolver hoy?</h2>
+            <p>Elige una categoría o escríbenos directo. Compramos, recogemos y entregamos en toda la ciudad de Barinas.</p>
           </div>
-          <p style="font-size:15px;color:var(--body-dark);max-width:410px">
-            Compramos y entregamos desde farmacias y supermercados de Barinas, o llevamos tus paquetes punto a punto viendo el costo antes de confirmar.
-          </p>
         </div>
 
-        <div class="svc-layout">
-          <div class="svc-list" role="tablist" aria-label="Servicios de Rappi Drivers">
-            <button type="button" class="svc-row active" data-img="./assets/svc_mandadito.webp" data-cap="Mandadito personalizado punto a punto en toda la ciudad de Barinas." data-wa="Hola Rappi Drivers, quiero pedir un Mandadito en Barinas.">
-              <span class="svc-idx">01</span>
-              <div>
-                <div class="svc-name">Mandadito Personalizado</div>
-                <p class="svc-desc">Compramos y entregamos desde farmacias y supermercados de Barinas, o llevamos llaves, documentos y compras de punto A a punto B.</p>
-              </div>
-              <span class="svc-tag">Principal</span>
-            </button>
+        <div class="cat-strip" aria-label="Categorías rápidas">
+          <button type="button" class="cat-pill" data-pick="Mandadito" data-origin="Mandadito puntual en Barinas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+            Mandadito
+          </button>
+          <button type="button" class="cat-pill" data-pick="Delivery" data-origin="Compra en farmacia de Barinas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+            Farmacias
+          </button>
+          <button type="button" class="cat-pill" data-pick="Delivery" data-origin="Compra en supermercado de Barinas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11l2-8H6.5"/></svg>
+            Supermercados
+          </button>
+          <button type="button" class="cat-pill" data-pick="Delivery" data-origin="Retiro en restaurante de Barinas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M16 3v18M16 3c3 0 4 2.5 4 6s-1 5-4 5"/></svg>
+            Restaurantes
+          </button>
+          <button type="button" class="cat-pill" data-pick="Envío Nacional" data-origin="Entrega a agencia de envíos nacionales">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h12v10H3z"/><path d="M15 10h4l2 3v4h-6z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/></svg>
+            Envíos Nacionales
+          </button>
+          <a href="https://fdgsky.github.io/dino-drivers-web/" target="_blank" rel="noopener noreferrer" class="cat-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17h14l-1.5-6h-11z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M7 11l2-4h6l2 4"/></svg>
+            Traslados DinoDrivers ↗
+          </a>
+        </div>
 
-            <button type="button" class="svc-row" data-img="./assets/svc_delivery.webp" data-cap="Delivery local de comercios, comida y tiendas en Barinas desde nuestra app." data-wa="Hola Rappi Drivers, quiero pedir un Delivery en Barinas.">
-              <span class="svc-idx">02</span>
-              <div>
-                <div class="svc-name">Delivery de Comercios</div>
-                <p class="svc-desc">Pedidos de comida, farmacia, mercado y tiendas locales disponibles en la app oficial para iOS y Android, incluso como invitado.</p>
-              </div>
-              <span class="svc-tag">En la App</span>
-            </button>
-
-            <button type="button" class="svc-row" data-img="./assets/svc_envios.webp" data-cap="Despacho y coordinación de encomiendas desde Barinas hacia otras ciudades." data-wa="Hola Rappi Drivers, necesito cotizar un Envío Nacional desde Barinas.">
-              <span class="svc-idx">03</span>
-              <div>
-                <div class="svc-name">Envíos Nacionales</div>
-                <p class="svc-desc">Coordinación de paquetería y encomiendas desde Barinas hacia el resto de Venezuela. Consulta condiciones y tarifa previa por WhatsApp.</p>
-              </div>
-              <span class="svc-tag">Venezuela</span>
-            </button>
-
-            <button type="button" class="svc-row" data-img="./assets/svc_traslados.webp" data-cap="Traslados de pasajeros integrados junto a DinoDrivers." data-wa="Hola Rappi Drivers, quiero información sobre Traslados con DinoDrivers.">
-              <span class="svc-idx">04</span>
-              <div>
-                <div class="svc-name">Traslados con DinoDrivers</div>
-                <p class="svc-desc">Opción de traslados de pasajeros en carro o moto integrada dentro de la categoría Traslados junto a DinoDrivers.</p>
-              </div>
-              <span class="svc-tag">Movilidad</span>
-            </button>
-          </div>
-
-          <div class="svc-stage">
-            <img id="svc-stage-img" src="./assets/svc_mandadito.webp" width="760" height="424" loading="lazy" alt="Repartidora entregando compras de farmacia y supermercado en Barinas" class="svc-photo" />
-            <div class="svc-stage-foot">
-              <span id="svc-stage-cap">Mandadito personalizado punto a punto en toda la ciudad de Barinas.</span>
-              <a id="svc-stage-wa" href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20pedir%20un%20Mandadito%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="link-under">Pedir por WhatsApp</a>
+        <div class="services-grid">
+          <article class="svc-card">
+            <div class="svc-media">
+              <img src="./assets/svc_mandadito.webp" alt="Servicio Mandadito de Rappi Drivers en Barinas" width="760" height="424" loading="lazy">
+              <span class="svc-badge">Más solicitado</span>
             </div>
+            <div class="svc-body">
+              <div class="svc-title-row"><h3>Mandadito Express</h3></div>
+              <p>Recogemos documentos, llaves, repuestos o paquetes de un punto a otro de Barinas sin que tengas que moverte de casa u oficina.</p>
+              <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20necesito%20un%20Mandadito%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="svc-cta">Solicitar Mandadito →</a>
+            </div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-media">
+              <img src="./assets/svc_delivery.webp" alt="Compras y entregas de farmacias y supermercados en Barinas" width="760" height="567" loading="lazy">
+            </div>
+            <div class="svc-body">
+              <div class="svc-title-row"><h3>Delivery de Compras y Comida</h3></div>
+              <p>Compramos y entregamos desde farmacias, supermercados y comercios de Barinas directamente en tu puerta.</p>
+              <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20pedir%20un%20delivery%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="svc-cta">Pedir Delivery →</a>
+            </div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-media">
+              <img src="./assets/svc_envios.webp" alt="Retiro de paquetes para agencias de envíos nacionales" width="760" height="424" loading="lazy">
+            </div>
+            <div class="svc-body">
+              <div class="svc-title-row"><h3>Envíos Nacionales</h3></div>
+              <p>Retiramos tu encomienda en tu domicilio o negocio y la entregamos en la agencia nacional que nos indiques dentro de Barinas.</p>
+              <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20coordinar%20un%20env%C3%ADo%20a%20agencia%20nacional." target="_blank" rel="noopener noreferrer" class="svc-cta">Coordinar envío →</a>
+            </div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-media">
+              <img src="./assets/svc_traslados.webp" alt="Traslados urbanos aliados con DinoDrivers" width="760" height="424" loading="lazy">
+            </div>
+            <div class="svc-body">
+              <div class="svc-title-row">
+                <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="28" height="28" loading="lazy">
+                <h3>Traslados con DinoDrivers</h3>
+              </div>
+              <p>¿Necesitas moverte por la ciudad en carro o moto? Conéctate con DinoDrivers, nuestra app aliada de viajes urbanos.</p>
+              <a href="https://fdgsky.github.io/dino-drivers-web/" target="_blank" rel="noopener noreferrer" class="svc-cta">Abrir sitio de DinoDrivers ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="steps-sec" id="como-funciona">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Así de fácil funciona</h2>
+            <p>Tres pasos claros desde tu solicitud hasta la entrega en tus manos.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Indícanos origen y destino</h3>
+            <p>Usa la app de Rappi Drivers o escríbenos por WhatsApp indicando dónde recogemos o compramos y a dónde llevamos tu pedido.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Confirmamos tarifa antes de salir</h3>
+            <p>Te informamos el costo del traslado antes de despachar el motorizado. Pagas por Pago Móvil, efectivo o transferencia.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Entrega directa en tu puerta</h3>
+            <p>Un conductor en Barinas completa la compra o retiro y mantiene comunicación contigo hasta la entrega final.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: LA APP REAL + COTIZADOR DIRECTO -->
-    <section id="app" class="sec band-dark">
+    <!-- DARK APP SHOWCASE -->
+    <section class="app-sec on-dark" id="app">
+      <div class="wrap app-grid">
+        <div class="app-copy">
+          <span class="app-kicker">Aplicación oficial · iOS y Android</span>
+          <h2>Pide desde tu teléfono en pocos toques</h2>
+          <p>Explora las pantallas reales de Rappi Drivers. Gestiona tus mandaditos, direcciones en el mapa y categorías desde un solo lugar.</p>
+          <ul class="app-points">
+            <li><span class="app-check" aria-hidden="true">✓</span> Solicita Mandadito o Delivery con ubicación exacta en mapa.</li>
+            <li><span class="app-check" aria-hidden="true">✓</span> Revisa categorías de comercios y servicios disponibles.</li>
+            <li><span class="app-check" aria-hidden="true">✓</span> Descarga gratuita desde Google Play y Apple App Store.</li>
+          </ul>
+          <div class="app-stores">
+            <a href="https://play.google.com/store/apps/details?id=com.virtech.rappidrivers.client" target="_blank" rel="noopener noreferrer" class="store-pill store-pill-dark-surface">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
+                <path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
+                <path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.4.4 1 .4 1.7 0l10.8-6.1z"/>
+                <path fill="#EA4335" d="M16.1 9.3L5.3 3.2c-.7-.4-1.3-.4-1.7 0l9.3 9.3 3.2-3.2z"/>
+              </svg>
+              <div><small>Disponible en</small><span>Google Play</span></div>
+            </a>
+            <a href="https://apps.apple.com/app/rappi-drivers/id6823273016" target="_blank" rel="noopener noreferrer" class="store-pill store-pill-dark-surface">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
+              </svg>
+              <div><small>Descárgala en</small><span>App Store</span></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="app-stage">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img id="appScreenImg" src="./assets/app_mandadito.webp" alt="Pantalla Mandadito de la app Rappi Drivers" width="384" height="774" loading="lazy">
+            </div>
+          </div>
+          <div class="screen-tabs" role="tablist" aria-label="Pantallas de la aplicación">
+            <button type="button" class="screen-tab active" data-src="./assets/app_mandadito.webp" data-caption="Mandadito: indica recogida, entrega y detalles del encargo." role="tab" aria-selected="true">Mandadito</button>
+            <button type="button" class="screen-tab" data-src="./assets/app_home.webp" data-caption="Inicio: acceso directo a tus servicios principales." role="tab" aria-selected="false">Inicio</button>
+            <button type="button" class="screen-tab" data-src="./assets/app_map.webp" data-caption="Mapa: fija tu ubicación precisa dentro de Barinas." role="tab" aria-selected="false">Mapa</button>
+            <button type="button" class="screen-tab" data-src="./assets/app_cats.webp" data-caption="Categorías: explora rubros y comercios locales." role="tab" aria-selected="false">Categorías</button>
+          </div>
+          <div class="screen-caption" id="screenCaption">Mandadito: indica recogida, entrega y detalles del encargo.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAL PARTNERS: CONDUCTORES & COMERCIOS -->
+    <section id="aliados">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <p class="kicker">App Oficial &amp; Cotización Directa</p>
-            <h2 class="sec-h2">Pide en la app o <em>cotiza tu ruta</em></h2>
+            <h2>Crece con Rappi Drivers</h2>
+            <p>Únete como motorizado repartidor o integra tu negocio local para entregar pedidos en Barinas.</p>
           </div>
-          <p style="font-size:14.5px;color:var(--muted-light);max-width:400px">
-            Capturas reales de la aplicación en iOS y Android. Ves el costo antes de confirmar cada solicitud.
-          </p>
         </div>
 
-        <div class="app-quote-grid">
-          <div class="phone-area">
-            <div class="phone-frame">
-              <img id="app-shot" src="./assets/app_mandadito.webp" width="384" height="774" loading="lazy" alt="Captura real de la pantalla Mandadito de Rappi Drivers" />
+        <div class="partner-grid">
+          <div class="partner-cards">
+            <div class="partner-photo">
+              <img src="./assets/barinas_registro_bg.webp" alt="Equipo de reparto y comercios en Barinas" width="1200" height="670" loading="lazy">
             </div>
-            <div class="shot-tabs" role="tablist" aria-label="Pantallas de la app">
-              <button type="button" class="shot-tab active" data-img="./assets/app_mandadito.webp">Mandadito</button>
-              <button type="button" class="shot-tab" data-img="./assets/app_home.webp">Inicio</button>
-              <button type="button" class="shot-tab" data-img="./assets/app_map.webp">Mapa GPS</button>
-              <button type="button" class="shot-tab" data-img="./assets/app_cats.webp">Categorías</button>
+
+            <div class="partner-info-card">
+              <h3>Reparte con tu moto en Barinas</h3>
+              <p>Si cuentas con moto propia y documentación vigente, envía tu postulación directa al equipo de coordinación.</p>
+              <ul class="req-list">
+                <li>Cédula de identidad y licencia de conducir vigente.</li>
+                <li>Carnet de circulación y seguro RCV al día.</li>
+                <li>Teléfono inteligente con WhatsApp y datos móviles.</li>
+              </ul>
             </div>
-            <div class="store-links">
-              <a href="https://play.google.com/store/apps/details?id=com.virtech.rappidrivers.client" target="_blank" rel="noopener noreferrer" class="store-btn">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D2FF" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/><path fill="#00F076" d="M16.1 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.1l-3.7 2.1h-.1z"/><path fill="#FF3A44" d="M16.2 15.5L13 12.3 3.6 21.7c.4.4 1 .4 1.7 0l10.9-6.2z"/><path fill="#FFC900" d="M16.2 9.1L5.3 2.9c-.7-.4-1.3-.3-1.7 0L13 12.3l3.2-3.2z"/></svg>
-                Google Play
-              </a>
-              <a href="https://apps.apple.com/app/rappi-drivers/id6823273016" target="_blank" rel="noopener noreferrer" class="store-btn">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.97 1.08.08 2.16-.54 2.83-1.34z"/></svg>
-                App Store
-              </a>
+
+            <div class="partner-info-card">
+              <h3>Registra tu comercio o emprendimiento</h3>
+              <p>Restaurantes, farmacias, tiendas y emprendedores en Barinas pueden apoyarse en nuestra red de entregas locales.</p>
             </div>
           </div>
 
-          <div id="cotizar" class="quote-box">
-            <p class="kicker">Cotización directa por WhatsApp</p>
-            <h3 style="font-size:24px;font-weight:700">Prepara tu ruta en Barinas</h3>
-            <p style="font-size:14px;color:var(--muted-light);margin-top:6px">
-              Indica recogida y entrega para recibir el costo exacto por WhatsApp antes de confirmar el despacho.
-            </p>
-
-            <div class="preset-row" role="group" aria-label="Rutas frecuentes en Barinas">
-              <button type="button" class="preset-btn active" data-f="Alto Barinas" data-t="Centro de Barinas">Alto Barinas → Centro</button>
-              <button type="button" class="preset-btn" data-f="Av. Los Llanos" data-t="Urb. Cuatricentenaria">Av. Los Llanos → Cuatricentenaria</button>
-              <button type="button" class="preset-btn" data-f="C.C. El Dorado" data-t="La Cinqueña">El Dorado → La Cinqueña</button>
+          <div class="form-card">
+            <div class="form-switch" role="tablist" aria-label="Tipo de registro">
+              <button type="button" id="tabDriver" class="active" role="tab" aria-selected="true">Soy Conductor</button>
+              <button type="button" id="tabBiz" role="tab" aria-selected="false">Soy Comercio</button>
             </div>
 
-            <form id="quote-form" class="f-stack" novalidate>
-              <div>
-                <label class="f-lbl-light" for="q-from">Punto de recogida *</label>
-                <input id="q-from" type="text" class="f-line-light" value="Alto Barinas" required />
+            <!-- Driver Form -->
+            <form id="driverForm" novalidate>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="dName">Nombre y apellido</label>
+                  <input id="dName" type="text" required placeholder="Ej. Carlos Pérez">
+                </div>
+                <div class="field">
+                  <label for="dCedula">
+                    <span>Cédula de identidad</span>
+                    <button type="button" class="inline-privacy-link" data-modal="modalPrivacidad">Ver Privacidad</button>
+                  </label>
+                  <input id="dCedula" type="text" required placeholder="Ej. V-24123456">
+                </div>
+                <div class="field">
+                  <label for="dPhone">WhatsApp de contacto</label>
+                  <input id="dPhone" type="tel" required placeholder="Ej. 0414-1234567">
+                </div>
+                <div class="field">
+                  <label for="dMoto">Moto (marca y modelo)</label>
+                  <input id="dMoto" type="text" required placeholder="Ej. Bera SBR 150">
+                </div>
+                <div class="field">
+                  <label for="dZone">Sector en Barinas</label>
+                  <input id="dZone" type="text" required placeholder="Ej. Alto Barinas">
+                </div>
+
+                <div class="checks-group">
+                  <label class="check-row">
+                    <input type="checkbox" id="dLic" required>
+                    <span>Confirmo que poseo licencia de conducir vigente.</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" id="dRcv" required>
+                    <span>Confirmo que cuento con carnet de circulación y RCV al día.</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" id="dPrivacy" required>
+                    <span>Autorizo el uso de estos datos únicamente para evaluar mi registro como conductor, conforme a la <button type="button" class="inline-privacy-link" data-modal="modalPrivacidad">Política de Privacidad</button>.</span>
+                  </label>
+                </div>
               </div>
-              <div>
-                <label class="f-lbl-light" for="q-to">Punto de entrega *</label>
-                <input id="q-to" type="text" class="f-line-light" value="Centro de Barinas" required />
-              </div>
-              <div>
-                <label class="f-lbl-light" for="q-detail">¿Qué compramos o enviamos? *</label>
-                <input id="q-detail" type="text" class="f-line-light" placeholder="Ej. Medicamentos en farmacia, llaves, paquete..." required />
-              </div>
-              <div id="q-msg" class="form-msg" role="status" aria-live="polite"></div>
-              <button type="submit" class="btn-gold">Cotizar esta ruta por WhatsApp</button>
+              <button type="submit" class="form-submit">Enviar solicitud por WhatsApp →</button>
+              <div class="form-feedback" id="driverFeedback" role="status" aria-live="polite"></div>
             </form>
 
-            <div class="pay-strip">
-              <span>Pago Móvil</span>
-              <span>Efectivo (USD / Bs.)</span>
-              <span>Transferencia Bancaria</span>
-            </div>
+            <!-- Business Form -->
+            <form id="bizForm" class="hidden" novalidate>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="bName">Nombre del comercio</label>
+                  <input id="bName" type="text" required placeholder="Ej. Café del Llano">
+                </div>
+                <div class="field">
+                  <label for="bContact">Persona de contacto</label>
+                  <input id="bContact" type="text" required placeholder="Ej. María Gómez">
+                </div>
+                <div class="field">
+                  <label for="bPhone">WhatsApp del comercio</label>
+                  <input id="bPhone" type="tel" required placeholder="Ej. 0424-1234567">
+                </div>
+                <div class="field">
+                  <label for="bCat">Rubro principal</label>
+                  <select id="bCat">
+                    <option value="Restaurante / Comida">Restaurante / Comida</option>
+                    <option value="Farmacia / Salud">Farmacia / Salud</option>
+                    <option value="Supermercado / Bodegón">Supermercado / Bodegón</option>
+                    <option value="Tienda / Emprendimiento">Tienda / Emprendimiento</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bZone">Ubicación en Barinas</label>
+                  <input id="bZone" type="text" required placeholder="Ej. Av. 23 de Enero">
+                </div>
+
+                <div class="checks-group">
+                  <label class="check-row">
+                    <input type="checkbox" id="bPrivacy" required>
+                    <span>Acepto que Rappi Drivers me contacte por WhatsApp sobre la afiliación comercial según la <button type="button" class="inline-privacy-link" data-modal="modalPrivacidad">Política de Privacidad</button>.</span>
+                  </label>
+                </div>
+              </div>
+              <button type="submit" class="form-submit">Enviar solicitud de comercio →</button>
+              <div class="form-feedback" id="bizFeedback" role="status" aria-live="polite"></div>
+            </form>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: AFILIACIÓN (WARM CREAM ARCHITECTURAL FORM) -->
-    <section id="unete" class="sec band-cream on-cream">
+    <!-- FAQ -->
+    <section class="faq-sec" id="faq">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <p class="kicker">Afiliación Directa</p>
-            <h2 class="sec-h2">Trabaja con <em>nosotros</em></h2>
+            <h2>Preguntas frecuentes</h2>
+            <p>Respuestas claras sobre cobertura, pagos y condiciones del servicio.</p>
           </div>
-          <p style="font-size:15px;color:var(--body-dark);max-width:420px">
-            Postúlate como conductor verificado o afilia tu comercio en Barinas. Tu solicitud se envía directo al WhatsApp oficial (+58 422-1808998).
-          </p>
         </div>
-
-        <div style="max-width:780px">
-          <div class="tab-bar-dark" role="tablist" aria-label="Tipo de afiliación">
-            <button type="button" class="tab-dark active" data-rtab="driver">Postularme como Conductor</button>
-            <button type="button" class="tab-dark" data-rtab="biz">Afiliar mi Comercio</button>
-          </div>
-
-          <form id="join-form" novalidate>
-            <div class="reg-panel active" data-rpanel="driver">
-              <div class="row-2">
-                <div>
-                  <label class="f-lbl-dark" for="d-name">Nombre y apellido *</label>
-                  <input id="d-name" type="text" class="f-line-dark" placeholder="Tu nombre completo" required />
-                </div>
-                <div>
-                  <label class="f-lbl-dark" for="d-ced">Cédula de identidad *</label>
-                  <input id="d-ced" type="text" class="f-line-dark" placeholder="Ej. V-25123456" required />
-                  <small style="display:block;margin-top:6px;font-size:12.5px;color:var(--muted-dark)">
-                    Usada solo para validar tu identidad. <button type="button" data-legal="privacidad" style="text-decoration:underline;font-weight:700;color:var(--ink-dark)">Ver Política de Privacidad</button>
-                  </small>
-                </div>
-              </div>
-
-              <div class="row-2">
-                <div>
-                  <label class="f-lbl-dark" for="d-phone">Teléfono WhatsApp *</label>
-                  <input id="d-phone" type="tel" class="f-line-dark" placeholder="Ej. 0414-1234567" required />
-                </div>
-                <div>
-                  <label class="f-lbl-dark" for="d-unit">Tipo de unidad *</label>
-                  <select id="d-unit" class="f-line-dark">
-                    <option value="Moto">Motocicleta</option>
-                    <option value="Carro">Vehículo / Carro</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="row-2">
-                <div>
-                  <label class="f-lbl-dark" for="d-lic">Licencia de conducir (grado y vigencia) *</label>
-                  <input id="d-lic" type="text" class="f-line-dark" placeholder="Ej. 2do o 3er grado vigente" required />
-                </div>
-                <div>
-                  <label class="f-lbl-dark" for="d-veh">Modelo, año y placa *</label>
-                  <input id="d-veh" type="text" class="f-line-dark" placeholder="Ej. Bera SBR 2024 · Placa AB1C23D" required />
-                </div>
-              </div>
-
-              <div style="display:flex;flex-direction:column;gap:10px;padding-top:8px">
-                <label class="chk-dark"><input id="c-lic" type="checkbox" required /> Poseo licencia de conducir vigente acorde a la unidad.</label>
-                <label class="chk-dark"><input id="c-carnet" type="checkbox" required /> Poseo carnet de circulación / título y seguro RCV vigente.</label>
-                <label class="chk-dark"><input id="c-priv" type="checkbox" required /> <span>Acepto la <button type="button" data-legal="privacidad" style="text-decoration:underline;font-weight:700">Política de Privacidad</button> para enviar esta postulación.</span></label>
-              </div>
-            </div>
-
-            <div class="reg-panel" data-rpanel="biz">
-              <div class="row-2">
-                <div>
-                  <label class="f-lbl-dark" for="b-name">Nombre del comercio *</label>
-                  <input id="b-name" type="text" class="f-line-dark" placeholder="Nombre de tu negocio" />
-                </div>
-                <div>
-                  <label class="f-lbl-dark" for="b-cat">Rubro *</label>
-                  <input id="b-cat" type="text" class="f-line-dark" placeholder="Comida, farmacia, mercado, tiendas..." />
-                </div>
-              </div>
-              <div class="row-2">
-                <div>
-                  <label class="f-lbl-dark" for="b-con">Persona de contacto y teléfono *</label>
-                  <input id="b-con" type="text" class="f-line-dark" placeholder="Nombre y WhatsApp" />
-                </div>
-                <div>
-                  <label class="f-lbl-dark" for="b-zone">Zona en Barinas *</label>
-                  <input id="b-zone" type="text" class="f-line-dark" placeholder="Ej. Alto Barinas, Centro..." />
-                </div>
-              </div>
-            </div>
-
-            <div id="j-msg" class="form-msg" role="status" aria-live="polite" style="margin-top:18px"></div>
-            <button type="submit" class="btn-ink" style="margin-top:22px">Enviar solicitud por WhatsApp</button>
-          </form>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Cómo solicito un Mandadito o Delivery? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Puedes descargar la app de Rappi Drivers en Google Play o App Store, o usar el cotizador en la parte superior para escribirnos directo al WhatsApp oficial (+58 422-1808998) indicando origen y destino.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué métodos de pago aceptan? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Aceptamos Pago Móvil, efectivo y transferencia bancaria. Siempre confirmamos el monto del servicio contigo antes de despachar el motorizado.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Pueden comprar en farmacias o supermercados de Barinas? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Sí. Compramos y entregamos desde farmacias, supermercados y comercios de Barinas como servicio de compra y mensajería a solicitud del cliente.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo funciona el servicio de envíos nacionales? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Retiramos tu paquete en tu dirección dentro de Barinas y lo llevamos hasta la agencia de encomiendas nacional que nos indiques para su despacho.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué artículos no se pueden transportar? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Por seguridad y normativa vigente no transportamos sustancias ilícitas, armas, explosivos, combustibles ni objetos prohibidos por ley. Consulta el detalle completo en <button type="button" class="inline-privacy-link" data-modal="modalProhibidos">Artículos Prohibidos</button>.</div>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: FAQ & CANALES VERIFICADOS -->
-    <section id="faq" class="sec band-dark">
-      <div class="wrap faq-grid">
+    <!-- OFFICIAL CHANNELS -->
+    <section class="social-strip" aria-label="Canales oficiales de Rappi Drivers">
+      <div class="wrap social-row">
         <div>
-          <p class="kicker">Preguntas frecuentes</p>
-          <h2 class="sec-h2" style="margin-bottom:28px">Lo que necesitas <em>saber</em></h2>
-
-          <div class="faq-list">
-            <details class="faq-row">
-              <summary>¿Cómo conozco el precio antes de pedir?</summary>
-              <p>Tanto en la aplicación oficial como por WhatsApp (+58 422-1808998) recibes la tarifa antes de confirmar el despacho.</p>
-            </details>
-            <details class="faq-row">
-              <summary>¿Qué métodos de pago aceptan?</summary>
-              <p>Pago Móvil, Efectivo (divisas o bolívares) y Transferencia bancaria.</p>
-            </details>
-            <details class="faq-row">
-              <summary>¿Qué artículos están restringidos?</summary>
-              <p>No transportamos sustancias ilícitas, armas, explosivos, animales vivos ni dinero en efectivo sin declaración. Revisa <button type="button" data-legal="prohibidos" style="color:var(--gold);text-decoration:underline">Artículos Prohibidos</button>.</p>
-            </details>
-            <details class="faq-row">
-              <summary>¿Cómo solicito la eliminación de mis datos?</summary>
-              <p>Puedes solicitar la eliminación de tu cuenta y datos escribiendo a nuestro WhatsApp oficial según nuestra <button type="button" data-legal="datos" style="color:var(--gold);text-decoration:underline">política de eliminación de datos</button>.</p>
-            </details>
-          </div>
+          <h2 style="font-family:var(--font-display);font-size:22px;margin:0 0 4px;">Canales oficiales</h2>
+          <p style="margin:0;color:var(--muted);font-size:15px;">Síguenos o contáctanos únicamente a través de nuestras cuentas verificadas.</p>
         </div>
-
-        <div>
-          <p class="kicker">Canales verificados</p>
-          <h3 style="font-size:24px;font-weight:700;margin-bottom:20px">Redes oficiales</h3>
-          <div class="net-index">
-            <a href="https://wa.me/584221808998" target="_blank" rel="noopener noreferrer" class="net-row">
-              <span class="net-l"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>WhatsApp +58 422-1808998</span>
-              <span style="color:var(--muted-light)">Abrir</span>
-            </a>
-            <a href="https://www.instagram.com/rappidrivers_ve" target="_blank" rel="noopener noreferrer" class="net-row">
-              <span class="net-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram @rappidrivers_ve</span>
-              <span style="color:var(--muted-light)">Abrir</span>
-            </a>
-            <a href="https://www.tiktok.com/@rappidriversve" target="_blank" rel="noopener noreferrer" class="net-row">
-              <span class="net-l"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-2.88-2.89c.28 0 .54.04.79.1v-3.5a6.34 6.34 0 1 0 5.55 6.29V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z"/></svg>TikTok @rappidriversve</span>
-              <span style="color:var(--muted-light)">Abrir</span>
-            </a>
-            <a href="https://www.youtube.com/@rappidrivers" target="_blank" rel="noopener noreferrer" class="net-row">
-              <span class="net-l"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube @rappidrivers</span>
-              <span style="color:var(--muted-light)">Abrir</span>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61595426690166" target="_blank" rel="noopener noreferrer" class="net-row">
-              <span class="net-l"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14C11.93 2 10 3.66 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>Facebook Oficial</span>
-              <span style="color:var(--muted-light)">Abrir</span>
-            </a>
-            <a href="https://linktr.ee/rappidrivers" target="_blank" rel="noopener noreferrer" class="net-row">
-              <span class="net-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Linktree /rappidrivers</span>
-              <span style="color:var(--muted-light)">Abrir</span>
-            </a>
-          </div>
+        <div class="social-links">
+          <a href="https://wa.me/584221808998" target="_blank" rel="noopener noreferrer" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.29.15.46.12.64-.07.17-.2.74-.86.93-1.16.2-.29.39-.24.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://www.instagram.com/rappidrivers_ve/" target="_blank" rel="noopener noreferrer" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            Instagram
+          </a>
+          <a href="https://www.tiktok.com/@rappidriversve" target="_blank" rel="noopener noreferrer" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-2-2.75V9.4a6.33 6.33 0 1 0 5.45 6.27V8.76a8.24 8.24 0 0 0 4.77 1.52V6.83a4.9 4.9 0 0 1-1-.14Z"/></svg>
+            TikTok
+          </a>
+          <a href="https://www.youtube.com/@rappidrivers" target="_blank" rel="noopener noreferrer" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.75 12 4.75 12 4.75s-5.93 0-7.64.49A2.75 2.75 0 0 0 2.42 7.2 28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.49 7.64.49 7.64.49s5.93 0 7.64-.49a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.1V8.9L15.2 12 10 15.1Z"/></svg>
+            YouTube
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61595426690166" target="_blank" rel="noopener noreferrer" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.87.24-1.46 1.5-1.46h1.6V4.45c-.28-.04-1.22-.12-2.32-.12-2.3 0-3.88 1.4-3.88 3.98v2.19H8v3h2.4V21h3.1Z"/></svg>
+            Facebook
+          </a>
+          <a href="https://linktr.ee/rappidrivers" target="_blank" rel="noopener noreferrer" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l2.46-2.46a5 5 0 0 0-7.07-7.07L11.5 5.43"/><path d="M14 11a5 5 0 0 0-7.54-.54L4 12.92a5 5 0 0 0 7.07 7.07l1.42-1.41"/></svg>
+            Linktree
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER WITH COMPLETE LEGAL SUITE -->
-  <footer class="rd-footer">
+  <!-- FOOTER -->
+  <footer class="site-footer">
     <div class="wrap">
-      <div class="f-grid">
+      <div class="footer-grid">
         <div>
-          <strong style="font-family:var(--font-poster);font-size:22px;letter-spacing:0.04em;color:var(--gold)">RAPPI DRIVERS, C.A.</strong>
-          <p style="font-size:14px;color:var(--muted-light);margin-top:8px;max-width:290px">
-            Mandadito personalizado, delivery local y logística en Barinas, Venezuela.
-          </p>
+          <div class="footer-brand">
+            <img src="./assets/rappi_logo.webp" alt="Logo Rappi Drivers" width="44" height="44" loading="lazy">
+            <div>
+              <strong>Rappi Drivers, C.A.</strong>
+              <span style="font-size:14px;color:#C4BEB0;">Barinas, Venezuela</span>
+            </div>
+          </div>
+          <p style="font-size:14px;color:#C4BEB0;margin:0 0 16px;">Delivery, mandaditos y envíos en Barinas. Atención por aplicación móvil y WhatsApp oficial (+58 422-1808998).</p>
         </div>
 
-        <div>
-          <p class="f-h">Explorar</p>
-          <ul class="f-ul">
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#app">La App Oficial</a></li>
-            <li><a href="#cotizar">Cotizar Ruta</a></li>
-            <li><a href="#unete">Conductores y Comercios</a></li>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#servicios">Mandadito Express</a></li>
+            <li><a href="#servicios">Delivery de Compras</a></li>
+            <li><a href="#servicios">Envíos Nacionales</a></li>
+            <li><a href="https://fdgsky.github.io/dino-drivers-web/" target="_blank" rel="noopener noreferrer">Traslados DinoDrivers ↗</a></li>
           </ul>
         </div>
 
-        <div>
-          <p class="f-h">Legal</p>
-          <ul class="f-ul">
-            <li><button type="button" data-legal="privacidad">Política de Privacidad</button></li>
-            <li><button type="button" data-legal="terminos">Términos y Condiciones</button></li>
-            <li><button type="button" data-legal="reembolsos">Cancelaciones y Reembolsos</button></li>
-            <li><button type="button" data-legal="prohibidos">Artículos Prohibidos</button></li>
-            <li><button type="button" data-legal="cookies">Política de Cookies</button></li>
-            <li><button type="button" data-legal="datos">Eliminación de Datos</button></li>
+        <div class="footer-col">
+          <h4>Comunidad</h4>
+          <ul>
+            <li><a href="#app">Descargar la App</a></li>
+            <li><a href="#aliados">Trabaja como Conductor</a></li>
+            <li><a href="#aliados">Registra tu Comercio</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
           </ul>
         </div>
 
-        <div>
-          <p class="f-h">Contacto</p>
-          <ul class="f-ul">
-            <li><a href="https://wa.me/584221808998" target="_blank" rel="noopener noreferrer">WhatsApp: +58 422-1808998</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.virtech.rappidrivers.client" target="_blank" rel="noopener noreferrer">Google Play (Android)</a></li>
-            <li><a href="https://apps.apple.com/app/rappi-drivers/id6823273016" target="_blank" rel="noopener noreferrer">App Store (iOS)</a></li>
+        <div class="footer-col">
+          <h4>Legal y Privacidad</h4>
+          <ul>
+            <li><button type="button" data-modal="modalPrivacidad">Política de Privacidad</button></li>
+            <li><button type="button" data-modal="modalTerminos">Términos de Uso</button></li>
+            <li><button type="button" data-modal="modalCancelaciones">Cancelaciones y Reembolsos</button></li>
+            <li><button type="button" data-modal="modalProhibidos">Artículos Prohibidos</button></li>
+            <li><button type="button" data-modal="modalCookies">Política de Cookies</button></li>
+            <li><button type="button" data-modal="modalEliminacion">Eliminación de Datos</button></li>
           </ul>
         </div>
       </div>
 
-      <div class="f-bot">
-        <span>© 2026 Rappi Drivers, C.A. · Barinas, Venezuela.</span>
-        <span>Las marcas de terceros mencionadas pertenecen a sus respectivos propietarios.</span>
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> Rappi Drivers, C.A. — Todos los derechos reservados.</span>
+        <span>Sitio informativo oficial · Barinas, Venezuela</span>
       </div>
     </div>
   </footer>
 
-  <!-- FLOATING BOTTOM PILL DOCK -->
-  <nav class="dock-wrap" aria-label="Navegación principal">
-    <div class="dock">
-      <a href="#inicio" class="dock-brand" aria-label="Rappi Drivers inicio">
-        <img src="./assets/rappi_logo.webp" width="24" height="24" alt="Logo Rappi Drivers" />
-        RAPPI
-      </a>
-      <div class="dock-links">
-        <a href="#servicios">Servicios</a>
-        <a href="#app">La App</a>
-        <a href="#cotizar">Cotizar</a>
-        <a href="#unete">Únete</a>
-      </div>
-      <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20pedir%20un%20servicio%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="dock-cta">
-        Pedir por WhatsApp
-      </a>
-      <button type="button" id="rd-menu-open" class="dock-burger" aria-label="Abrir menú">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg>
-      </button>
+  <!-- COOKIE NOTICE BAR (Transparent: 0 tracking cookies) -->
+  <aside class="cookie-bar" id="cookieBar" aria-label="Aviso de cookies">
+    <p><strong>0 cookies de rastreo</strong> ni publicidad.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-link" data-modal="modalCookies">Política</button>
+      <button type="button" class="cookie-ok" id="cookieAccept">OK</button>
     </div>
-  </nav>
+  </aside>
 
-  <!-- MOBILE DRAWER -->
-  <div id="rd-drawer" class="rd-drawer" aria-hidden="true">
-    <div style="display:flex;align-items:center;justify-content:space-between">
-      <strong style="font-family:var(--font-poster);font-size:20px;letter-spacing:0.04em;color:var(--gold)">RAPPI DRIVERS</strong>
-      <button type="button" id="rd-menu-close" style="width:42px;height:42px;border:1px solid var(--line-light-strong);color:var(--ink-light);font-size:18px" aria-label="Cerrar menú">✕</button>
+  <!-- LEGAL MODALS -->
+  <dialog class="legal-modal" id="modalPrivacidad" aria-labelledby="tPriv">
+    <div class="modal-head">
+      <h3 id="tPriv">Política de Privacidad</h3>
+      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
     </div>
-    <nav class="drawer-nav" aria-label="Menú móvil">
-      <a href="#servicios">Servicios</a>
-      <a href="#app">La App</a>
-      <a href="#cotizar">Cotizar Ruta</a>
-      <a href="#unete">Únete</a>
-      <a href="#faq">Preguntas</a>
-    </nav>
-    <p style="font-size:13px;color:var(--muted-light)">Barinas, Venezuela · +58 422-1808998</p>
-  </div>
+    <div class="modal-body">
+      <p><strong>Rappi Drivers, C.A.</strong> trata los datos que compartes voluntariamente en este sitio web únicamente para coordinar tus solicitudes de delivery, mandaditos o evaluar postulaciones de conductores y comercios en Barinas.</p>
+      <h4>¿Qué datos solicitamos?</h4>
+      <ul>
+        <li><strong>Cotizaciones por WhatsApp:</strong> punto de recogida, destino y servicio seleccionado. No se almacenan en ningún servidor de este sitio; se envían directamente a tu conversación de WhatsApp.</li>
+        <li><strong>Registro de conductores:</strong> nombre, cédula de identidad, teléfono, datos de tu moto y verificación de documentación vigente (licencia, carnet de circulación y RCV).</li>
+        <li><strong>Registro de comercios:</strong> nombre del negocio, contacto, WhatsApp, rubro y dirección.</li>
+      </ul>
+      <h4>Uso y protección</h4>
+      <p>No vendemos ni cedemos tu información personal a terceros con fines publicitarios. Puedes solicitar actualización o eliminación de tus datos en cualquier momento escribiendo al WhatsApp oficial <strong>+58 422-1808998</strong>.</p>
+    </div>
+  </dialog>
 
-  <!-- LEGAL MODAL -->
-  <div id="legal-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="l-title" aria-hidden="true">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <strong id="l-title" style="font-size:19px">Documento Legal</strong>
-        <button type="button" id="l-close" class="modal-close" aria-label="Cerrar ventana">✕</button>
-      </div>
-      <div id="l-body" class="modal-body"></div>
+  <dialog class="legal-modal" id="modalTerminos" aria-labelledby="tTerm">
+    <div class="modal-head">
+      <h3 id="tTerm">Términos y Condiciones de Uso</h3>
+      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
     </div>
-  </div>
+    <div class="modal-body">
+      <p>El uso de la plataforma informativa y los servicios de mensajería de <strong>Rappi Drivers, C.A.</strong> en Barinas se rige por las siguientes condiciones generales:</p>
+      <ul>
+        <li>Cada traslado o mandadito se confirma previamente con el cliente indicando la tarifa antes del despacho del motorizado.</li>
+        <li>Las compras solicitadas en farmacias, supermercados y comercios locales se realizan como mandato expreso del usuario; los precios de los productos corresponden al comercio elegido.</li>
+        <li>Los envíos nacionales consisten en el retiro local y entrega en la agencia de encomiendas indicada por el cliente, bajo las condiciones de dicha agencia.</li>
+        <li>El acceso a este sitio web informativo es público y libre.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <dialog class="legal-modal" id="modalCancelaciones" aria-labelledby="tCanc">
+    <div class="modal-head">
+      <h3 id="tCanc">Cancelaciones y Reembolsos</h3>
+      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body">
+      <p>Si necesitas modificar o cancelar un servicio:</p>
+      <ul>
+        <li><strong>Antes del despacho:</strong> puedes cancelar sin recargo avisando de inmediato por WhatsApp (+58 422-1808998) o en la app.</li>
+        <li><strong>Con motorizado en ruta o compra ya efectuada:</strong> se coordina directamente la cobertura del traslado realizado o la entrega del artículo adquirido.</li>
+        <li><strong>Incidencias o reclamos:</strong> atiéndelos directamente por el canal oficial de WhatsApp adjuntando tu comprobante o referencia del pedido.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <dialog class="legal-modal" id="modalProhibidos" aria-labelledby="tProh">
+    <div class="modal-head">
+      <h3 id="tProh">Artículos Prohibidos</h3>
+      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body">
+      <p>Por seguridad de nuestros conductores y cumplimiento legal, <strong>Rappi Drivers, C.A.</strong> no transporta bajo ninguna circunstancia:</p>
+      <ul>
+        <li>Sustancias estupefacientes, psicotrópicas o ilegales.</li>
+        <li>Armas de fuego, municiones, explosivos, pirotecnia o sustancias inflamables/tóxicas.</li>
+        <li>Animales vivos o material biológico peligroso.</li>
+        <li>Dinero en efectivo en grandes cantidades, títulos valores o bienes de procedencia ilícita.</li>
+        <li>Cualquier objeto que exceda la capacidad segura de carga en motocicleta.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <dialog class="legal-modal" id="modalCookies" aria-labelledby="tCook">
+    <div class="modal-head">
+      <h3 id="tCook">Política de Cookies</h3>
+      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>¿Este sitio instala cookies de rastreo? No.</strong></p>
+      <ul>
+        <li><strong>0 cookies publicitarias ni analíticas:</strong> no cargamos píxeles de Facebook, Google Analytics ni rastreadores comerciales.</li>
+        <li><strong>Almacenamiento local técnico:</strong> únicamente guardamos en tu navegador (<code>localStorage</code>) si cerraste el aviso inferior de cookies para no mostrártelo repetidamente.</li>
+        <li><strong>Enlaces externos:</strong> al hacer clic para abrir WhatsApp, Google Play, App Store o redes sociales, esas plataformas aplican sus propias políticas de cookies.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <dialog class="legal-modal" id="modalEliminacion" aria-labelledby="tElim">
+    <div class="modal-head">
+      <h3 id="tElim">Solicitud de Eliminación de Datos</h3>
+      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body">
+      <p>Si deseas eliminar tus datos de cuenta en la aplicación móvil o de cualquier postulación enviada a <strong>Rappi Drivers, C.A.</strong>:</p>
+      <ul>
+        <li>Escríbenos al WhatsApp oficial <strong>+58 422-1808998</strong> indicando tu nombre completo, número registrado y el asunto <em>"Eliminación de datos"</em>.</li>
+        <li>Confirmaremos la recepción y procesaremos la baja de tus datos personales de contacto y registro.</li>
+      </ul>
+    </div>
+  </dialog>
 
   <script>
-    const WA = "https://wa.me/584221808998?text=";
+    (function () {
+      const WA_NUMBER = '584221808998';
+      const header = document.getElementById('topHeader');
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
 
-    /* Mobile Drawer */
-    const drawer = document.getElementById("rd-drawer");
-    function setDrawer(open) {
-      drawer.classList.toggle("open", open);
-      drawer.setAttribute("aria-hidden", String(!open));
-      document.body.classList.toggle("modal-open", open);
-    }
-    document.getElementById("rd-menu-open").addEventListener("click", () => setDrawer(true));
-    document.getElementById("rd-menu-close").addEventListener("click", () => setDrawer(false));
-    drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setDrawer(false)));
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 16);
+      }, { passive: true });
 
-    /* Services Interactive Editorial Stage */
-    const svcImg = document.getElementById("svc-stage-img");
-    const svcCap = document.getElementById("svc-stage-cap");
-    const svcWa = document.getElementById("svc-stage-wa");
-    document.querySelectorAll(".svc-row").forEach(row => {
-      row.addEventListener("click", () => {
-        document.querySelectorAll(".svc-row").forEach(r => r.classList.remove("active"));
-        row.classList.add("active");
-        svcImg.src = row.dataset.img;
-        svcCap.textContent = row.dataset.cap;
-        svcWa.href = WA + encodeURIComponent(row.dataset.wa);
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
       });
-    });
+      mobileDrawer.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
 
-    /* App Screenshot Switcher */
-    const appShot = document.getElementById("app-shot");
-    document.querySelectorAll(".shot-tab").forEach(tab => tab.addEventListener("click", () => {
-      document.querySelectorAll(".shot-tab").forEach(t => t.classList.remove("active"));
-      tab.classList.add("active");
-      appShot.src = tab.dataset.img;
-    }));
+      // Hero Quick Order Widget
+      let selectedService = 'Mandadito';
+      const widgetTabs = document.querySelectorAll('.widget-tab');
+      const originInput = document.getElementById('originInput');
+      const destInput = document.getElementById('destInput');
 
-    /* Route Presets & Direct WhatsApp Quote */
-    const qFrom = document.getElementById("q-from");
-    const qTo = document.getElementById("q-to");
-    const qDetail = document.getElementById("q-detail");
-    const qMsg = document.getElementById("q-msg");
-    document.querySelectorAll(".preset-btn").forEach(p => p.addEventListener("click", () => {
-      document.querySelectorAll(".preset-btn").forEach(x => x.classList.remove("active"));
-      p.classList.add("active");
-      qFrom.value = p.dataset.f;
-      qTo.value = p.dataset.t;
-    }));
-    document.getElementById("quote-form").addEventListener("submit", e => {
-      e.preventDefault();
-      const f = qFrom.value.trim(), t = qTo.value.trim(), d = qDetail.value.trim();
-      if (!f || !t || !d) {
-        qMsg.className = "form-msg err";
-        qMsg.textContent = "Completa punto de recogida, entrega y qué deseas enviar o comprar.";
-        return;
+      function selectServiceTab(name) {
+        selectedService = name;
+        widgetTabs.forEach(btn => {
+          const active = btn.dataset.service === name;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
       }
-      const txt = `Hola Rappi Drivers, quiero cotizar:\n• Recogida: ${f}\n• Entrega: ${t}\n• Detalle: ${d}`;
-      qMsg.className = "form-msg ok";
-      qMsg.textContent = "Abriendo WhatsApp con tu solicitud...";
-      window.open(WA + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
-    });
+      widgetTabs.forEach(btn => {
+        btn.addEventListener('click', () => selectServiceTab(btn.dataset.service));
+      });
 
-    /* Affiliation Tabs & Direct WhatsApp Submission */
-    let activeTab = "driver";
-    const jMsg = document.getElementById("j-msg");
-    document.querySelectorAll(".tab-dark").forEach(btn => btn.addEventListener("click", () => {
-      activeTab = btn.dataset.rtab;
-      document.querySelectorAll(".tab-dark").forEach(b => b.classList.toggle("active", b === btn));
-      document.querySelectorAll(".reg-panel").forEach(p => p.classList.toggle("active", p.dataset.rpanel === activeTab));
-      jMsg.className = "form-msg";
-    }));
-    document.getElementById("join-form").addEventListener("submit", e => {
-      e.preventDefault();
-      if (activeTab === "driver") {
-        const name = document.getElementById("d-name").value.trim();
-        const ced = document.getElementById("d-ced").value.trim();
-        const ph = document.getElementById("d-phone").value.trim();
-        const unit = document.getElementById("d-unit").value;
-        const lic = document.getElementById("d-lic").value.trim();
-        const veh = document.getElementById("d-veh").value.trim();
-        const ok = document.getElementById("c-lic").checked && document.getElementById("c-carnet").checked && document.getElementById("c-priv").checked;
-        if (!name || !ced || !ph || !lic || !veh || !ok) {
-          jMsg.className = "form-msg err";
-          jMsg.textContent = "Completa todos los campos obligatorios y confirma documentación y privacidad.";
+      document.querySelectorAll('.cat-pill[data-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectServiceTab(btn.dataset.pick);
+          if (btn.dataset.origin) originInput.value = btn.dataset.origin;
+          document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => destInput.focus(), 350);
+        });
+      });
+
+      document.getElementById('quickOrderForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const origen = originInput.value.trim() || 'Por definir';
+        const destino = destInput.value.trim() || 'Por definir';
+        const msg = `Hola Rappi Drivers, quiero cotizar un servicio de ${selectedService} en Barinas.\n• Recogida/Compra: ${origen}\n• Entrega: ${destino}`;
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      // Interactive App Screens
+      const screenImg = document.getElementById('appScreenImg');
+      const screenCaption = document.getElementById('screenCaption');
+      document.querySelectorAll('.screen-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.screen-tab').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          screenImg.src = tab.dataset.src;
+          screenImg.alt = `Pantalla ${tab.textContent.trim()} de la app Rappi Drivers`;
+          screenCaption.textContent = tab.dataset.caption;
+        });
+      });
+
+      // Partner Form Switch
+      const tabDriver = document.getElementById('tabDriver');
+      const tabBiz = document.getElementById('tabBiz');
+      const driverForm = document.getElementById('driverForm');
+      const bizForm = document.getElementById('bizForm');
+
+      function showForm(kind) {
+        const isDriver = kind === 'driver';
+        tabDriver.classList.toggle('active', isDriver);
+        tabDriver.setAttribute('aria-selected', String(isDriver));
+        tabBiz.classList.toggle('active', !isDriver);
+        tabBiz.setAttribute('aria-selected', String(!isDriver));
+        driverForm.classList.toggle('hidden', !isDriver);
+        bizForm.classList.toggle('hidden', isDriver);
+      }
+      tabDriver.addEventListener('click', () => showForm('driver'));
+      tabBiz.addEventListener('click', () => showForm('biz'));
+
+      driverForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const fb = document.getElementById('driverFeedback');
+        const name = document.getElementById('dName').value.trim();
+        const ced = document.getElementById('dCedula').value.trim();
+        const phone = document.getElementById('dPhone').value.trim();
+        const moto = document.getElementById('dMoto').value.trim();
+        const zone = document.getElementById('dZone').value.trim();
+        const lic = document.getElementById('dLic').checked;
+        const rcv = document.getElementById('dRcv').checked;
+        const priv = document.getElementById('dPrivacy').checked;
+
+        if (!name || !ced || !phone || !moto || !zone) {
+          fb.style.color = '#B42318';
+          fb.textContent = 'Completa todos los campos para enviar tu solicitud.';
           return;
         }
-        const txt = `Hola Rappi Drivers, me postulo como Conductor:\n• Nombre: ${name}\n• Cédula: ${ced}\n• WhatsApp: ${ph}\n• Unidad: ${unit} (${veh})\n• Licencia: ${lic}\n• Documentos confirmados: Licencia, Carnet de circulación y RCV.`;
-        jMsg.className = "form-msg ok";
-        jMsg.textContent = "Abriendo WhatsApp con tu postulación...";
-        window.open(WA + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
-      } else {
-        const bn = document.getElementById("b-name").value.trim();
-        const bc = document.getElementById("b-cat").value.trim();
-        const bp = document.getElementById("b-con").value.trim();
-        const bz = document.getElementById("b-zone").value.trim();
-        if (!bn || !bc || !bp || !bz) {
-          jMsg.className = "form-msg err";
-          jMsg.textContent = "Completa nombre del comercio, rubro, contacto y zona en Barinas.";
+        if (!lic || !rcv || !priv) {
+          fb.style.color = '#B42318';
+          fb.textContent = 'Confirma tus documentos vigentes y la Política de Privacidad para continuar.';
           return;
         }
-        const txt = `Hola Rappi Drivers, quiero afiliar mi comercio:\n• Comercio: ${bn}\n• Rubro: ${bc}\n• Contacto: ${bp}\n• Zona: ${bz}`;
-        jMsg.className = "form-msg ok";
-        jMsg.textContent = "Abriendo WhatsApp con los datos de tu comercio...";
-        window.open(WA + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
-      }
-    });
+        const msg = `Hola Rappi Drivers, deseo postularme como CONDUCTOR en Barinas:\n• Nombre: ${name}\n• Cédula: ${ced}\n• WhatsApp: ${phone}\n• Moto: ${moto}\n• Sector: ${zone}\n• Documentos: Licencia vigente, Carnet de circulación y RCV confirmados.`;
+        fb.style.color = '#16803C';
+        fb.textContent = 'Abriendo WhatsApp con tu postulación lista para enviar.';
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
 
-    /* Legal Modal */
-    const LEGAL = {
-      privacidad: {
-        title: "Política de Privacidad — Rappi Drivers, C.A.",
-        body: [
-          "Rappi Drivers, C.A. utiliza los datos proporcionados exclusivamente para coordinar entregas, cotizaciones y postulaciones de conductores o comercios en Barinas.",
-          "La cédula de identidad solicitada a conductores se emplea únicamente para verificación operativa y nunca se comercializa con terceros.",
-          "Para consultas o solicitud de eliminación de datos, escribe a nuestro WhatsApp oficial +58 422-1808998."
-        ]
-      },
-      terminos: {
-        title: "Términos y Condiciones",
-        body: [
-          "El usuario conoce la tarifa estimada antes de confirmar el despacho a través de la app oficial o soporte directo por WhatsApp.",
-          "Los pagos aceptados son Pago Móvil, Efectivo y Transferencia bancaria."
-        ]
-      },
-      reembolsos: {
-        title: "Cancelaciones y Reembolsos",
-        body: [
-          "Puedes cancelar una solicitud sin costo antes de que el repartidor retire el pedido o efectúe la compra.",
-          "Ante cualquier inconveniente con un envío o cobro, escríbenos al WhatsApp oficial +58 422-1808998 para revisar el caso y coordinar la solución."
-        ]
-      },
-      prohibidos: {
-        title: "Artículos Prohibidos",
-        body: [
-          "No transportamos sustancias ilícitas, armas, explosivos, materiales inflamables, animales vivos ni dinero en efectivo sin declaración previa."
-        ]
-      },
-      cookies: {
-        title: "Política de Cookies",
-        body: [
-          "Este sitio web NO instala cookies propias de rastreo, analítica ni publicidad.",
-          "No utilizamos Google Analytics ni píxeles de seguimiento. Al abrir enlaces externos (WhatsApp, Google Play, App Store o redes sociales), aplican las políticas de cada plataforma."
-        ]
-      },
-      datos: {
-        title: "Eliminación de Cuenta y Datos",
-        body: [
-          "Puedes solicitar la eliminación permanente de tu cuenta y datos enviando un mensaje al WhatsApp oficial +58 422-1808998 indicando tu número o correo registrado."
-        ]
-      }
-    };
-    const lModal = document.getElementById("legal-modal");
-    function openLegal(k) {
-      const d = LEGAL[k]; if (!d) return;
-      document.getElementById("l-title").textContent = d.title;
-      document.getElementById("l-body").innerHTML = d.body.map(p => `<p>${p}</p>`).join("");
-      lModal.classList.add("open"); lModal.setAttribute("aria-hidden", "false");
-      document.body.classList.add("modal-open");
-    }
-    function closeLegal() {
-      lModal.classList.remove("open"); lModal.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("modal-open");
-    }
-    document.querySelectorAll("[data-legal]").forEach(b => b.addEventListener("click", () => openLegal(b.dataset.legal)));
-    document.getElementById("l-close").addEventListener("click", closeLegal);
-    lModal.addEventListener("click", e => { if (e.target === lModal) closeLegal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeLegal(); setDrawer(false); } });
+      bizForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const fb = document.getElementById('bizFeedback');
+        const name = document.getElementById('bName').value.trim();
+        const contact = document.getElementById('bContact').value.trim();
+        const phone = document.getElementById('bPhone').value.trim();
+        const cat = document.getElementById('bCat').value;
+        const zone = document.getElementById('bZone').value.trim();
+        const priv = document.getElementById('bPrivacy').checked;
+
+        if (!name || !contact || !phone || !zone) {
+          fb.style.color = '#B42318';
+          fb.textContent = 'Completa todos los campos del comercio para continuar.';
+          return;
+        }
+        if (!priv) {
+          fb.style.color = '#B42318';
+          fb.textContent = 'Marca la aceptación de la Política de Privacidad para enviar.';
+          return;
+        }
+        const msg = `Hola Rappi Drivers, quiero afiliar mi COMERCIO en Barinas:\n• Comercio: ${name}\n• Contacto: ${contact}\n• WhatsApp: ${phone}\n• Rubro: ${cat}\n• Ubicación: ${zone}`;
+        fb.style.color = '#16803C';
+        fb.textContent = 'Abriendo WhatsApp con los datos de tu comercio listos para enviar.';
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      // Modals
+      document.querySelectorAll('[data-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dlg = document.getElementById(btn.dataset.modal);
+          if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+        });
+      });
+      document.querySelectorAll('dialog.legal-modal').forEach(dlg => {
+        dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+        dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      });
+
+      // Cookie Notice Bar
+      const cookieBar = document.getElementById('cookieBar');
+      try {
+        if (localStorage.getItem('rd_cookie_notice_ok') === '1') cookieBar.classList.add('hidden');
+      } catch (_) {}
+      document.getElementById('cookieAccept').addEventListener('click', () => {
+        cookieBar.classList.add('hidden');
+        try { localStorage.setItem('rd_cookie_notice_ok', '1'); } catch (_) {}
+      });
+
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+    })();
   </script>
 </body>
 </html>
