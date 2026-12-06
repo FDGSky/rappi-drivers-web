@@ -4,9 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rappi Drivers — Delivery, Mandaditos y Envíos en Barinas</title>
-  <meta name="description" content="Mandaditos, compras locales, delivery y envíos nacionales en Barinas. Descarga la app o cotiza directo por WhatsApp.">
+  <meta name="description" content="Mandaditos, compras locales, delivery y envíos nacionales con motorizados en Barinas. Descarga la app o cotiza directo por WhatsApp.">
   <meta name="theme-color" content="#14110A">
+  <link rel="canonical" href="https://fdgsky.github.io/rappi-drivers-web/">
   <link rel="icon" href="./assets/rappi_logo.webp" type="image/webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:site_name" content="Rappi Drivers">
+  <meta property="og:title" content="Rappi Drivers — Delivery, Mandaditos y Envíos en Barinas">
+  <meta property="og:description" content="Mandaditos, compras locales, delivery y envíos con motorizados en Barinas. Descarga la app oficial o cotiza por WhatsApp.">
+  <meta property="og:url" content="https://fdgsky.github.io/rappi-drivers-web/">
+  <meta property="og:image" content="https://fdgsky.github.io/rappi-drivers-web/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rappi Drivers — Delivery y Mandaditos en Barinas">
+  <meta name="twitter:description" content="Mandaditos, compras locales, delivery y envíos con motorizados en Barinas.">
+  <meta name="twitter:image" content="https://fdgsky.github.io/rappi-drivers-web/og-preview.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Rappi Drivers, C.A.",
+    "description": "Servicio de mandaditos, compras locales, delivery y retiro para envíos nacionales con motorizados en Barinas, Venezuela.",
+    "url": "https://fdgsky.github.io/rappi-drivers-web/",
+    "image": "https://fdgsky.github.io/rappi-drivers-web/og-preview.jpg",
+    "telephone": "+58-422-1808998",
+    "areaServed": { "@type": "City", "name": "Barinas" },
+    "sameAs": [
+      "https://www.instagram.com/rappidrivers_ve/",
+      "https://www.tiktok.com/@rappidriversve",
+      "https://www.youtube.com/@rappidrivers",
+      "https://www.facebook.com/profile.php?id=61595426690166"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -37,7 +69,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       font-family: var(--font-body);
@@ -990,30 +1022,29 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
       font-size: 14px; color: #BFB9AA;
     }
+    .footer-cookie-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255, 212, 0, 0.12); color: var(--yellow);
+      border: 1.5px solid rgba(255, 212, 0, 0.45); border-radius: var(--radius-xs);
+      padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .footer-cookie-btn:hover { background: var(--yellow); color: var(--ink); }
 
-    /* ===== COMPACT COOKIE NOTICE ===== */
-    .cookie-bar {
-      position: fixed; right: 18px; bottom: 18px; max-width: 430px;
-      background: var(--ink); color: var(--paper);
-      border: 2px solid var(--yellow);
-      border-radius: var(--radius-xs);
-      padding: 10px 14px;
-      box-shadow: 4px 4px 0 rgba(20, 17, 10, 0.65);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      z-index: 200;
+    .ticket-error {
+      margin-top: 10px; font-size: 13.5px; font-weight: 700; color: #B42318;
     }
-    .cookie-bar p { margin: 0; font-size: 13.5px; line-height: 1.35; color: var(--paper); }
-    .cookie-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .cookie-link {
-      background: none; border: 1.5px solid rgba(251, 249, 242, 0.35); color: var(--paper);
-      min-height: 36px; padding: 6px 11px; border-radius: var(--radius-xs);
-      font-size: 13px; font-weight: 700; cursor: pointer;
+    .ticket-error:empty { display: none; }
+    .input-box input.is-invalid { border-color: #B42318; background: #FFF1F0; }
+    .ticket-dino-box {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; margin-bottom: 12px;
+      border-radius: var(--radius-xs); border: 2px solid var(--ink);
+      background: #EBF7EE; color: var(--ink); font-size: 14px; font-weight: 600;
     }
-    .cookie-ok {
-      background: var(--yellow); color: var(--ink); border: 1.5px solid var(--yellow);
-      min-height: 36px; padding: 6px 13px; border-radius: var(--radius-xs);
-      font-size: 13px; font-weight: 800; cursor: pointer;
-    }
+    .ticket-dino-box img { width: 34px; height: 34px; border-radius: 6px; border: 1.5px solid var(--ink); flex-shrink: 0; }
+    .mobile-drawer a.btn-yellow { color: var(--ink); justify-content: center; border-bottom: 2px solid var(--ink); }
+    .mobile-drawer a.btn-ink { color: var(--yellow); justify-content: center; }
+    .mobile-drawer a.btn-wa { color: var(--white); justify-content: center; }
 
     /* ===== LEGAL MODALS ===== */
     dialog.legal-modal {
@@ -1132,10 +1163,10 @@
             <div class="ticket-tabs" role="tablist" aria-label="Elige tu servicio">
               <button type="button" class="ticket-tab active" data-service="Mandadito" data-ph="¿Qué servicio quieres?" role="tab" aria-selected="true">Mandadito</button>
               <button type="button" class="ticket-tab" data-service="Delivery" data-ph="¿Qué deseas pedir?" role="tab" aria-selected="false">Delivery</button>
-              <button type="button" class="ticket-tab" data-service="Envío Nacional" data-ph="¿Qué deseas enviar?" role="tab" aria-selected="false">Envíos</button>
-              <button type="button" class="ticket-tab" data-service="Traslado" data-ph="¿Qué traslado buscas?" role="tab" aria-selected="false">Traslados</button>
+              <button type="button" class="ticket-tab" data-service="Envío Nacional" data-ph="¿Qué paquete envías?" role="tab" aria-selected="false">Envíos</button>
+              <button type="button" class="ticket-tab" data-service="Traslado" data-ph="" role="tab" aria-selected="false">Traslados</button>
             </div>
-            <div class="ticket-inputs">
+            <div class="ticket-inputs" id="ticketInputs">
               <div class="input-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
                 <label class="skip-link" for="serviceDetailInput">¿Qué servicio quieres?</label>
@@ -1143,17 +1174,22 @@
               </div>
               <div class="input-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7 11.5 7.3 11.8a1 1 0 0 0 1.4 0C13 21.5 20 15.4 20 10a8 8 0 0 0-8-8Z"/></svg>
-                <label class="skip-link" for="locationInput">¿Dónde te encuentras?</label>
+                <label class="skip-link" for="locationInput">Tu sector en Barinas</label>
                 <input id="locationInput" type="text" placeholder="¿Dónde te encuentras?">
               </div>
             </div>
+            <div class="ticket-dino-box hidden" id="ticketDinoBox">
+              <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="34" height="34">
+              <span>Los traslados urbanos en carro o moto se solicitan directamente con nuestro aliado <strong>DinoDrivers</strong>.</span>
+            </div>
             <div class="ticket-footer">
-              <span class="ticket-note">Te cotizamos directo por WhatsApp</span>
-              <button type="submit" class="ticket-submit">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.29.15.46.12.64-.07.17-.2.74-.86.93-1.16.2-.29.39-.24.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
-                Cotizar por WhatsApp
+              <span class="ticket-note" id="ticketNote">Te cotizamos directo por WhatsApp</span>
+              <button type="submit" class="ticket-submit" id="ticketSubmitBtn">
+                <svg id="ticketWaIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.29.15.46.12.64-.07.17-.2.74-.86.93-1.16.2-.29.39-.24.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
+                <span id="ticketSubmitTxt">Cotizar por WhatsApp</span>
               </button>
             </div>
+            <div class="ticket-error" id="ticketError" role="alert" aria-live="polite"></div>
           </form>
 
           <!-- Google Play & App Store Dark Buttons -->
@@ -1487,11 +1523,12 @@
                   <input id="dName" type="text" required placeholder="Ej. Carlos Pérez">
                 </div>
                 <div class="field">
-                  <label for="dCedula">
-                    <span>Cédula de identidad</span>
-                    <button type="button" class="inline-privacy-link" data-modal="modalPrivacidad">Ver Privacidad</button>
-                  </label>
-                  <input id="dCedula" type="text" required placeholder="Ej. V-24123456">
+                  <label for="dAvail">Disponibilidad</label>
+                  <select id="dAvail">
+                    <option value="Tiempo completo">Tiempo completo</option>
+                    <option value="Turno mañana / tarde">Turno mañana / tarde</option>
+                    <option value="Turno noche / fines de semana">Turno noche / fines de semana</option>
+                  </select>
                 </div>
                 <div class="field">
                   <label for="dPhone">WhatsApp de contacto</label>
@@ -1509,15 +1546,15 @@
                 <div class="checks-group">
                   <label class="check-row">
                     <input type="checkbox" id="dLic" required>
-                    <span>Confirmo que poseo licencia de conducir vigente.</span>
+                    <span>Confirmo que cuento con cédula y licencia vigentes (se verifican en entrevista, no por chat).</span>
                   </label>
                   <label class="check-row">
                     <input type="checkbox" id="dRcv" required>
-                    <span>Confirmo que cuento con carnet de circulación y RCV al día.</span>
+                    <span>Confirmo que poseo carnet de circulación y seguro RCV al día.</span>
                   </label>
                   <label class="check-row">
                     <input type="checkbox" id="dPrivacy" required>
-                    <span>Autorizo el uso de estos datos únicamente para evaluar mi registro como conductor, conforme a la <button type="button" class="inline-privacy-link" data-modal="modalPrivacidad">Política de Privacidad</button>.</span>
+                    <span>Autorizo el contacto inicial para evaluar mi ingreso según la <button type="button" class="inline-privacy-link" data-modal="modalPrivacidad">Política de Privacidad</button>.</span>
                   </label>
                 </div>
               </div>
@@ -1691,20 +1728,11 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© <span id="yearNow">2026</span> Rappi Drivers, C.A. — Todos los derechos reservados.</span>
-        <span>Sitio informativo oficial · Barinas, Venezuela</span>
+        <span>© <span id="yearNow">2026</span> Rappi Drivers, C.A. · Barinas, Venezuela</span>
+        <button type="button" class="footer-cookie-btn" data-modal="modalCookies">0 cookies de rastreo · Política de Cookies</button>
       </div>
     </div>
   </footer>
-
-  <!-- COMPACT COOKIE NOTICE -->
-  <aside class="cookie-bar" id="cookieBar" aria-label="Aviso de cookies">
-    <p><strong>0 cookies de rastreo</strong> ni publicidad.</p>
-    <div class="cookie-actions">
-      <button type="button" class="cookie-link" data-modal="modalCookies">Política</button>
-      <button type="button" class="cookie-ok" id="cookieAccept">OK</button>
-    </div>
-  </aside>
 
   <!-- LEGAL MODALS -->
   <dialog class="legal-modal" id="modalPrivacidad" aria-labelledby="tPriv">
@@ -1716,8 +1744,8 @@
       <p><strong>Rappi Drivers, C.A.</strong> trata los datos que compartes voluntariamente en este sitio web únicamente para coordinar tus solicitudes de delivery, mandaditos o evaluar postulaciones de conductores y comercios en Barinas.</p>
       <h4>¿Qué datos solicitamos?</h4>
       <ul>
-        <li><strong>Cotizaciones por WhatsApp:</strong> servicio solicitado y ubicación aproximada. No se almacenan en ningún servidor de este sitio; se envían directamente a tu conversación de WhatsApp.</li>
-        <li><strong>Registro de conductores:</strong> nombre, cédula de identidad, teléfono, datos de tu moto y verificación de documentación vigente (licencia, carnet de circulación y RCV).</li>
+        <li><strong>Cotizaciones por WhatsApp:</strong> servicio solicitado y sector aproximado. No se almacenan en ningún servidor de este sitio; se envían directamente a tu conversación de WhatsApp.</li>
+        <li><strong>Pre-registro de conductores:</strong> nombre, teléfono, disponibilidad, datos de tu moto y sector. No solicitamos números de cédula ni documentos sensibles por formulario web; la verificación documental (cédula, licencia, carnet y RCV) se realiza de forma presencial.</li>
         <li><strong>Registro de comercios:</strong> nombre del negocio, contacto, WhatsApp, rubro y dirección.</li>
       </ul>
       <h4>Uso y protección</h4>
@@ -1781,8 +1809,8 @@
     <div class="modal-body">
       <p><strong>¿Este sitio instala cookies de rastreo? No.</strong></p>
       <ul>
-        <li><strong>0 cookies publicitarias ni analíticas:</strong> no cargamos píxeles de Facebook, Google Analytics ni rastreadores comerciales.</li>
-        <li><strong>Almacenamiento local técnico:</strong> únicamente guardamos en tu navegador (<code>localStorage</code>) si cerraste el aviso inferior de cookies para no mostrártelo repetidamente.</li>
+        <li><strong>0 cookies propias ni de terceros:</strong> este sitio web informativo no instala cookies publicitarias, analíticas ni de seguimiento (sin píxeles de Meta ni Google Analytics).</li>
+        <li><strong>Sin rastreo local:</strong> no guardamos perfiles de navegación ni identificadores comerciales en tu dispositivo.</li>
         <li><strong>Enlaces externos:</strong> al hacer clic para abrir WhatsApp, Google Play, App Store o redes sociales, esas plataformas aplican sus propias políticas de cookies.</li>
       </ul>
     </div>
@@ -1805,6 +1833,7 @@
   <script>
     (function () {
       const WA_NUMBER = '584221808998';
+      const DINO_URL = 'https://fdgsky.github.io/dino-drivers-web/';
       const header = document.getElementById('topHeader');
       const menuToggle = document.getElementById('menuToggle');
       const mobileDrawer = document.getElementById('mobileDrawer');
@@ -1824,30 +1853,61 @@
         });
       });
 
-      // Hero Quote Ticket
+      // Hero Quote Ticket (real validation + honest DinoDrivers handoff on Traslados)
       let selectedService = 'Mandadito';
       const ticketTabs = document.querySelectorAll('.ticket-tab');
+      const ticketInputs = document.getElementById('ticketInputs');
+      const ticketDinoBox = document.getElementById('ticketDinoBox');
+      const ticketNote = document.getElementById('ticketNote');
+      const ticketSubmitTxt = document.getElementById('ticketSubmitTxt');
+      const ticketWaIcon = document.getElementById('ticketWaIcon');
+      const ticketError = document.getElementById('ticketError');
       const detailInput = document.getElementById('serviceDetailInput');
       const locInput = document.getElementById('locationInput');
 
+      function clearTicketErr() {
+        ticketError.textContent = '';
+        detailInput.classList.remove('is-invalid');
+        locInput.classList.remove('is-invalid');
+      }
+      detailInput.addEventListener('input', clearTicketErr);
+      locInput.addEventListener('input', clearTicketErr);
+
       function selectHeroTab(name) {
         selectedService = name;
+        clearTicketErr();
+        const isTraslado = name === 'Traslado';
         ticketTabs.forEach(btn => {
           const active = btn.dataset.service === name;
           btn.classList.toggle('active', active);
           btn.setAttribute('aria-selected', String(active));
           if (active && btn.dataset.ph) detailInput.placeholder = btn.dataset.ph;
         });
+        ticketInputs.classList.toggle('hidden', isTraslado);
+        ticketDinoBox.classList.toggle('hidden', !isTraslado);
+        ticketWaIcon.classList.toggle('hidden', isTraslado);
+        ticketNote.textContent = isTraslado ? 'Plataforma aliada de viajes urbanos' : 'Te cotizamos directo por WhatsApp';
+        ticketSubmitTxt.textContent = isTraslado ? 'Ir a DinoDrivers ↗' : 'Cotizar por WhatsApp';
       }
       ticketTabs.forEach(btn => btn.addEventListener('click', () => selectHeroTab(btn.dataset.service)));
 
       document.getElementById('quickOrderForm').addEventListener('submit', e => {
         e.preventDefault();
+        if (selectedService === 'Traslado') {
+          window.open(DINO_URL, '_blank', 'noopener,noreferrer');
+          return;
+        }
         const detalle = detailInput.value.trim();
-        const ubicacion = locInput.value.trim() || 'Por indicar';
-        const msg = detalle
-          ? `Hola Rappi Drivers, quiero cotizar el servicio de ${selectedService}: ${detalle}.\n• Me encuentro en: ${ubicacion}`
-          : `Hola Rappi Drivers, quiero cotizar un servicio de ${selectedService} en Barinas.\n• Me encuentro en: ${ubicacion}`;
+        const ubicacion = locInput.value.trim();
+        if (!detalle || !ubicacion) {
+          detailInput.classList.toggle('is-invalid', !detalle);
+          locInput.classList.toggle('is-invalid', !ubicacion);
+          ticketError.textContent = 'Indícanos qué servicio necesitas y en qué sector de Barinas te encuentras para cotizarte.';
+          (!detalle ? detailInput : locInput).focus();
+          return;
+        }
+        clearTicketErr();
+        const msg = `Hola Rappi Drivers, quiero cotizar el servicio de ${selectedService}: ${detalle}.\n• Me encuentro en: ${ubicacion}`;
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
 
@@ -1930,7 +1990,7 @@
         e.preventDefault();
         const fb = document.getElementById('driverFeedback');
         const name = document.getElementById('dName').value.trim();
-        const ced = document.getElementById('dCedula').value.trim();
+        const avail = document.getElementById('dAvail').value;
         const phone = document.getElementById('dPhone').value.trim();
         const moto = document.getElementById('dMoto').value.trim();
         const zone = document.getElementById('dZone').value.trim();
@@ -1938,7 +1998,7 @@
         const rcv = document.getElementById('dRcv').checked;
         const priv = document.getElementById('dPrivacy').checked;
 
-        if (!name || !ced || !phone || !moto || !zone) {
+        if (!name || !phone || !moto || !zone) {
           fb.style.color = '#B42318';
           fb.textContent = 'Completa todos los campos para enviar tu solicitud.';
           return;
@@ -1948,9 +2008,9 @@
           fb.textContent = 'Confirma tus documentos vigentes y la Política de Privacidad para continuar.';
           return;
         }
-        const msg = `Hola Rappi Drivers, deseo postularme como CONDUCTOR en Barinas:\n• Nombre: ${name}\n• Cédula: ${ced}\n• WhatsApp: ${phone}\n• Moto: ${moto}\n• Sector: ${zone}\n• Documentos: Licencia vigente, Carnet de circulación y RCV confirmados.`;
+        const msg = `Hola Rappi Drivers, deseo postularme como CONDUCTOR en Barinas:\n• Nombre: ${name}\n• Disponibilidad: ${avail}\n• WhatsApp: ${phone}\n• Moto: ${moto}\n• Sector: ${zone}\n• Documentación vigente lista para verificación presencial.`;
         fb.style.color = '#169C46';
-        fb.textContent = 'Abriendo WhatsApp con tu postulación lista para enviar.';
+        fb.textContent = 'Abriendo WhatsApp con tu solicitud inicial lista para enviar.';
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
 
@@ -1990,14 +2050,6 @@
       document.querySelectorAll('dialog.legal-modal').forEach(dlg => {
         dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
         dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-      });
-
-      // Cookie Notice
-      const cookieBar = document.getElementById('cookieBar');
-      try { if (localStorage.getItem('rd_cookie_notice_ok') === '1') cookieBar.classList.add('hidden'); } catch (_) {}
-      document.getElementById('cookieAccept').addEventListener('click', () => {
-        cookieBar.classList.add('hidden');
-        try { localStorage.setItem('rd_cookie_notice_ok', '1'); } catch (_) {}
       });
 
       document.getElementById('yearNow').textContent = new Date().getFullYear();
