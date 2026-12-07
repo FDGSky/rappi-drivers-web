@@ -420,19 +420,21 @@
     }
     .allies-grid {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
     .ally-tile {
       background: var(--white);
       border: 2px solid var(--ink);
       border-radius: var(--radius-xs);
-      padding: 16px 14px;
+      padding: 18px 18px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 10px;
       min-height: 132px;
+      min-width: 0;
+      overflow: hidden;
       text-align: left;
       cursor: pointer;
       box-shadow: 3px 3px 0 var(--ink);
@@ -469,15 +471,19 @@
     .ally-tile:hover .ally-num { color: var(--ink); }
     .ally-tile strong {
       font-family: var(--font-display);
-      font-size: 15.5px;
+      font-size: clamp(14.5px, 1.35vw, 17px);
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.18;
       color: var(--ink);
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
     .ally-tile span.ally-desc {
       font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.32;
+      line-height: 1.35;
+      max-width: 100%;
     }
     .ally-tile:hover span.ally-desc { color: var(--ink-2); }
     .ally-join {
@@ -1097,10 +1103,11 @@
       .header-actions .header-cta { display: none; }
       .ticket-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ticket-inputs, .form-grid, .footer-grid, .svc-tabs { grid-template-columns: 1fr; }
-      .allies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .allies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .ally-tile { padding: 14px 12px; }
+      .ally-tile strong { font-family: var(--font-sans); font-size: 14.5px; letter-spacing: -0.02em; }
       .svc-body, .form-card { padding: 20px; }
       .ticket-submit { width: 100%; justify-content: center; }
-      .cookie-bar { left: 10px; right: 10px; bottom: 8px; max-width: none; padding: 8px 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .phone-track, .phone-frame { transition: none !important; }
@@ -1834,6 +1841,26 @@
     (function () {
       const WA_NUMBER = '584221808998';
       const DINO_URL = 'https://fdgsky.github.io/dino-drivers-web/';
+      // Correo oficial para recibir notificaciones automáticas de formularios (FormSubmit.co).
+      // Coloca aquí el correo de Rappi Drivers para activar el envío directo al correo sin servidor.
+      const RAPPI_NOTIFY_EMAIL = '';
+
+      async function sendEmailNotification(subject, payload) {
+        if (!RAPPI_NOTIFY_EMAIL) return { configured: false };
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(RAPPI_NOTIFY_EMAIL)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            ...payload
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return { configured: true, ok: true };
+      }
+
       const header = document.getElementById('topHeader');
       const menuToggle = document.getElementById('menuToggle');
       const mobileDrawer = document.getElementById('mobileDrawer');
@@ -1842,15 +1869,20 @@
         header.classList.toggle('scrolled', window.scrollY > 24);
       }, { passive: true });
 
+      function closeDrawer() {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
       menuToggle.addEventListener('click', () => {
         const isOpen = mobileDrawer.classList.toggle('open');
         menuToggle.setAttribute('aria-expanded', String(isOpen));
       });
-      mobileDrawer.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-          mobileDrawer.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        });
+      mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+          closeDrawer();
+          menuToggle.focus();
+        }
       });
 
       // Hero Quote Ticket (real validation + honest DinoDrivers handoff on Traslados)
@@ -1986,9 +2018,10 @@
       tabDriver.addEventListener('click', () => showForm('driver'));
       tabBiz.addEventListener('click', () => showForm('biz'));
 
-      driverForm.addEventListener('submit', e => {
+      driverForm.addEventListener('submit', async e => {
         e.preventDefault();
         const fb = document.getElementById('driverFeedback');
+        const btn = driverForm.querySelector('button[type="submit"]');
         const name = document.getElementById('dName').value.trim();
         const avail = document.getElementById('dAvail').value;
         const phone = document.getElementById('dPhone').value.trim();
@@ -2009,14 +2042,35 @@
           return;
         }
         const msg = `Hola Rappi Drivers, deseo postularme como CONDUCTOR en Barinas:\n• Nombre: ${name}\n• Disponibilidad: ${avail}\n• WhatsApp: ${phone}\n• Moto: ${moto}\n• Sector: ${zone}\n• Documentación vigente lista para verificación presencial.`;
+        if (RAPPI_NOTIFY_EMAIL) {
+          if (btn) btn.disabled = true;
+          fb.style.color = '#14110A';
+          fb.textContent = 'Enviando postulación al correo oficial...';
+          try {
+            await sendEmailNotification(`Nueva postulación Conductor — ${name}`, {
+              Tipo: 'Conductor Rappi Drivers', Nombre: name, Disponibilidad: avail, WhatsApp: phone, Moto: moto, Sector: zone
+            });
+            fb.style.color = '#169C46';
+            fb.textContent = '¡Solicitud enviada! Recibimos tu postulación en nuestro correo oficial y te contactaremos por WhatsApp.';
+            driverForm.reset();
+          } catch (_) {
+            fb.style.color = '#169C46';
+            fb.textContent = 'No se pudo enviar por correo en este momento. Abriendo WhatsApp con tus datos...';
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+          } finally {
+            if (btn) btn.disabled = false;
+          }
+          return;
+        }
         fb.style.color = '#169C46';
         fb.textContent = 'Abriendo WhatsApp con tu solicitud inicial lista para enviar.';
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
 
-      bizForm.addEventListener('submit', e => {
+      bizForm.addEventListener('submit', async e => {
         e.preventDefault();
         const fb = document.getElementById('bizFeedback');
+        const btn = bizForm.querySelector('button[type="submit"]');
         const name = document.getElementById('bName').value.trim();
         const contact = document.getElementById('bContact').value.trim();
         const phone = document.getElementById('bPhone').value.trim();
@@ -2035,6 +2089,26 @@
           return;
         }
         const msg = `Hola Rappi Drivers, quiero afiliar mi COMERCIO ALIADO en Barinas:\n• Comercio: ${name}\n• Contacto: ${contact}\n• WhatsApp: ${phone}\n• Rubro: ${cat}\n• Ubicación: ${zone}`;
+        if (RAPPI_NOTIFY_EMAIL) {
+          if (btn) btn.disabled = true;
+          fb.style.color = '#14110A';
+          fb.textContent = 'Enviando registro de comercio al correo oficial...';
+          try {
+            await sendEmailNotification(`Nuevo Comercio Aliado — ${name}`, {
+              Tipo: 'Comercio Aliado Rappi Drivers', Comercio: name, Contacto: contact, WhatsApp: phone, Rubro: cat, Ubicación: zone
+            });
+            fb.style.color = '#169C46';
+            fb.textContent = '¡Solicitud enviada! Recibimos los datos de tu comercio en nuestro correo oficial.';
+            bizForm.reset();
+          } catch (_) {
+            fb.style.color = '#169C46';
+            fb.textContent = 'No se pudo enviar por correo en este momento. Abriendo WhatsApp con tus datos...';
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+          } finally {
+            if (btn) btn.disabled = false;
+          }
+          return;
+        }
         fb.style.color = '#169C46';
         fb.textContent = 'Abriendo WhatsApp con los datos de tu comercio listos para enviar.';
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
