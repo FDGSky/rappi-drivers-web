@@ -706,6 +706,123 @@ dialog.legal-modal::backdrop { background: rgba(20, 17, 10, 0.72); backdrop-filt
   .ticket-tabs { grid-template-columns: 1fr 1fr; }
   .ticket-inputs, .form-grid, .footer-grid { grid-template-columns: 1fr; }
   .ticket-submit { width: 100%; justify-content: center; }
-  .form-card, .legal-doc-card { padding: 20px 18px; }
-  section.band { padding: 42px 0; }
+  .form-card, .legal-doc-card { padding: 24px 16px; }
+  section.band { padding: 48px 0; }
+}
+
+/* ===== UI CRAFT PASS · MOTION, ZERO-SHIFT TABS, 8PX SCALE, INLINE ERRORS & 470MS CHECK ===== */
+.footer-col a:hover,
+.footer-col button:hover,
+.legal-doc-card a.doc-link {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+.site-footer { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+.mobile-drawer { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.cards-3 { gap: 24px; }
+.modal-head form { margin: 0; }
+
+/* Zero-shift bold tabs */
+.ticket-tab {
+  display: inline-grid;
+  place-items: center;
+}
+.ticket-tab::after {
+  content: attr(data-text);
+  font-weight: 800;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  grid-area: 1 / 1;
+}
+
+/* Tactile press feedback (scale 0.97, 150ms ease-out — zero bounce) */
+.btn,
+.ticket-tab,
+.ticket-submit,
+.form-submit,
+.modal-close,
+.footer-cookie-btn {
+  transition-property: transform, background-color, color, border-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:active,
+.ticket-tab:active,
+.ticket-submit:active,
+.form-submit:active,
+.modal-close:active,
+.footer-cookie-btn:active {
+  transform: scale(0.97);
+}
+
+/* Smooth modal entrance from 0.95 -> 1 */
+@keyframes rappiModalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+dialog.legal-modal[open] {
+  animation: rappiModalIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered tactile cards (30ms step) */
+@keyframes rappiCardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cards-3 .tactile-card { animation: rappiCardIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.cards-3 .tactile-card:nth-child(2) { animation-delay: 30ms; }
+.cards-3 .tactile-card:nth-child(3) { animation-delay: 60ms; }
+
+/* Inline per-field validation hint + 470ms animated SVG check */
+.check-row { flex-wrap: wrap; }
+.check-row > span:not(.field-err) { flex: 1; min-width: 0; }
+.check-row .field-err { flex-basis: 100%; padding-left: 31px; margin-top: 2px; }
+.field-err {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #B42318;
+  line-height: 1.35;
+}
+.field-err:empty { display: none; }
+.rappi-ok-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #169C46;
+  font-weight: 700;
+}
+.rappi-check-svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.rappi-check-circle {
+  stroke: #169C46;
+  stroke-width: 2.2;
+  fill: rgba(22, 156, 70, 0.14);
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  animation: rappiDrawCircle 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.rappi-check-tick {
+  stroke: #169C46;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: rappiDrawTick 210ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+}
+@keyframes rappiDrawCircle { to { stroke-dashoffset: 0; } }
+@keyframes rappiDrawTick { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .ticket-tab, .ticket-submit, .modal-close { transition: none !important; }
+  dialog.legal-modal[open], .cards-3 .tactile-card, .rappi-check-circle, .rappi-check-tick { animation: none !important; stroke-dashoffset: 0 !important; }
 }

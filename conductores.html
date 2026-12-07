@@ -239,10 +239,16 @@
       const checks = ['cLic', 'cPriv'].map(id => document.getElementById(id));
 
       function clearInvalid() {
-        fields.concat(checks).forEach(el => el.classList.remove('is-invalid'));
+        fields.concat(checks).forEach(el => window.rappiSetFieldError ? window.rappiSetFieldError(el, '') : el.classList.remove('is-invalid'));
       }
-      fields.forEach(el => el.addEventListener('input', () => { el.classList.remove('is-invalid'); fb.textContent = ''; }));
-      checks.forEach(el => el.addEventListener('change', () => { el.classList.remove('is-invalid'); fb.textContent = ''; }));
+      fields.forEach(el => el.addEventListener('input', () => {
+        if (window.rappiSetFieldError) window.rappiSetFieldError(el, '');
+        fb.textContent = '';
+      }));
+      checks.forEach(el => el.addEventListener('change', () => {
+        if (window.rappiSetFieldError) window.rappiSetFieldError(el, '');
+        fb.textContent = '';
+      }));
 
       form.addEventListener('submit', async e => {
         e.preventDefault();
@@ -256,20 +262,18 @@
         const moto = motoEl.value.trim();
         const zone = zoneEl.value.trim();
 
-        const missing = fields.filter(el => !el.value.trim());
-        if (missing.length) {
-          missing.forEach(el => el.classList.add('is-invalid'));
+        let firstErr = null;
+        if (!name) { window.rappiSetFieldError(nameEl, 'Escribe tu nombre y apellido.'); firstErr = firstErr || nameEl; }
+        if (!phone || phone.replace(/\D/g, '').length < 7) { window.rappiSetFieldError(phoneEl, 'Indica un número WhatsApp válido (ej. 0414-0000000).'); firstErr = firstErr || phoneEl; }
+        if (!moto) { window.rappiSetFieldError(motoEl, 'Indica marca, modelo y año de tu moto (ej. Bera SBR 150).'); firstErr = firstErr || motoEl; }
+        if (!zone) { window.rappiSetFieldError(zoneEl, 'Indica tu sector en Barinas.'); firstErr = firstErr || zoneEl; }
+        if (!licEl.checked) { window.rappiSetFieldError(licEl, 'Confirma que tienes documentos vigentes para verificación presencial.'); firstErr = firstErr || licEl; }
+        if (!privEl.checked) { window.rappiSetFieldError(privEl, 'Acepta la Política de Privacidad para enviar tu postulación.'); firstErr = firstErr || privEl; }
+
+        if (firstErr) {
           fb.style.color = '#B42318';
-          fb.textContent = 'Completa todos los campos de contacto y moto para continuar.';
-          missing[0].focus();
-          return;
-        }
-        if (!licEl.checked || !privEl.checked) {
-          if (!licEl.checked) licEl.classList.add('is-invalid');
-          if (!privEl.checked) privEl.classList.add('is-invalid');
-          fb.style.color = '#B42318';
-          fb.textContent = 'Confirma tus documentos vigentes y la Política de Privacidad para continuar.';
-          (!licEl.checked ? licEl : privEl).focus();
+          fb.textContent = 'Revisa los campos marcados arriba antes de enviar.';
+          firstErr.focus();
           return;
         }
 
@@ -277,25 +281,22 @@
         if (window.RAPPI_NOTIFY_EMAIL) {
           if (btn) btn.disabled = true;
           fb.style.color = '#14110A';
-          fb.textContent = 'Enviando postulación al correo oficial...';
+          fb.textContent = 'Enviando postulación al correo oficial…';
           try {
             await window.rappiSendEmailNotification(`Nueva postulación Conductor — ${name}`, {
               Tipo: 'Conductor Rappi Drivers', Nombre: name, Disponibilidad: avail, WhatsApp: phone, Moto: moto, Sector: zone
             });
-            fb.style.color = '#169C46';
-            fb.textContent = '¡Solicitud enviada! Recibimos tu postulación en nuestro correo oficial y te contactaremos por WhatsApp.';
+            fb.innerHTML = window.rappiSuccessHtml('¡Solicitud enviada! Recibimos tu postulación y te contactaremos por WhatsApp.');
             form.reset();
           } catch (_) {
-            fb.style.color = '#169C46';
-            fb.textContent = 'No se pudo enviar por correo en este momento. Abriendo WhatsApp con tus datos...';
+            fb.innerHTML = window.rappiSuccessHtml('Abriendo WhatsApp con tu postulación lista para enviar.');
             window.open(`https://wa.me/${window.RAPPI_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
           } finally {
             if (btn) btn.disabled = false;
           }
           return;
         }
-        fb.style.color = '#169C46';
-        fb.textContent = 'Abriendo WhatsApp con tu solicitud inicial lista para enviar.';
+        fb.innerHTML = window.rappiSuccessHtml('Abriendo WhatsApp con tu solicitud inicial lista para enviar.');
         window.open(`https://wa.me/${window.RAPPI_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
     })();

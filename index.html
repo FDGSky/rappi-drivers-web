@@ -1109,8 +1109,143 @@
       .svc-body, .form-card { padding: 20px; }
       .ticket-submit { width: 100%; justify-content: center; }
     }
+    /* ===== UI CRAFT PASS (Modern Web Guidance + Tactile Polish + Edge States) ===== */
+    .inline-privacy-link, .footer-col a, .footer-col button { text-underline-offset: 0.2em; }
+    .site-footer { padding-bottom: max(34px, env(safe-area-inset-bottom)); }
+    .mobile-drawer { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+    .modal-head form { margin: 0; }
+
+    /* Zero-shift bold tabs */
+    .ticket-tab {
+      display: inline-grid;
+      place-items: center;
+    }
+    .ticket-tab::after {
+      content: attr(data-text);
+      font-weight: 800;
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      pointer-events: none;
+      user-select: none;
+      grid-area: 1 / 1;
+    }
+
+    /* Tactile press feedback (scale 0.97, 150ms ease-out — zero bounce) */
+    .btn,
+    .ticket-tab,
+    .ticket-submit,
+    .svc-tab,
+    .screen-tab,
+    .form-switch button,
+    .ally-tile,
+    .store-btn,
+    .social-btn,
+    .form-submit,
+    .modal-close,
+    .footer-cookie-btn {
+      transition-property: transform, background-color, color, border-color, box-shadow;
+      transition-duration: 150ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn:active,
+    .ticket-tab:active,
+    .ticket-submit:active,
+    .svc-tab:active,
+    .screen-tab:active,
+    .form-switch button:active,
+    .ally-tile:active,
+    .store-btn:active,
+    .social-btn:active,
+    .form-submit:active,
+    .modal-close:active,
+    .footer-cookie-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Smooth modal entrance from 0.95 -> 1 */
+    @keyframes rappiModalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    dialog.legal-modal[open] {
+      animation: rappiModalIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Subtle panel entrance on service switch */
+    @keyframes rappiPanelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .svc-panel:not(.hidden) {
+      animation: rappiPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Inline per-field validation states + 470ms animated SVG check */
+    .field input.is-invalid,
+    .field select.is-invalid {
+      border-color: #B42318;
+      background: #FFF1F0;
+    }
+    .check-row { flex-wrap: wrap; }
+    .check-row > span:not(.field-err) { flex: 1; min-width: 0; }
+    .check-row .field-err { flex-basis: 100%; padding-left: 33px; margin-top: 2px; }
+    .check-row input[type="checkbox"].is-invalid {
+      border-color: #B42318;
+      box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.25);
+    }
+    .field-err {
+      display: block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #B42318;
+      line-height: 1.35;
+    }
+    .field-err:empty { display: none; }
+    .rappi-ok-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #169C46;
+      font-weight: 700;
+    }
+    .rappi-check-svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .rappi-check-circle {
+      stroke: #169C46;
+      stroke-width: 2.2;
+      fill: rgba(22, 156, 70, 0.14);
+      stroke-dasharray: 64;
+      stroke-dashoffset: 64;
+      animation: rappiDrawCircle 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .rappi-check-tick {
+      stroke: #169C46;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: rappiDrawTick 210ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+    }
+    @keyframes rappiDrawCircle { to { stroke-dashoffset: 0; } }
+    @keyframes rappiDrawTick { to { stroke-dashoffset: 0; } }
+
     @media (prefers-reduced-motion: reduce) {
-      .phone-track, .phone-frame { transition: none !important; }
+      .phone-track, .phone-frame,
+      .btn, .ticket-tab, .ticket-submit, .svc-tab, .screen-tab,
+      .form-switch button, .ally-tile, .store-btn, .social-btn, .form-submit, .modal-close {
+        transition: none !important;
+      }
+      dialog.legal-modal[open], .svc-panel:not(.hidden), .rappi-check-circle, .rappi-check-tick {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+      }
     }
   </style>
 </head>
@@ -1741,11 +1876,11 @@
     </div>
   </footer>
 
-  <!-- LEGAL MODALS -->
-  <dialog class="legal-modal" id="modalPrivacidad" aria-labelledby="tPriv">
+  <!-- LEGAL MODALS (Modern Web Guidance: closedby="any" + form method="dialog") -->
+  <dialog class="legal-modal" id="modalPrivacidad" closedby="any" aria-labelledby="tPriv">
     <div class="modal-head">
       <h3 id="tPriv">Política de Privacidad</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p><strong>Rappi Drivers, C.A.</strong> trata los datos que compartes voluntariamente en este sitio web únicamente para coordinar tus solicitudes de delivery, mandaditos o evaluar postulaciones de conductores y comercios en Barinas.</p>
@@ -1760,10 +1895,10 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalTerminos" aria-labelledby="tTerm">
+  <dialog class="legal-modal" id="modalTerminos" closedby="any" aria-labelledby="tTerm">
     <div class="modal-head">
       <h3 id="tTerm">Términos y Condiciones de Uso</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p>El uso de la plataforma informativa y los servicios de mensajería de <strong>Rappi Drivers, C.A.</strong> en Barinas se rige por las siguientes condiciones generales:</p>
@@ -1776,10 +1911,10 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalCancelaciones" aria-labelledby="tCanc">
+  <dialog class="legal-modal" id="modalCancelaciones" closedby="any" aria-labelledby="tCanc">
     <div class="modal-head">
       <h3 id="tCanc">Cancelaciones y Reembolsos</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p>Si necesitas modificar o cancelar un servicio:</p>
@@ -1791,10 +1926,10 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalProhibidos" aria-labelledby="tProh">
+  <dialog class="legal-modal" id="modalProhibidos" closedby="any" aria-labelledby="tProh">
     <div class="modal-head">
       <h3 id="tProh">Artículos Prohibidos</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p>Por seguridad de nuestros conductores y cumplimiento legal, <strong>Rappi Drivers, C.A.</strong> no transporta bajo ninguna circunstancia:</p>
@@ -1808,10 +1943,10 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalCookies" aria-labelledby="tCook">
+  <dialog class="legal-modal" id="modalCookies" closedby="any" aria-labelledby="tCook">
     <div class="modal-head">
       <h3 id="tCook">Política de Cookies</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p><strong>¿Este sitio instala cookies de rastreo? No.</strong></p>
@@ -1823,15 +1958,15 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalEliminacion" aria-labelledby="tElim">
+  <dialog class="legal-modal" id="modalEliminacion" closedby="any" aria-labelledby="tElim">
     <div class="modal-head">
       <h3 id="tElim">Solicitud de Eliminación de Datos</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p>Si deseas eliminar tus datos de cuenta en la aplicación móvil o de cualquier postulación enviada a <strong>Rappi Drivers, C.A.</strong>:</p>
       <ul>
-        <li>Escríbenos al WhatsApp oficial <strong>+58 422-1808998</strong> indicando tu nombre completo, número registrado y el asunto <em>"Eliminación de datos"</em>.</li>
+        <li>Escríbenos al WhatsApp oficial <strong>+58 422-1808998</strong> indicando tu nombre completo, número registrado y el asunto <em>“Eliminación de datos”</em>.</li>
         <li>Confirmaremos la recepción y procesaremos la baja de tus datos personales de contacto y registro.</li>
       </ul>
     </div>
@@ -1850,6 +1985,7 @@
         const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(RAPPI_NOTIFY_EMAIL)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined,
           body: JSON.stringify({
             _subject: subject,
             _template: 'table',
@@ -1860,6 +1996,42 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return { configured: true, ok: true };
       }
+
+      // 470ms animated SVG success check + per-field inline validation helpers
+      const RAPPI_CHECK_SVG = '<svg class="rappi-check-svg" viewBox="0 0 24 24" aria-hidden="true"><circle class="rappi-check-circle" cx="12" cy="12" r="10"/><path class="rappi-check-tick" d="M7.5 12.5l3 3 6-6.5"/></svg>';
+      function successHtml(msg) {
+        const safe = String(msg || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        return `<span class="rappi-ok-row">${RAPPI_CHECK_SVG}<span>${safe}</span></span>`;
+      }
+      function setFieldError(el, msg) {
+        if (!el) return;
+        const box = el.closest('.field') || el.closest('.check-row') || el.parentElement;
+        if (!box) return;
+        let errEl = box.querySelector('.field-err');
+        if (!errEl) {
+          errEl = document.createElement('span');
+          errEl.className = 'field-err';
+          errEl.id = (el.id || 'rf') + '-err';
+          errEl.setAttribute('role', 'alert');
+          box.appendChild(errEl);
+        }
+        if (msg) {
+          el.classList.add('is-invalid');
+          el.setAttribute('aria-invalid', 'true');
+          el.setAttribute('aria-describedby', errEl.id);
+          errEl.textContent = msg;
+        } else {
+          el.classList.remove('is-invalid');
+          el.removeAttribute('aria-invalid');
+          el.removeAttribute('aria-describedby');
+          errEl.textContent = '';
+        }
+      }
+
+      // Reserve bold text width on ticket tabs (0px horizontal shift)
+      document.querySelectorAll('.ticket-tab').forEach(el => {
+        if (!el.dataset.text) el.dataset.text = (el.textContent || '').trim();
+      });
 
       const header = document.getElementById('topHeader');
       const menuToggle = document.getElementById('menuToggle');
@@ -1899,6 +2071,7 @@
 
       function clearTicketErr() {
         ticketError.textContent = '';
+        ticketError.style.color = '#B42318';
         detailInput.classList.remove('is-invalid');
         locInput.classList.remove('is-invalid');
       }
@@ -1934,12 +2107,17 @@
         if (!detalle || !ubicacion) {
           detailInput.classList.toggle('is-invalid', !detalle);
           locInput.classList.toggle('is-invalid', !ubicacion);
-          ticketError.textContent = 'Indícanos qué servicio necesitas y en qué sector de Barinas te encuentras para cotizarte.';
+          ticketError.style.color = '#B42318';
+          ticketError.textContent = !detalle && !ubicacion
+            ? 'Indícanos qué servicio necesitas y en qué sector de Barinas te encuentras.'
+            : (!detalle ? 'Describe brevemente qué necesitas comprar, retirar o enviar.' : 'Indica tu sector o punto de referencia en Barinas.');
           (!detalle ? detailInput : locInput).focus();
           return;
         }
         clearTicketErr();
         const msg = `Hola Rappi Drivers, quiero cotizar el servicio de ${selectedService}: ${detalle}.\n• Me encuentro en: ${ubicacion}`;
+        ticketError.style.color = '#169C46';
+        ticketError.innerHTML = successHtml('Abriendo WhatsApp con tu cotización lista para enviar.');
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
 
@@ -2018,44 +2196,72 @@
       tabDriver.addEventListener('click', () => showForm('driver'));
       tabBiz.addEventListener('click', () => showForm('biz'));
 
+      // Live-clear inline errors on driverForm
+      const dFields = [
+        { el: document.getElementById('dName'), msg: 'Escribe tu nombre y apellido.' },
+        { el: document.getElementById('dPhone'), msg: 'Indica tu número de WhatsApp.' },
+        { el: document.getElementById('dMoto'), msg: 'Indica marca y modelo de tu moto.' },
+        { el: document.getElementById('dZone'), msg: 'Indica tu sector en Barinas.' }
+      ];
+      const dChecks = [
+        { el: document.getElementById('dLic'), msg: 'Confirma que tienes cédula y licencia vigentes.' },
+        { el: document.getElementById('dRcv'), msg: 'Confirma tu carnet de circulación y RCV al día.' },
+        { el: document.getElementById('dPrivacy'), msg: 'Autoriza el contacto según la Política de Privacidad.' }
+      ];
+      dFields.forEach(({ el }) => el.addEventListener('input', () => {
+        if (el.value.trim()) setFieldError(el, '');
+      }));
+      dChecks.forEach(({ el }) => el.addEventListener('change', () => {
+        if (el.checked) setFieldError(el, '');
+      }));
+
       driverForm.addEventListener('submit', async e => {
         e.preventDefault();
         const fb = document.getElementById('driverFeedback');
         const btn = driverForm.querySelector('button[type="submit"]');
+        let firstBad = null;
+        dFields.forEach(({ el, msg }) => {
+          if (!el.value.trim()) {
+            setFieldError(el, msg);
+            if (!firstBad) firstBad = el;
+          } else {
+            setFieldError(el, '');
+          }
+        });
+        dChecks.forEach(({ el, msg }) => {
+          if (!el.checked) {
+            setFieldError(el, msg);
+            if (!firstBad) firstBad = el;
+          } else {
+            setFieldError(el, '');
+          }
+        });
+        if (firstBad) {
+          fb.style.color = '#B42318';
+          fb.textContent = 'Revisa los campos marcados en rojo para continuar.';
+          firstBad.focus();
+          return;
+        }
         const name = document.getElementById('dName').value.trim();
         const avail = document.getElementById('dAvail').value;
         const phone = document.getElementById('dPhone').value.trim();
         const moto = document.getElementById('dMoto').value.trim();
         const zone = document.getElementById('dZone').value.trim();
-        const lic = document.getElementById('dLic').checked;
-        const rcv = document.getElementById('dRcv').checked;
-        const priv = document.getElementById('dPrivacy').checked;
-
-        if (!name || !phone || !moto || !zone) {
-          fb.style.color = '#B42318';
-          fb.textContent = 'Completa todos los campos para enviar tu solicitud.';
-          return;
-        }
-        if (!lic || !rcv || !priv) {
-          fb.style.color = '#B42318';
-          fb.textContent = 'Confirma tus documentos vigentes y la Política de Privacidad para continuar.';
-          return;
-        }
         const msg = `Hola Rappi Drivers, deseo postularme como CONDUCTOR en Barinas:\n• Nombre: ${name}\n• Disponibilidad: ${avail}\n• WhatsApp: ${phone}\n• Moto: ${moto}\n• Sector: ${zone}\n• Documentación vigente lista para verificación presencial.`;
         if (RAPPI_NOTIFY_EMAIL) {
           if (btn) btn.disabled = true;
           fb.style.color = '#14110A';
-          fb.textContent = 'Enviando postulación al correo oficial...';
+          fb.textContent = 'Enviando postulación al correo oficial…';
           try {
             await sendEmailNotification(`Nueva postulación Conductor — ${name}`, {
               Tipo: 'Conductor Rappi Drivers', Nombre: name, Disponibilidad: avail, WhatsApp: phone, Moto: moto, Sector: zone
             });
             fb.style.color = '#169C46';
-            fb.textContent = '¡Solicitud enviada! Recibimos tu postulación en nuestro correo oficial y te contactaremos por WhatsApp.';
+            fb.innerHTML = successHtml('¡Solicitud enviada! Recibimos tu postulación en nuestro correo oficial y te contactaremos por WhatsApp.');
             driverForm.reset();
           } catch (_) {
             fb.style.color = '#169C46';
-            fb.textContent = 'No se pudo enviar por correo en este momento. Abriendo WhatsApp con tus datos...';
+            fb.innerHTML = successHtml('Abriendo WhatsApp con tus datos listos para enviar.');
             window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
           } finally {
             if (btn) btn.disabled = false;
@@ -2063,46 +2269,70 @@
           return;
         }
         fb.style.color = '#169C46';
-        fb.textContent = 'Abriendo WhatsApp con tu solicitud inicial lista para enviar.';
+        fb.innerHTML = successHtml('Abriendo WhatsApp con tu solicitud inicial lista para enviar.');
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      // Live-clear inline errors on bizForm
+      const bFields = [
+        { el: document.getElementById('bName'), msg: 'Indica el nombre de tu comercio.' },
+        { el: document.getElementById('bContact'), msg: 'Escribe el nombre de la persona de contacto.' },
+        { el: document.getElementById('bPhone'), msg: 'Indica el WhatsApp del comercio.' },
+        { el: document.getElementById('bZone'), msg: 'Indica la dirección o sector en Barinas.' }
+      ];
+      const bPrivEl = document.getElementById('bPrivacy');
+      bFields.forEach(({ el }) => el.addEventListener('input', () => {
+        if (el.value.trim()) setFieldError(el, '');
+      }));
+      bPrivEl.addEventListener('change', () => {
+        if (bPrivEl.checked) setFieldError(bPrivEl, '');
       });
 
       bizForm.addEventListener('submit', async e => {
         e.preventDefault();
         const fb = document.getElementById('bizFeedback');
         const btn = bizForm.querySelector('button[type="submit"]');
+        let firstBad = null;
+        bFields.forEach(({ el, msg }) => {
+          if (!el.value.trim()) {
+            setFieldError(el, msg);
+            if (!firstBad) firstBad = el;
+          } else {
+            setFieldError(el, '');
+          }
+        });
+        if (!bPrivEl.checked) {
+          setFieldError(bPrivEl, 'Marca la aceptación de la Política de Privacidad.');
+          if (!firstBad) firstBad = bPrivEl;
+        } else {
+          setFieldError(bPrivEl, '');
+        }
+        if (firstBad) {
+          fb.style.color = '#B42318';
+          fb.textContent = 'Revisa los campos marcados en rojo para continuar.';
+          firstBad.focus();
+          return;
+        }
         const name = document.getElementById('bName').value.trim();
         const contact = document.getElementById('bContact').value.trim();
         const phone = document.getElementById('bPhone').value.trim();
         const cat = document.getElementById('bCat').value;
         const zone = document.getElementById('bZone').value.trim();
-        const priv = document.getElementById('bPrivacy').checked;
-
-        if (!name || !contact || !phone || !zone) {
-          fb.style.color = '#B42318';
-          fb.textContent = 'Completa todos los campos del comercio para continuar.';
-          return;
-        }
-        if (!priv) {
-          fb.style.color = '#B42318';
-          fb.textContent = 'Marca la aceptación de la Política de Privacidad para enviar.';
-          return;
-        }
         const msg = `Hola Rappi Drivers, quiero afiliar mi COMERCIO ALIADO en Barinas:\n• Comercio: ${name}\n• Contacto: ${contact}\n• WhatsApp: ${phone}\n• Rubro: ${cat}\n• Ubicación: ${zone}`;
         if (RAPPI_NOTIFY_EMAIL) {
           if (btn) btn.disabled = true;
           fb.style.color = '#14110A';
-          fb.textContent = 'Enviando registro de comercio al correo oficial...';
+          fb.textContent = 'Enviando registro de comercio al correo oficial…';
           try {
             await sendEmailNotification(`Nuevo Comercio Aliado — ${name}`, {
               Tipo: 'Comercio Aliado Rappi Drivers', Comercio: name, Contacto: contact, WhatsApp: phone, Rubro: cat, Ubicación: zone
             });
             fb.style.color = '#169C46';
-            fb.textContent = '¡Solicitud enviada! Recibimos los datos de tu comercio en nuestro correo oficial.';
+            fb.innerHTML = successHtml('¡Solicitud enviada! Recibimos los datos de tu comercio en nuestro correo oficial.');
             bizForm.reset();
           } catch (_) {
             fb.style.color = '#169C46';
-            fb.textContent = 'No se pudo enviar por correo en este momento. Abriendo WhatsApp con tus datos...';
+            fb.innerHTML = successHtml('Abriendo WhatsApp con los datos de tu comercio listos para enviar.');
             window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
           } finally {
             if (btn) btn.disabled = false;
@@ -2110,21 +2340,22 @@
           return;
         }
         fb.style.color = '#169C46';
-        fb.textContent = 'Abriendo WhatsApp con los datos de tu comercio listos para enviar.';
+        fb.innerHTML = successHtml('Abriendo WhatsApp con los datos de tu comercio listos para enviar.');
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
 
-      // Modals
+      // Modals (native closedby="any" + form method="dialog", with progressive backdrop fallback)
       document.querySelectorAll('[data-modal]').forEach(btn => {
         btn.addEventListener('click', () => {
           const dlg = document.getElementById(btn.dataset.modal);
           if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
         });
       });
-      document.querySelectorAll('dialog.legal-modal').forEach(dlg => {
-        dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
-        dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-      });
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        document.querySelectorAll('dialog.legal-modal[closedby="any"]').forEach(dlg => {
+          dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+        });
+      }
 
       document.getElementById('yearNow').textContent = new Date().getFullYear();
     })();

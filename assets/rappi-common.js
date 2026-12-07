@@ -51,12 +51,52 @@
     });
   }
 
-  // Inject shared legal <dialog> modals identically across all subpages (single source of truth)
+  // Reserve bold width on tabs so switching causes 0px layout shift
+  function initZeroShiftTabs(root) {
+    (root || document).querySelectorAll('.ticket-tab, .svc-tab, .partner-tab').forEach(el => {
+      if (!el.dataset.text) el.dataset.text = (el.textContent || '').trim();
+    });
+  }
+  initZeroShiftTabs(document);
+  window.rappiInitZeroShiftTabs = initZeroShiftTabs;
+
+  // Shared 470ms animated SVG success check + inline per-field validation helpers
+  const RAPPI_CHECK_SVG = '<svg class="rappi-check-svg" viewBox="0 0 24 24" aria-hidden="true"><circle class="rappi-check-circle" cx="12" cy="12" r="10"/><path class="rappi-check-tick" d="M7.5 12.5l3 3 6-6.5"/></svg>';
+  window.rappiSuccessHtml = function (msg) {
+    const safe = String(msg || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    return `<span class="rappi-ok-row">${RAPPI_CHECK_SVG}<span>${safe}</span></span>`;
+  };
+  window.rappiSetFieldError = function (el, msg) {
+    if (!el) return;
+    const box = el.closest('.field') || el.closest('.check-row') || el.parentElement;
+    if (!box) return;
+    let errEl = box.querySelector('.field-err');
+    if (!errEl) {
+      errEl = document.createElement('span');
+      errEl.className = 'field-err';
+      errEl.id = (el.id || 'rf') + '-err';
+      errEl.setAttribute('role', 'alert');
+      box.appendChild(errEl);
+    }
+    if (msg) {
+      el.classList.add('is-invalid');
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', errEl.id);
+      errEl.textContent = msg;
+    } else {
+      el.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+      errEl.textContent = '';
+    }
+  };
+
+  // Inject shared legal <dialog> modals identically across all subpages (Modern Web Guidance: closedby="any" + form method="dialog")
   const MODAL_HTML = `
-  <dialog class="legal-modal" id="modalPrivacidad" aria-labelledby="tPriv">
+  <dialog class="legal-modal" id="modalPrivacidad" closedby="any" aria-labelledby="tPriv">
     <div class="modal-head">
       <h3 id="tPriv">Política de Privacidad</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p><strong>Rappi Drivers, C.A.</strong> trata los datos que compartes voluntariamente en este sitio web únicamente para coordinar tus solicitudes de delivery, mandaditos o evaluar postulaciones de conductores y comercios en Barinas.</p>
@@ -71,10 +111,10 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalTerminos" aria-labelledby="tTerm">
+  <dialog class="legal-modal" id="modalTerminos" closedby="any" aria-labelledby="tTerm">
     <div class="modal-head">
       <h3 id="tTerm">Términos y Condiciones de Uso</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p>El uso de la plataforma informativa y los servicios de mensajería de <strong>Rappi Drivers, C.A.</strong> en Barinas se rige por las siguientes condiciones generales:</p>
@@ -87,10 +127,10 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalCancelaciones" aria-labelledby="tCanc">
+  <dialog class="legal-modal" id="modalCancelaciones" closedby="any" aria-labelledby="tCanc">
     <div class="modal-head">
       <h3 id="tCanc">Cancelaciones y Reembolsos</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p>Si necesitas modificar o cancelar un servicio:</p>
@@ -102,10 +142,10 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalProhibidos" aria-labelledby="tProh">
+  <dialog class="legal-modal" id="modalProhibidos" closedby="any" aria-labelledby="tProh">
     <div class="modal-head">
       <h3 id="tProh">Artículos Prohibidos</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p>Por seguridad de nuestros conductores y cumplimiento legal, <strong>Rappi Drivers, C.A.</strong> no transporta bajo ninguna circunstancia:</p>
@@ -119,10 +159,10 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalCookies" aria-labelledby="tCook">
+  <dialog class="legal-modal" id="modalCookies" closedby="any" aria-labelledby="tCook">
     <div class="modal-head">
       <h3 id="tCook">Política de Cookies</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p><strong>¿Este sitio instala cookies de rastreo? No.</strong></p>
@@ -134,15 +174,15 @@
     </div>
   </dialog>
 
-  <dialog class="legal-modal" id="modalEliminacion" aria-labelledby="tElim">
+  <dialog class="legal-modal" id="modalEliminacion" closedby="any" aria-labelledby="tElim">
     <div class="modal-head">
       <h3 id="tElim">Solicitud de Eliminación de Datos</h3>
-      <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar">×</button></form>
     </div>
     <div class="modal-body">
       <p>Si deseas eliminar tus datos de cuenta en la aplicación móvil o de cualquier postulación enviada a <strong>Rappi Drivers, C.A.</strong>:</p>
       <ul>
-        <li>Escríbenos al WhatsApp oficial <strong>+58 422-1808998</strong> indicando tu nombre completo, número registrado y el asunto <em>"Eliminación de datos"</em>.</li>
+        <li>Escríbenos al WhatsApp oficial <strong>+58 422-1808998</strong> indicando tu nombre completo, número registrado y el asunto <em>“Eliminación de datos”</em>.</li>
         <li>Confirmaremos la recepción y procesaremos la baja de tus datos personales de contacto y registro.</li>
       </ul>
     </div>
@@ -158,11 +198,13 @@
       if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
     });
   });
-  document.querySelectorAll('dialog.legal-modal').forEach(dlg => {
-    const closeBtn = dlg.querySelector('[data-close]');
-    if (closeBtn) closeBtn.addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  });
+
+  // Progressive light-dismiss fallback only where native <dialog closedby="any"> is absent
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    document.querySelectorAll('dialog.legal-modal[closedby="any"]').forEach(dlg => {
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    });
+  }
 
   const yearEl = document.getElementById('yearNow');
   if (yearEl) yearEl.textContent = new Date().getFullYear();

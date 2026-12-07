@@ -296,12 +296,17 @@
         if (!det || !loc) {
           detailInput.classList.toggle('is-invalid', !det);
           locInput.classList.toggle('is-invalid', !loc);
-          errEl.textContent = 'Indícanos qué servicio necesitas y en qué sector de Barinas te encuentras para cotizarte.';
+          errEl.style.color = '#B42318';
+          errEl.textContent = !det && !loc
+            ? 'Indica qué servicio necesitas y en qué sector de Barinas te encuentras.'
+            : (!det ? 'Describe brevemente qué necesitas comprar, retirar o enviar.' : 'Indica tu sector o punto de referencia en Barinas.');
           (!det ? detailInput : locInput).focus();
           return;
         }
         clearErr();
         const msg = `Hola Rappi Drivers, quiero cotizar el servicio de ${svc}: ${det}.\n• Me encuentro en: ${loc}`;
+        errEl.style.color = '#169C46';
+        errEl.innerHTML = window.rappiSuccessHtml ? window.rappiSuccessHtml('Abriendo WhatsApp con tu cotización lista para enviar.') : 'Abriendo WhatsApp con tu cotización…';
         window.open(`https://wa.me/${window.RAPPI_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
     })();
