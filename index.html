@@ -471,7 +471,7 @@
     .ally-tile:hover .ally-num { color: var(--ink); }
     .ally-tile strong {
       font-family: var(--font-display);
-      font-size: clamp(14.5px, 1.35vw, 17px);
+      font-size: clamp(13.5px, 1.3vw, 17px);
       font-weight: 800;
       line-height: 1.18;
       color: var(--ink);
@@ -2089,7 +2089,7 @@
       const mobileDrawer = document.getElementById('mobileDrawer');
 
       window.addEventListener('scroll', () => {
-        header.classList.toggle('scrolled', window.scrollY > 24);
+        header.classList.toggle('scrolled', window.scrollY > 4);
       }, { passive: true });
 
       function closeDrawer() {

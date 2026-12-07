@@ -24,7 +24,7 @@
   // Scroll header state
   const header = document.getElementById('topHeader');
   if (header && !header.classList.contains('header-solid')) {
-    const syncHeader = () => header.classList.toggle('scrolled', window.scrollY > 24);
+    const syncHeader = () => header.classList.toggle('scrolled', window.scrollY > 4);
     syncHeader();
     window.addEventListener('scroll', syncHeader, { passive: true });
   }
