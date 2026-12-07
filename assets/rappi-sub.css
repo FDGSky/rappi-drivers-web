@@ -822,7 +822,14 @@ dialog.legal-modal[open] {
 @keyframes rappiDrawCircle { to { stroke-dashoffset: 0; } }
 @keyframes rappiDrawTick { to { stroke-dashoffset: 0; } }
 
+/* Zero iOS Safari auto-zoom (16px inputs) + touch-only 44px targets */
+.input-box input, .field input, .field select { font-size: 16px; }
+@media (pointer: coarse) {
+  .ticket-tab, .footer-cookie-btn, .modal-close { min-height: 44px; }
+  .modal-close { width: 44px; height: 44px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .btn, .ticket-tab, .ticket-submit, .modal-close { transition: none !important; }
+  .btn, .ticket-tab, .ticket-submit, .form-submit, .modal-close { transition: none !important; }
   dialog.legal-modal[open], .cards-3 .tactile-card, .rappi-check-circle, .rappi-check-tick { animation: none !important; stroke-dashoffset: 0 !important; }
 }

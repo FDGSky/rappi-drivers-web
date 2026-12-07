@@ -1236,6 +1236,13 @@
     @keyframes rappiDrawCircle { to { stroke-dashoffset: 0; } }
     @keyframes rappiDrawTick { to { stroke-dashoffset: 0; } }
 
+    /* Zero iOS Safari auto-zoom (16px inputs) + touch-only 44px targets */
+    .input-box input, .field input, .field select { font-size: 16px; }
+    @media (pointer: coarse) {
+      .ticket-tab, .screen-tab, .footer-cookie-btn, .modal-close { min-height: 44px; }
+      .modal-close { width: 44px; height: 44px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .phone-track, .phone-frame,
       .btn, .ticket-tab, .ticket-submit, .svc-tab, .screen-tab,
