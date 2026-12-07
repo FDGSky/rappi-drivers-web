@@ -6,7 +6,16 @@
   <title>Trabaja como Conductor en Barinas — Rappi Drivers</title>
   <meta name="description" content="Únete al equipo de motorizados repartidores de Rappi Drivers en Barinas. Envía tu postulación directa por WhatsApp.">
   <meta name="theme-color" content="#161207">
+  <link rel="canonical" href="https://fdgsky.github.io/rappi-drivers-web/conductores.html">
   <link rel="icon" href="./assets/rappi_logo.webp" type="image/webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:site_name" content="Rappi Drivers">
+  <meta property="og:title" content="Trabaja como Conductor en Barinas — Rappi Drivers">
+  <meta property="og:description" content="Únete al equipo de motorizados repartidores de Rappi Drivers en Barinas.">
+  <meta property="og:url" content="https://fdgsky.github.io/rappi-drivers-web/conductores.html">
+  <meta property="og:image" content="https://fdgsky.github.io/rappi-drivers-web/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
@@ -173,7 +182,7 @@
 
         <div class="form-card">
           <h2>Postulación de Conductor</h2>
-          <p>Tus datos se envían directamente a nuestro WhatsApp oficial de coordinación.</p>
+          <p>Envía tus datos básicos de contacto. No solicitamos número de cédula ni fotos de documentos por WhatsApp (se validan presencialmente).</p>
           <form id="cForm" novalidate>
             <div class="form-grid">
               <div class="field full">
@@ -181,8 +190,12 @@
                 <input id="cName" type="text" required placeholder="Ej. Carlos Pérez">
               </div>
               <div class="field">
-                <label for="cCed"><span>Cédula</span><a href="./index.html#aliados" style="text-decoration:underline;font-weight:600;">Privacidad</a></label>
-                <input id="cCed" type="text" required placeholder="Ej. V-24123456">
+                <label for="cAvail">Disponibilidad</label>
+                <select id="cAvail" style="min-height:48px;padding:11px 13px;border-radius:12px;border:1.5px solid #CFCBC0;font-size:15px;background:#FFF;">
+                  <option value="Tiempo completo">Tiempo completo</option>
+                  <option value="Medio turno">Medio turno</option>
+                  <option value="Fines de semana">Fines de semana</option>
+                </select>
               </div>
               <div class="field">
                 <label for="cPhone">WhatsApp</label>
@@ -197,7 +210,7 @@
                 <input id="cZone" type="text" required placeholder="Ej. Alto Barinas">
               </div>
               <div class="checks">
-                <label class="check-row"><input type="checkbox" id="cLic" required><span>Poseo licencia vigente, carnet de circulación y RCV al día.</span></label>
+                <label class="check-row"><input type="checkbox" id="cLic" required><span>Poseo cédula, licencia vigente, carnet de circulación y RCV al día (verificación presencial).</span></label>
                 <label class="check-row"><input type="checkbox" id="cPriv" required><span>Autorizo el uso de mis datos únicamente para evaluar mi postulación como conductor.</span></label>
               </div>
             </div>
@@ -219,7 +232,7 @@
         </div>
         <div class="cards-3">
           <div class="card"><div class="num">1</div><h3>Envías tu solicitud</h3><p>Llenas el formulario superior y se genera tu mensaje directo al equipo de coordinación.</p></div>
-          <div class="card"><div class="num">2</div><h3>Validación de documentos</h3><p>Revisamos licencia, carnet de circulación y RCV para operar de forma segura y responsable.</p></div>
+          <div class="card"><div class="num">2</div><h3>Validación de documentos</h3><p>Revisamos licencia, carnet de circulación y RCV presencialmente para operar de forma segura.</p></div>
           <div class="card"><div class="num">3</div><h3>Activación en plataforma</h3><p>Quedas listo para recibir solicitudes de mandaditos y entregas en Barinas.</p></div>
         </div>
       </div>
@@ -239,24 +252,24 @@
 
   <script>
     (function () {
-      document.getElementById('menuToggle').addEventListener('click', () => {
-        document.getElementById('mobileDrawer').classList.toggle('open');
-      });
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('menuToggle').addEventListener('click', () => drawer.classList.toggle('open'));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer.classList.remove('open'); });
       document.getElementById('cForm').addEventListener('submit', e => {
         e.preventDefault();
         const fb = document.getElementById('cFb');
         const name = document.getElementById('cName').value.trim();
-        const ced = document.getElementById('cCed').value.trim();
+        const avail = document.getElementById('cAvail').value;
         const phone = document.getElementById('cPhone').value.trim();
         const moto = document.getElementById('cMoto').value.trim();
         const zone = document.getElementById('cZone').value.trim();
-        if (!name || !ced || !phone || !moto || !zone) {
+        if (!name || !phone || !moto || !zone) {
           fb.style.color = '#B42318'; fb.textContent = 'Completa todos los campos.'; return;
         }
         if (!document.getElementById('cLic').checked || !document.getElementById('cPriv').checked) {
           fb.style.color = '#B42318'; fb.textContent = 'Marca las confirmaciones de documentos y privacidad.'; return;
         }
-        const msg = `Hola Rappi Drivers, deseo postularme como CONDUCTOR en Barinas:\n• Nombre: ${name}\n• Cédula: ${ced}\n• WhatsApp: ${phone}\n• Moto: ${moto}\n• Sector: ${zone}\n• Documentos vigentes confirmados.`;
+        const msg = `Hola Rappi Drivers, deseo postularme como CONDUCTOR en Barinas:\n• Nombre: ${name}\n• Disponibilidad: ${avail}\n• WhatsApp: ${phone}\n• Moto: ${moto}\n• Sector: ${zone}\n• Documentación vigente lista para verificación presencial.`;
         fb.style.color = '#169C46'; fb.textContent = 'Abriendo WhatsApp con tu postulación lista.';
         window.open(`https://wa.me/584221808998?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
