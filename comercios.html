@@ -5,180 +5,101 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Afilia tu Comercio Aliado en Barinas — Rappi Drivers</title>
   <meta name="description" content="Conecta tu restaurante, pizzería, heladería, farmacia, supermercado o tienda en Barinas con la red de entregas de Rappi Drivers.">
-  <meta name="theme-color" content="#161207">
+  <meta name="theme-color" content="#14110A">
   <link rel="canonical" href="https://fdgsky.github.io/rappi-drivers-web/comercios.html">
   <link rel="icon" href="./assets/rappi_logo.webp" type="image/webp">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_VE">
   <meta property="og:site_name" content="Rappi Drivers">
   <meta property="og:title" content="Afilia tu Comercio Aliado en Barinas — Rappi Drivers">
-  <meta property="og:description" content="Conecta tu comercio en Barinas con la red de entregas de Rappi Drivers.">
+  <meta property="og:description" content="Conecta tu comercio en Barinas con la red de entregas locales de Rappi Drivers.">
   <meta property="og:url" content="https://fdgsky.github.io/rappi-drivers-web/comercios.html">
   <meta property="og:image" content="https://fdgsky.github.io/rappi-drivers-web/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Afilia tu Comercio Aliado en Barinas — Rappi Drivers">
+  <meta name="twitter:description" content="Ofrece delivery rápido en Barinas sin gestionar tu propia flota.">
+  <meta name="twitter:image" content="https://fdgsky.github.io/rappi-drivers-web/og-preview.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Afiliación de Comercios Aliados — Rappi Drivers Barinas",
+    "url": "https://fdgsky.github.io/rappi-drivers-web/comercios.html",
+    "mainEntity": {
+      "@type": "LocalBusiness",
+      "name": "Rappi Drivers, C.A.",
+      "telephone": "+58-422-1808998",
+      "areaServed": { "@type": "City", "name": "Barinas" }
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --yellow: #FFD400; --yellow-hover: #F2C700; --yellow-soft: #FFF8D6;
-      --ink: #161207; --ink-2: #2D2614; --muted: #524B3B;
-      --white: #FFFFFF; --surface: #F7F7F4; --border: #E5E4DE;
-      --wa-green: #169C46; --wa-green-hover: #128039;
-      --radius-md: 18px; --radius-lg: 24px; --radius-pill: 999px;
-      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.3);
-      --max: 1180px;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--ink); background: var(--white); overflow-x: hidden; }
-    img { max-width: 100%; height: auto; display: block; }
-    a { color: inherit; text-decoration: none; }
-    button, input, select { font-family: inherit; font-size: 15px; }
-    .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-
-    .site-header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(22, 18, 7, 0.9); backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--white); }
-    .brand img { width: 42px; height: 42px; border-radius: 11px; border: 2px solid var(--yellow); }
-    .brand strong { font-family: var(--font-display); font-size: 18px; display: block; line-height: 1.1; }
-    .brand span { font-size: 13.5px; color: var(--yellow); font-weight: 600; }
-    .nav-links { display: flex; align-items: center; gap: 6px; }
-    .nav-links a { padding: 9px 14px; border-radius: var(--radius-pill); color: rgba(255, 255, 255, 0.9); font-size: 15px; font-weight: 600; }
-    .nav-links a:hover, .nav-links a.active { background: rgba(255, 255, 255, 0.14); color: var(--yellow); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 11px 22px; border-radius: var(--radius-pill); font-size: 15px; font-weight: 800; border: 0; cursor: pointer; white-space: nowrap; }
-    .btn-yellow { background: var(--yellow); color: var(--ink); }
-    .menu-toggle { display: none; width: 44px; height: 44px; border-radius: 11px; border: 1.5px solid rgba(255,255,255,0.28); background: transparent; color: var(--white); align-items: center; justify-content: center; cursor: pointer; }
-    .mobile-drawer { display: none; background: var(--white); padding: 14px 24px 20px; border-top: 1px solid var(--border); }
-    .mobile-drawer.open { display: block; }
-    .mobile-drawer a { display: flex; align-items: center; min-height: 46px; font-weight: 600; border-bottom: 1px solid var(--border); color: var(--ink); }
-    .mobile-drawer a:last-child { border-bottom: 0; margin-top: 12px; }
-
-    /* HERO SPLIT WITH ABOVE-THE-FOLD B2B FORM */
-    .hero { position: relative; padding: 108px 0 64px; background: #120F06; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; }
-    .hero-scrim {
-      position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(90deg, rgba(16, 13, 5, 0.92) 0%, rgba(16, 13, 5, 0.84) 55%, rgba(16, 13, 5, 0.72) 100%);
-    }
-    .hero-grid {
-      position: relative; z-index: 2;
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
-      gap: 40px; align-items: center;
-    }
-    .hero-copy h1 {
-      font-family: var(--font-display); font-weight: 800; font-size: clamp(2.25rem, 4.2vw, 3.35rem);
-      line-height: 1.08; letter-spacing: -0.02em; color: var(--white); margin: 0 0 14px;
-    }
-    .hero-copy h1 span { color: var(--yellow); }
-    .hero-copy p { font-size: 17px; color: rgba(255, 255, 255, 0.88); margin: 0 0 22px; }
-    .b2b-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-    .b2b-points li { display: flex; align-items: center; gap: 12px; color: var(--white); font-size: 15.5px; font-weight: 600; }
-    .b2b-points li::before {
-      content: "✓"; width: 24px; height: 24px; border-radius: 50%; background: var(--yellow); color: var(--ink);
-      display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
-    }
-
-    .form-card { background: var(--white); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-lg); }
-    .form-card h2 { font-family: var(--font-display); font-size: 24px; margin: 0 0 6px; }
-    .form-card > p { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { font-size: 14px; font-weight: 700; }
-    .field input, .field select { min-height: 48px; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #CFCBC0; font-size: 15px; background: var(--white); }
-    .field input:focus, .field select:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(255, 212, 0, 0.4); }
-    .check-row { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--ink-2); cursor: pointer; margin-top: 4px; }
-    .check-row input { width: 20px; height: 20px; min-width: 20px; accent-color: var(--wa-green); margin-top: 2px; }
-    .submit-wa {
-      width: 100%; margin-top: 16px; min-height: 52px; border-radius: 13px; border: 0;
-      background: var(--wa-green); color: var(--white); font-size: 16px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-    }
-    .submit-wa:hover { background: var(--wa-green-hover); }
-    .feedback { margin-top: 10px; font-size: 14px; font-weight: 600; min-height: 20px; }
-
-    section.rubros { padding: 56px 0; background: var(--surface); }
-    .sec-center { text-align: center; max-width: 640px; margin: 0 auto 30px; }
-    .sec-center h2 { font-family: var(--font-display); font-size: clamp(1.85rem, 3.2vw, 2.5rem); margin: 0 0 8px; }
-    .sec-center p { margin: 0; color: var(--muted); }
-    .cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 24px; }
-    .card h3 { font-family: var(--font-display); font-size: 18px; margin: 0 0 6px; }
-    .card p { margin: 0; font-size: 15px; color: var(--muted); }
-
-    .site-footer { background: var(--ink); color: #C4BEB0; padding: 32px 0; font-size: 14px; }
-    .foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .foot-links a:hover { color: var(--yellow); text-decoration: underline; }
-
-    @media (max-width: 960px) {
-      .nav-links { display: none; }
-      .menu-toggle { display: inline-flex; }
-      .hero-grid, .cards-3 { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .wrap { padding: 0 16px; }
-      .header-cta { display: none; }
-      .form-grid { grid-template-columns: 1fr; }
-      .form-card { padding: 20px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/rappi-sub.css">
 </head>
 <body>
-  <header class="site-header">
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- SHARED NEO-TACTILE URBAN HEADER -->
+  <header class="site-header" id="topHeader">
     <div class="wrap header-inner">
-      <a href="./index.html" class="brand">
-        <img src="./assets/rappi_logo.webp" alt="Logo Rappi Drivers" width="42" height="42">
-        <div><strong>Rappi Drivers</strong><span>Comercios Aliados · Barinas</span></div>
+      <a href="./index.html" class="brand" aria-label="Rappi Drivers inicio">
+        <img src="./assets/rappi_logo.webp" alt="Logo Rappi Drivers" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">Rappi Drivers</span>
+          <span class="brand-city">Comercios · Barinas</span>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="Navegación">
+
+      <nav class="nav-links" aria-label="Navegación principal">
         <a href="./index.html">Inicio</a>
         <a href="./mandadito.html">Mandadito</a>
         <a href="./conductores.html">Conductores</a>
-        <a href="./comercios.html" class="active">Comercios</a>
+        <a href="./comercios.html" aria-current="page">Afiliar Comercio</a>
+        <a href="./index.html#faq">Preguntas</a>
       </nav>
-      <div style="display:flex;align-items:center;gap:10px;">
+
+      <div class="header-actions">
         <a href="./index.html#app" class="btn btn-yellow header-cta">Descargar App</a>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menú">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
-    <div class="mobile-drawer" id="mobileDrawer">
+
+    <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Menú principal">
       <a href="./index.html">Inicio</a>
-      <a href="./mandadito.html">Mandadito</a>
+      <a href="./mandadito.html">Mandadito y Delivery</a>
       <a href="./conductores.html">Conductores</a>
-      <a href="./comercios.html">Comercios</a>
-      <a href="./index.html#app" class="btn btn-yellow" style="justify-content:center;">Descargar App</a>
+      <a href="./comercios.html" aria-current="page">Comercios Aliados</a>
+      <a href="./index.html#faq">Preguntas frecuentes</a>
+      <a href="./index.html#app" class="btn btn-yellow">Descargar App</a>
     </div>
   </header>
 
-  <main>
+  <main id="contenido">
+    <!-- FULL-BLEED SPLIT HERO WITH B2B AFFILIATION FORM -->
     <section class="hero">
       <img class="hero-bg" src="./assets/barinas_registro_bg.webp" alt="Red de comercios y entregas en Barinas" width="1200" height="670">
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>Lleva los pedidos de tu negocio a toda <span>Barinas.</span></h1>
-          <p>Afilia tu comercio a Rappi Drivers y ofrece entregas rápidas a tus clientes sin necesidad de gestionar tu propia flota.</p>
-          <ul class="b2b-points">
-            <li>Presencia dentro de la app de Rappi Drivers en iOS y Android</li>
+        <div>
+          <h1>Lleva los pedidos de tu negocio a toda <span class="hl">Barinas.</span></h1>
+          <p class="hero-lead">Afilia tu comercio a Rappi Drivers y ofrece entregas rápidas a tus clientes sin necesidad de gestionar tu propia flota.</p>
+          <ul class="hero-checklist">
+            <li>Presencia dentro de la app de Rappi Drivers en Android e iOS</li>
             <li>Entregas locales con motorizados en Barinas</li>
-            <li>Despacho directo a agencias nacionales para tus ventas fuera de la ciudad</li>
+            <li>Despacho directo a agencias nacionales para ventas fuera de la ciudad</li>
             <li>Atención comercial directa por WhatsApp</li>
           </ul>
         </div>
 
         <div class="form-card">
           <h2>Registra tu Comercio Aliado</h2>
-          <p>Completa los datos de tu negocio y coordinamos directo por WhatsApp.</p>
+          <p>Completa los datos básicos de tu negocio y coordinamos directo con el equipo comercial.</p>
           <form id="bForm" novalidate>
             <div class="form-grid">
               <div class="field full">
@@ -194,7 +115,7 @@
                 <input id="bPhone" type="tel" required placeholder="Ej. 0424-1234567">
               </div>
               <div class="field">
-                <label for="bCat">Rubro</label>
+                <label for="bCat">Rubro principal</label>
                 <select id="bCat">
                   <option value="Restaurante / Comida Rápida">Restaurante / Comida Rápida</option>
                   <option value="Pizzería / Heladería">Pizzería / Heladería</option>
@@ -208,66 +129,170 @@
                 <label for="bZone">Ubicación en Barinas</label>
                 <input id="bZone" type="text" required placeholder="Ej. Av. 23 de Enero">
               </div>
-              <label class="check-row"><input type="checkbox" id="bPriv" required><span>Autorizo a Rappi Drivers a contactarme por WhatsApp sobre la afiliación de mi comercio.</span></label>
+              <div class="checks-group">
+                <label class="check-row">
+                  <input type="checkbox" id="bPriv" required>
+                  <span>Autorizo a Rappi Drivers a contactarme sobre la afiliación de mi comercio según la <button type="button" class="inline-privacy-link" data-modal="modalPrivacidad">Política de Privacidad</button>.</span>
+                </label>
+              </div>
             </div>
-            <button type="submit" class="submit-wa">
+            <button type="submit" class="form-submit">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.29.15.46.12.64-.07.17-.2.74-.86.93-1.16.2-.29.39-.24.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
               Solicitar afiliación por WhatsApp →
             </button>
-            <div class="feedback" id="bFb" role="status" aria-live="polite"></div>
+            <div class="form-feedback" id="bFb" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
     </section>
 
-    <section class="rubros">
+    <!-- RUBROS (NEO-TACTILE NUMBERED CARDS) -->
+    <section class="band band-bone">
       <div class="wrap">
-        <div class="sec-center">
+        <div class="sec-head sec-head-center">
           <h2>Ideal para negocios locales en Barinas</h2>
           <p>Desde gastronomía y farmacias hasta tiendas físicas y emprendimientos digitales.</p>
         </div>
         <div class="cards-3">
-          <div class="card"><h3>Restaurantes, pizzerías y heladerías</h3><p>Llega a más clientes en Barinas con entregas rápidas desde tu cocina hasta su puerta.</p></div>
-          <div class="card"><h3>Farmacias y supermercados</h3><p>Atiende pedidos a domicilio sin saturar tu personal ni depender de repartidores externos.</p></div>
-          <div class="card"><h3>Tiendas y emprendedores</h3><p>Entregas locales en el día y traslado de paquetes a agencias de envíos nacionales.</p></div>
+          <article class="tactile-card">
+            <span class="card-num">01</span>
+            <h3>Restaurantes, pizzerías y heladerías</h3>
+            <p>Llega a más clientes en Barinas con entregas rápidas desde tu cocina hasta su puerta sin retrasos.</p>
+          </article>
+          <article class="tactile-card">
+            <span class="card-num">02</span>
+            <h3>Farmacias y supermercados</h3>
+            <p>Atiende pedidos a domicilio durante todo el día sin saturar a tu personal ni depender de repartidores externos.</p>
+          </article>
+          <article class="tactile-card">
+            <span class="card-num">03</span>
+            <h3>Tiendas y emprendedores</h3>
+            <p>Entregas locales en el día dentro de Barinas y traslado de encomiendas a agencias de envíos nacionales.</p>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- SHARED 4-COLUMN NEO-TACTILE FOOTER -->
   <footer class="site-footer">
-    <div class="wrap foot-row">
-      <span>© 2026 Rappi Drivers, C.A. · Barinas, Venezuela</span>
-      <div class="foot-links">
-        <a href="./index.html">Inicio</a>
-        <a href="./mandadito.html">Mandadito</a>
-        <a href="./conductores.html">Ser Conductor</a>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./assets/rappi_logo.webp" alt="Logo Rappi Drivers" width="44" height="44">
+            <div>
+              <strong>Rappi Drivers, C.A.</strong>
+              <span style="font-size:14px;color:#BFB9AA;">Barinas, Venezuela</span>
+            </div>
+          </div>
+          <p style="font-size:14px;color:#BFB9AA;margin:0;">Delivery, mandaditos y envíos en Barinas. Atención por aplicación móvil y WhatsApp oficial (+58 422-1808998).</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Páginas dedicadas</h4>
+          <ul>
+            <li><a href="./mandadito.html">Mandadito y Delivery</a></li>
+            <li><a href="./conductores.html">Conductores</a></li>
+            <li><a href="./comercios.html">Comercios Aliados</a></li>
+            <li><a href="https://fdgsky.github.io/dino-drivers-web/" target="_blank" rel="noopener noreferrer">Traslados DinoDrivers ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Accesos rápidos</h4>
+          <ul>
+            <li><a href="./index.html#comercios-aliados">Comercios Aliados</a></li>
+            <li><a href="./index.html#servicios">Servicios</a></li>
+            <li><a href="./index.html#app">Descargar la App</a></li>
+            <li><a href="./index.html#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal y Privacidad</h4>
+          <ul>
+            <li><button type="button" data-modal="modalPrivacidad">Política de Privacidad</button></li>
+            <li><button type="button" data-modal="modalTerminos">Términos de Uso</button></li>
+            <li><button type="button" data-modal="modalCancelaciones">Cancelaciones y Reembolsos</button></li>
+            <li><button type="button" data-modal="modalProhibidos">Artículos Prohibidos</button></li>
+            <li><button type="button" data-modal="modalCookies">Política de Cookies</button></li>
+            <li><button type="button" data-modal="modalEliminacion">Eliminación de Datos</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> Rappi Drivers, C.A. · Barinas, Venezuela</span>
+        <button type="button" class="footer-cookie-btn" data-modal="modalCookies">0 cookies de rastreo · Política de Cookies</button>
       </div>
     </div>
   </footer>
 
+  <script src="./assets/rappi-common.js"></script>
   <script>
     (function () {
-      document.getElementById('menuToggle').addEventListener('click', () => {
-        document.getElementById('mobileDrawer').classList.toggle('open');
-      });
-      document.getElementById('bForm').addEventListener('submit', e => {
+      const form = document.getElementById('bForm');
+      const fb = document.getElementById('bFb');
+      const fields = ['bName', 'bContact', 'bPhone', 'bZone'].map(id => document.getElementById(id));
+      const privEl = document.getElementById('bPriv');
+
+      fields.forEach(el => el.addEventListener('input', () => { el.classList.remove('is-invalid'); fb.textContent = ''; }));
+      privEl.addEventListener('change', () => { privEl.classList.remove('is-invalid'); fb.textContent = ''; });
+
+      form.addEventListener('submit', async e => {
         e.preventDefault();
-        const fb = document.getElementById('bFb');
-        const name = document.getElementById('bName').value.trim();
-        const contact = document.getElementById('bContact').value.trim();
-        const phone = document.getElementById('bPhone').value.trim();
+        fields.forEach(el => el.classList.remove('is-invalid'));
+        privEl.classList.remove('is-invalid');
+
+        const btn = form.querySelector('button[type="submit"]');
+        const [nameEl, contactEl, phoneEl, zoneEl] = fields;
+        const name = nameEl.value.trim();
+        const contact = contactEl.value.trim();
+        const phone = phoneEl.value.trim();
         const cat = document.getElementById('bCat').value;
-        const zone = document.getElementById('bZone').value.trim();
-        if (!name || !contact || !phone || !zone) {
-          fb.style.color = '#B42318'; fb.textContent = 'Completa todos los campos del comercio.'; return;
+        const zone = zoneEl.value.trim();
+
+        const missing = fields.filter(el => !el.value.trim());
+        if (missing.length) {
+          missing.forEach(el => el.classList.add('is-invalid'));
+          fb.style.color = '#B42318';
+          fb.textContent = 'Completa todos los campos del comercio para continuar.';
+          missing[0].focus();
+          return;
         }
-        if (!document.getElementById('bPriv').checked) {
-          fb.style.color = '#B42318'; fb.textContent = 'Marca la autorización de contacto para continuar.'; return;
+        if (!privEl.checked) {
+          privEl.classList.add('is-invalid');
+          fb.style.color = '#B42318';
+          fb.textContent = 'Marca la autorización de contacto según la Política de Privacidad.';
+          privEl.focus();
+          return;
         }
+
         const msg = `Hola Rappi Drivers, quiero afiliar mi COMERCIO ALIADO en Barinas:\n• Comercio: ${name}\n• Contacto: ${contact}\n• WhatsApp: ${phone}\n• Rubro: ${cat}\n• Ubicación: ${zone}`;
-        fb.style.color = '#169C46'; fb.textContent = 'Abriendo WhatsApp con los datos de tu comercio.';
-        window.open(`https://wa.me/584221808998?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        if (window.RAPPI_NOTIFY_EMAIL) {
+          if (btn) btn.disabled = true;
+          fb.style.color = '#14110A';
+          fb.textContent = 'Enviando registro de comercio al correo oficial...';
+          try {
+            await window.rappiSendEmailNotification(`Nuevo Comercio Aliado — ${name}`, {
+              Tipo: 'Comercio Aliado Rappi Drivers', Comercio: name, Contacto: contact, WhatsApp: phone, Rubro: cat, Ubicación: zone
+            });
+            fb.style.color = '#169C46';
+            fb.textContent = '¡Solicitud enviada! Recibimos los datos de tu comercio en nuestro correo oficial.';
+            form.reset();
+          } catch (_) {
+            fb.style.color = '#169C46';
+            fb.textContent = 'No se pudo enviar por correo en este momento. Abriendo WhatsApp con tus datos...';
+            window.open(`https://wa.me/${window.RAPPI_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+          } finally {
+            if (btn) btn.disabled = false;
+          }
+          return;
+        }
+        fb.style.color = '#169C46';
+        fb.textContent = 'Abriendo WhatsApp con la solicitud de tu comercio lista para enviar.';
+        window.open(`https://wa.me/${window.RAPPI_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
     })();
   </script>
