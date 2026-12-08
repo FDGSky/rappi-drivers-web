@@ -837,18 +837,18 @@ dialog.legal-modal[open] {
 
 /* ===== MAP PICKER, DELIVERY ALLY SELECT, SPONSORS DIRECTORY & FUNCTIONAL COOKIES ===== */
 .input-box-map { position: relative; }
-.input-box-map input { padding-right: 88px !important; }
+.input-box-map input { padding-right: 104px !important; }
 .map-trigger-btn {
   position: absolute;
-  right: 6px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
   gap: 4px;
   height: 34px;
-  padding: 0 10px;
-  border-radius: 5px;
+  padding: 0 12px;
+  border-radius: 6px;
   border: 2px solid var(--ink, #14110A);
   background: var(--yellow, #FFD400);
   color: var(--ink, #14110A);
