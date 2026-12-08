@@ -1255,15 +1255,19 @@
       }
     }
 /* ===== MAP PICKER, DELIVERY ALLY SELECT, SPONSORS DIRECTORY & FUNCTIONAL COOKIES ===== */
-.input-box-map { padding-right: 6px !important; }
+.input-box-map { position: relative; }
+.input-box-map input { padding-right: 88px !important; }
 .map-trigger-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  flex-shrink: 0;
-  min-height: 34px;
+  height: 34px;
   padding: 0 10px;
-  border-radius: 6px;
+  border-radius: 5px;
   border: 2px solid var(--ink, #14110A);
   background: var(--yellow, #FFD400);
   color: var(--ink, #14110A);
@@ -1272,11 +1276,15 @@
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.12s ease, background-color 0.12s ease;
+  transition: background-color 0.12s ease;
 }
-.map-trigger-btn:hover { background: #F0C600; transform: translate(-1px, -1px); }
-.input-box.has-map-pin { border-color: #169C46 !important; background: #F0FDF4 !important; }
-.input-box.has-map-pin .map-trigger-btn { background: #169C46; color: #FFFFFF; border-color: #14110A; }
+.map-trigger-btn:hover { background: #F0C600; }
+.input-box-map.has-map-pin input { border-color: #169C46 !important; background: #F0FDF4 !important; }
+.input-box-map.has-map-pin .map-trigger-btn { background: #169C46; color: #FFFFFF; border-color: #14110A; }
+.ticket-inputs.single-col { grid-template-columns: 1fr !important; }
+.ticket-row-full { grid-column: 1 / -1; }
+.hidden { display: none !important; }
+.custom-store-wrap { margin-top: 8px; }
 
 .delivery-ally-row {
   margin-bottom: 10px;
@@ -1488,22 +1496,32 @@
               <button type="button" class="ticket-tab" data-service="Envío Nacional" data-ph="¿Qué paquete envías?" role="tab" aria-selected="false">Envíos</button>
               <button type="button" class="ticket-tab" data-service="Traslado" data-ph="" role="tab" aria-selected="false">Traslados</button>
             </div>
-            <div class="delivery-ally-row hidden" id="deliveryAllyRow">
-              <label class="skip-link" for="heroAllySelect">Comercio aliado de Rappi Drivers</label>
+            <div class="delivery-ally-row" id="deliveryAllyRow">
+              <label class="skip-link" for="heroAllySelect">Negocio o comercio aliado</label>
               <select id="heroAllySelect" class="delivery-ally-select" data-delivery-ally-select>
-                <option value="">Elige un comercio aliado de Barinas…</option>
+                <option value="">Selecciona el negocio o comercio…</option>
               </select>
+              <div class="input-box custom-store-wrap hidden" id="customStoreWrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9h16v11H4V9Z"/><path d="M9 20v-6h6v6"/></svg>
+                <label class="skip-link" for="customStoreInput">Nombre del negocio o lugar</label>
+                <input id="customStoreInput" type="text" placeholder="Escribe el nombre del negocio o lugar">
+              </div>
             </div>
             <div class="ticket-inputs" id="ticketInputs">
-              <div class="input-box">
+              <div class="input-box" id="detailBox">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
-                <label class="skip-link" for="serviceDetailInput">¿Qué servicio quieres?</label>
-                <input id="serviceDetailInput" type="text" placeholder="¿Qué servicio quieres?">
+                <label class="skip-link" for="serviceDetailInput">Descripción del servicio</label>
+                <input id="serviceDetailInput" type="text" placeholder="Descripción del mandadito">
               </div>
-              <div class="input-box input-box-map">
+              <div class="input-box hidden" id="destBox">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <label class="skip-link" for="destInput">¿A dónde lo vas a enviar?</label>
+                <input id="destInput" type="text" placeholder="¿A dónde lo vas a enviar? (MRW, Zoom, dirección…)">
+              </div>
+              <div class="input-box input-box-map" id="locBox">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7 11.5 7.3 11.8a1 1 0 0 0 1.4 0C13 21.5 20 15.4 20 10a8 8 0 0 0-8-8Z"/></svg>
-                <label class="skip-link" for="locationInput">Tu sector en Barinas</label>
-                <input id="locationInput" type="text" placeholder="¿Dónde te encuentras?">
+                <label class="skip-link" for="locationInput">¿Dónde te ubicas?</label>
+                <input id="locationInput" type="text" placeholder="¿Dónde te ubicas?">
                 <button type="button" class="map-trigger-btn" data-open-map="locationInput" aria-label="Elegir ubicación en el mapa de Google Maps">📍 Mapa</button>
               </div>
             </div>
@@ -2195,7 +2213,7 @@
         }
       });
 
-      // Hero Quote Ticket (real validation + honest DinoDrivers handoff on Traslados)
+      // Hero Quote Ticket (tailored fields per service: Mandadito, Delivery, Envíos, Traslados)
       let selectedService = 'Mandadito';
       const ticketTabs = document.querySelectorAll('.ticket-tab');
       const ticketInputs = document.getElementById('ticketInputs');
@@ -2204,50 +2222,107 @@
       const ticketSubmitTxt = document.getElementById('ticketSubmitTxt');
       const ticketWaIcon = document.getElementById('ticketWaIcon');
       const ticketError = document.getElementById('ticketError');
+      const deliveryAllyRow = document.getElementById('deliveryAllyRow');
+      const heroAllySelect = document.getElementById('heroAllySelect');
+      const customStoreWrap = document.getElementById('customStoreWrap');
+      const customStoreInput = document.getElementById('customStoreInput');
+      const detailBox = document.getElementById('detailBox');
       const detailInput = document.getElementById('serviceDetailInput');
+      const destBox = document.getElementById('destBox');
+      const destInput = document.getElementById('destInput');
+      const locBox = document.getElementById('locBox');
       const locInput = document.getElementById('locationInput');
 
       function clearTicketErr() {
         ticketError.textContent = '';
         ticketError.style.color = '#B42318';
-        detailInput.classList.remove('is-invalid');
-        locInput.classList.remove('is-invalid');
+        [detailInput, destInput, locInput, heroAllySelect, customStoreInput].forEach(el => el && el.classList.remove('is-invalid'));
       }
-      detailInput.addEventListener('input', clearTicketErr);
-      locInput.addEventListener('input', clearTicketErr);
-
-      const deliveryAllyRow = document.getElementById('deliveryAllyRow');
-      const heroAllySelect = document.getElementById('heroAllySelect');
+      [detailInput, destInput, locInput, heroAllySelect, customStoreInput].forEach(el => {
+        if (el) el.addEventListener('input', clearTicketErr);
+      });
+      if (heroAllySelect) {
+        heroAllySelect.addEventListener('change', () => {
+          clearTicketErr();
+          const isOther = heroAllySelect.value === '__otro__';
+          if (customStoreWrap) customStoreWrap.classList.toggle('hidden', !isOther);
+          if (isOther && customStoreInput) customStoreInput.focus();
+        });
+      }
 
       function selectHeroTab(name) {
         selectedService = name;
         clearTicketErr();
-        const isTraslado = name === 'Traslado';
+        const isMandadito = name === 'Mandadito';
         const isDelivery = name === 'Delivery';
+        const isEnvio = name === 'Envío Nacional';
+        const isTraslado = name === 'Traslado';
+
         ticketTabs.forEach(btn => {
           const active = btn.dataset.service === name;
           btn.classList.toggle('active', active);
           btn.setAttribute('aria-selected', String(active));
-          if (active && btn.dataset.ph) detailInput.placeholder = btn.dataset.ph;
         });
-        if (deliveryAllyRow) deliveryAllyRow.classList.toggle('hidden', !isDelivery);
+
+        // Show/hide tailored inputs per service
+        deliveryAllyRow.classList.toggle('hidden', !(isMandadito || isDelivery));
+        if (heroAllySelect && heroAllySelect.options[0]) {
+          heroAllySelect.options[0].textContent = isMandadito
+            ? '¿En qué negocio o lugar es el mandadito?'
+            : '¿De qué comercio aliado deseas pedir?';
+        }
+        if (customStoreWrap) {
+          customStoreWrap.classList.toggle('hidden', !(isMandadito || isDelivery) || heroAllySelect.value !== '__otro__');
+        }
+
         ticketInputs.classList.toggle('hidden', isTraslado);
+        ticketInputs.classList.toggle('single-col', isDelivery);
+        detailBox.classList.toggle('hidden', isDelivery || isTraslado);
+        destBox.classList.toggle('hidden', !isEnvio);
+        locBox.classList.toggle('ticket-row-full', isEnvio);
+
+        if (isMandadito) {
+          detailInput.placeholder = 'Descripción del mandadito';
+          locInput.placeholder = '¿Dónde te ubicas?';
+          ticketNote.textContent = 'Te cotizamos tu mandadito directo por WhatsApp';
+        } else if (isDelivery) {
+          locInput.placeholder = 'Tu ubicación en Barinas';
+          ticketNote.textContent = 'En WhatsApp te preguntaremos qué deseas pedir';
+        } else if (isEnvio) {
+          detailInput.placeholder = '¿Qué vas a enviar?';
+          destInput.placeholder = '¿A dónde lo vas a enviar? (MRW, Zoom, dirección…)';
+          locInput.placeholder = '¿Dónde te ubicas? (punto de retiro)';
+          ticketNote.textContent = 'Retiro y entrega a agencias o direcciones en Barinas';
+        } else {
+          ticketNote.textContent = 'Plataforma aliada de viajes urbanos';
+        }
+
         ticketDinoBox.classList.toggle('hidden', !isTraslado);
         ticketWaIcon.classList.toggle('hidden', isTraslado);
-        ticketNote.textContent = isTraslado ? 'Plataforma aliada de viajes urbanos' : (isDelivery ? 'Elige un comercio aliado y marca tu mapa' : 'Te cotizamos directo por WhatsApp');
         ticketSubmitTxt.textContent = isTraslado ? 'Ir a DinoDrivers ↗' : 'Cotizar por WhatsApp';
         document.cookie = `rappi_pref_tab=${encodeURIComponent(name)}; Max-Age=15552000; Path=/; SameSite=Lax`;
       }
+      selectHeroTab('Mandadito');
+
       window.rappiSelectDeliveryAlly = function (allyName) {
         selectHeroTab('Delivery');
         if (heroAllySelect) {
           const match = Array.from(heroAllySelect.options).find(o => o.value === allyName);
-          if (match) heroAllySelect.value = allyName;
+          if (match) {
+            heroAllySelect.value = allyName;
+            if (customStoreWrap) customStoreWrap.classList.add('hidden');
+          }
         }
         document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => detailInput.focus(), 350);
+        setTimeout(() => locInput.focus(), 350);
       };
       ticketTabs.forEach(btn => btn.addEventListener('click', () => selectHeroTab(btn.dataset.service)));
+
+      function getChosenStore() {
+        if (!heroAllySelect) return '';
+        if (heroAllySelect.value === '__otro__') return customStoreInput ? customStoreInput.value.trim() : '';
+        return heroAllySelect.value.trim();
+      }
 
       document.getElementById('quickOrderForm').addEventListener('submit', e => {
         e.preventDefault();
@@ -2255,36 +2330,73 @@
           window.open(DINO_URL, '_blank', 'noopener,noreferrer');
           return;
         }
-        const detalle = detailInput.value.trim();
         const ubicacion = locInput.value.trim();
-        const comercio = (selectedService === 'Delivery' && heroAllySelect) ? heroAllySelect.value.trim() : '';
-        if (!detalle || !ubicacion) {
-          detailInput.classList.toggle('is-invalid', !detalle);
-          locInput.classList.toggle('is-invalid', !ubicacion);
-          ticketError.style.color = '#B42318';
-          ticketError.textContent = !detalle && !ubicacion
-            ? 'Indícanos qué servicio necesitas y marca o escribe tu ubicación en Barinas.'
-            : (!detalle ? 'Describe brevemente qué necesitas pedir, retirar o enviar.' : 'Indica tu sector o elige tu punto en el mapa de Google Maps.');
-          (!detalle ? detailInput : locInput).focus();
-          return;
-        }
-        clearTicketErr();
         const mapLink = typeof window.rappiBuildMapsLink === 'function' ? window.rappiBuildMapsLink(locInput) : '';
-        const storeLine = comercio ? `\n• Comercio aliado: ${comercio}` : '';
-        const mapLine = mapLink ? `\n• Google Maps: ${mapLink}` : '';
-        const msg = `Hola Rappi Drivers, quiero cotizar el servicio de ${selectedService}: ${detalle}.${storeLine}\n• Me encuentro en: ${ubicacion}${mapLine}`;
-        ticketError.style.color = '#169C46';
-        ticketError.innerHTML = successHtml('Abriendo WhatsApp con tu cotización y mapa listos para enviar.');
-        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-      });
+        const mapLine = mapLink ? `
+• Google Maps: ${mapLink}` : '';
+        let msg = '';
 
-      document.querySelectorAll('.ally-tile[data-quote-cat]').forEach(card => {
-        card.addEventListener('click', () => {
-          selectHeroTab(card.dataset.quoteCat);
-          detailInput.value = card.dataset.quoteTxt || '';
-          document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
-          setTimeout(() => locInput.focus(), 350);
-        });
+        if (selectedService === 'Mandadito') {
+          const negocio = getChosenStore();
+          const detalle = detailInput.value.trim();
+          const needCustom = heroAllySelect.value === '__otro__' && !negocio;
+          if (!negocio || !detalle || !ubicacion) {
+            if (!negocio) (needCustom ? customStoreInput : heroAllySelect).classList.add('is-invalid');
+            if (!detalle) detailInput.classList.add('is-invalid');
+            if (!ubicacion) locInput.classList.add('is-invalid');
+            ticketError.style.color = '#B42318';
+            ticketError.textContent = !negocio
+              ? (needCustom ? 'Escribe el nombre del negocio o lugar para tu mandadito.' : 'Selecciona el negocio o elige "Otro" para escribir el nombre.')
+              : (!detalle ? 'Describe brevemente el mandadito que necesitas.' : 'Indica dónde te ubicas o márcalo en el mapa.');
+            (!negocio ? (needCustom ? customStoreInput : heroAllySelect) : (!detalle ? detailInput : locInput)).focus();
+            return;
+          }
+          msg = `Hola Rappi Drivers, necesito un Mandadito:
+• Negocio / lugar: ${negocio}
+• Descripción: ${detalle}
+• Mi ubicación: ${ubicacion}${mapLine}`;
+        } else if (selectedService === 'Delivery') {
+          const lugar = getChosenStore();
+          const needCustom = heroAllySelect.value === '__otro__' && !lugar;
+          if (!lugar || !ubicacion) {
+            if (!lugar) (needCustom ? customStoreInput : heroAllySelect).classList.add('is-invalid');
+            if (!ubicacion) locInput.classList.add('is-invalid');
+            ticketError.style.color = '#B42318';
+            ticketError.textContent = !lugar
+              ? (needCustom ? 'Escribe el nombre del comercio donde deseas pedir.' : 'Selecciona el comercio o lugar para tu delivery.')
+              : 'Indica tu ubicación o márcala en el mapa.';
+            (!lugar ? (needCustom ? customStoreInput : heroAllySelect) : locInput).focus();
+            return;
+          }
+          msg = `Hola Rappi Drivers, quiero pedir un Delivery:
+• Comercio / lugar: ${lugar}
+• Mi ubicación: ${ubicacion}${mapLine}
+Quedo atento para indicarles qué deseo pedir.`;
+        } else {
+          // Envío Nacional
+          const que = detailInput.value.trim();
+          const donde = destInput.value.trim();
+          if (!que || !donde || !ubicacion) {
+            if (!que) detailInput.classList.add('is-invalid');
+            if (!donde) destInput.classList.add('is-invalid');
+            if (!ubicacion) locInput.classList.add('is-invalid');
+            ticketError.style.color = '#B42318';
+            ticketError.textContent = !que
+              ? 'Indica qué vas a enviar.'
+              : (!donde ? 'Indica a dónde lo vas a enviar (agencia o dirección).' : 'Indica dónde te ubicas para retirar el paquete.');
+            (!que ? detailInput : (!donde ? destInput : locInput)).focus();
+            return;
+          }
+          msg = `Hola Rappi Drivers, quiero cotizar un Envío:
+• Qué voy a enviar: ${que}
+• Destino / agencia: ${donde}
+• Mi ubicación (retiro): ${ubicacion}${mapLine}`;
+        }
+
+        clearTicketErr();
+        ticketError.style.color = '#169C46';
+        ticketError.innerHTML = successHtml('Abriendo WhatsApp con todos los datos listos para enviar.');
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
 
       // Single Interactive Services Panel

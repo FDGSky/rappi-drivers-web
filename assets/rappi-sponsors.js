@@ -111,7 +111,7 @@
       sel.replaceChildren();
       const def = document.createElement('option');
       def.value = '';
-      def.textContent = 'Elige un comercio aliado de Barinas…';
+      def.textContent = 'Selecciona el negocio o comercio…';
       sel.appendChild(def);
       deliveryAllies.forEach(a => {
         const opt = document.createElement('option');
@@ -120,8 +120,8 @@
         sel.appendChild(opt);
       });
       const other = document.createElement('option');
-      other.value = 'Otro comercio en Barinas';
-      other.textContent = 'Otro comercio en Barinas (escríbelo abajo)';
+      other.value = '__otro__';
+      other.textContent = 'Otro negocio o lugar (escribir nombre)…';
       sel.appendChild(other);
     });
 

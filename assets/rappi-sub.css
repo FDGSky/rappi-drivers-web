@@ -836,15 +836,19 @@ dialog.legal-modal[open] {
 
 
 /* ===== MAP PICKER, DELIVERY ALLY SELECT, SPONSORS DIRECTORY & FUNCTIONAL COOKIES ===== */
-.input-box-map { padding-right: 6px !important; }
+.input-box-map { position: relative; }
+.input-box-map input { padding-right: 88px !important; }
 .map-trigger-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  flex-shrink: 0;
-  min-height: 34px;
+  height: 34px;
   padding: 0 10px;
-  border-radius: 6px;
+  border-radius: 5px;
   border: 2px solid var(--ink, #14110A);
   background: var(--yellow, #FFD400);
   color: var(--ink, #14110A);
@@ -853,11 +857,15 @@ dialog.legal-modal[open] {
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.12s ease, background-color 0.12s ease;
+  transition: background-color 0.12s ease;
 }
-.map-trigger-btn:hover { background: #F0C600; transform: translate(-1px, -1px); }
-.input-box.has-map-pin { border-color: #169C46 !important; background: #F0FDF4 !important; }
-.input-box.has-map-pin .map-trigger-btn { background: #169C46; color: #FFFFFF; border-color: #14110A; }
+.map-trigger-btn:hover { background: #F0C600; }
+.input-box-map.has-map-pin input { border-color: #169C46 !important; background: #F0FDF4 !important; }
+.input-box-map.has-map-pin .map-trigger-btn { background: #169C46; color: #FFFFFF; border-color: #14110A; }
+.ticket-inputs.single-col { grid-template-columns: 1fr !important; }
+.ticket-row-full { grid-column: 1 / -1; }
+.hidden { display: none !important; }
+.custom-store-wrap { margin-top: 8px; }
 
 .delivery-ally-row {
   margin-bottom: 10px;

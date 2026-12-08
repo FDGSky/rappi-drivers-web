@@ -99,23 +99,33 @@
               <button type="button" class="ticket-tab" data-service="Traslado" data-ph="" role="tab" aria-selected="false">Traslados</button>
             </div>
 
-            <div class="delivery-ally-row hidden" id="mAllyRow">
-              <label class="skip-link" for="mAllySelect">Comercio aliado de Rappi Drivers</label>
+            <div class="delivery-ally-row" id="mAllyRow">
+              <label class="skip-link" for="mAllySelect">Negocio o comercio aliado</label>
               <select id="mAllySelect" class="delivery-ally-select" data-delivery-ally-select>
-                <option value="">Elige un comercio aliado de Barinas…</option>
+                <option value="">Selecciona el negocio o comercio…</option>
               </select>
+              <div class="input-box custom-store-wrap hidden" id="mCustomStoreWrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9h16v11H4V9Z"/><path d="M9 20v-6h6v6"/></svg>
+                <label class="skip-link" for="mCustomStore">Nombre del negocio o lugar</label>
+                <input id="mCustomStore" type="text" placeholder="Escribe el nombre del negocio o lugar">
+              </div>
             </div>
 
             <div class="ticket-inputs" id="mInputs">
-              <div class="input-box">
+              <div class="input-box" id="mDetailBox">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
-                <label class="skip-link" for="mDetail">¿Qué servicio quieres?</label>
-                <input id="mDetail" type="text" required placeholder="¿Qué servicio quieres?">
+                <label class="skip-link" for="mDetail">Descripción del servicio</label>
+                <input id="mDetail" type="text" placeholder="Descripción del mandadito">
               </div>
-              <div class="input-box input-box-map">
+              <div class="input-box hidden" id="mDestBox">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <label class="skip-link" for="mDest">¿A dónde lo vas a enviar?</label>
+                <input id="mDest" type="text" placeholder="¿A dónde lo vas a enviar? (MRW, Zoom, dirección…)">
+              </div>
+              <div class="input-box input-box-map" id="mLocBox">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7 11.5 7.3 11.8a1 1 0 0 0 1.4 0C13 21.5 20 15.4 20 10a8 8 0 0 0-8-8Z"/></svg>
-                <label class="skip-link" for="mLoc">Tu sector en Barinas</label>
-                <input id="mLoc" type="text" required placeholder="¿Dónde te encuentras?">
+                <label class="skip-link" for="mLoc">¿Dónde te ubicas?</label>
+                <input id="mLoc" type="text" placeholder="¿Dónde te ubicas?">
                 <button type="button" class="map-trigger-btn" data-open-map="mLoc" aria-label="Elegir ubicación en el mapa de Google Maps">📍 Mapa</button>
               </div>
             </div>
@@ -255,69 +265,125 @@
   <script src="./assets/rappi-common.js"></script>
   <script>
     (function () {
+      const WA = '584221808998';
+      const DINO = 'https://fdgsky.github.io/dino-drivers-web/';
       let svc = 'Mandadito';
       const tabs = document.querySelectorAll('.ticket-tab');
-      const inputsWrap = document.getElementById('mInputs');
-      const dinoBox = document.getElementById('mDinoBox');
-      const noteEl = document.getElementById('mNote');
-      const submitTxt = document.getElementById('mSubmitTxt');
-      const waIcon = document.getElementById('mWaIcon');
-      const errEl = document.getElementById('mError');
-      const detailInput = document.getElementById('mDetail');
-      const locInput = document.getElementById('mLoc');
+      const mAllyRow = document.getElementById('mAllyRow');
+      const mAllySelect = document.getElementById('mAllySelect');
+      const mCustomWrap = document.getElementById('mCustomStoreWrap');
+      const mCustom = document.getElementById('mCustomStore');
+      const mInputs = document.getElementById('mInputs');
+      const mDetailBox = document.getElementById('mDetailBox');
+      const mDetail = document.getElementById('mDetail');
+      const mDestBox = document.getElementById('mDestBox');
+      const mDest = document.getElementById('mDest');
+      const mLocBox = document.getElementById('mLocBox');
+      const mLoc = document.getElementById('mLoc');
+      const mDinoBox = document.getElementById('mDinoBox');
+      const mNote = document.getElementById('mNote');
+      const mSubmitTxt = document.getElementById('mSubmitTxt');
+      const mWaIcon = document.getElementById('mWaIcon');
+      const mErr = document.getElementById('mError');
 
       function clearErr() {
-        errEl.textContent = '';
-        detailInput.classList.remove('is-invalid');
-        locInput.classList.remove('is-invalid');
+        mErr.textContent = '';
+        mErr.style.color = '#B42318';
+        [mDetail, mDest, mLoc, mAllySelect, mCustom].forEach(el => el && el.classList.remove('is-invalid'));
       }
-      detailInput.addEventListener('input', clearErr);
-      locInput.addEventListener('input', clearErr);
-
-      tabs.forEach(btn => {
-        btn.addEventListener('click', () => {
-          svc = btn.dataset.service;
+      [mDetail, mDest, mLoc, mAllySelect, mCustom].forEach(el => el && el.addEventListener('input', clearErr));
+      if (mAllySelect) {
+        mAllySelect.addEventListener('change', () => {
           clearErr();
-          const isTraslado = svc === 'Traslado';
-          tabs.forEach(b => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-selected', String(active));
-          });
-          if (btn.dataset.ph) detailInput.placeholder = btn.dataset.ph;
-          inputsWrap.classList.toggle('hidden', isTraslado);
-          dinoBox.classList.toggle('hidden', !isTraslado);
-          waIcon.classList.toggle('hidden', isTraslado);
-          noteEl.textContent = isTraslado ? 'Plataforma aliada de viajes urbanos' : 'Pago Móvil, efectivo o transferencia';
-          submitTxt.textContent = isTraslado ? 'Ir a DinoDrivers ↗' : 'Cotizar por WhatsApp';
+          const isOther = mAllySelect.value === '__otro__';
+          mCustomWrap.classList.toggle('hidden', !isOther);
+          if (isOther) mCustom.focus();
         });
-      });
+      }
 
-      document.getElementById('mForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (svc === 'Traslado') {
-          window.open(window.RAPPI_DINO_URL, '_blank', 'noopener,noreferrer');
-          return;
+      function selectTab(name) {
+        svc = name;
+        clearErr();
+        const isM = name === 'Mandadito', isD = name === 'Delivery', isE = name === 'Envío Nacional', isT = name === 'Traslado';
+        tabs.forEach(b => {
+          const on = b.dataset.service === name;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        mAllyRow.classList.toggle('hidden', !(isM || isD));
+        if (mAllySelect.options[0]) {
+          mAllySelect.options[0].textContent = isM ? '¿En qué negocio o lugar es el mandadito?' : '¿De qué comercio aliado deseas pedir?';
         }
-        const det = detailInput.value.trim();
-        const loc = locInput.value.trim();
-        if (!det || !loc) {
-          detailInput.classList.toggle('is-invalid', !det);
-          locInput.classList.toggle('is-invalid', !loc);
-          errEl.style.color = '#B42318';
-          errEl.textContent = !det && !loc
-            ? 'Indica qué servicio necesitas y en qué sector de Barinas te encuentras.'
-            : (!det ? 'Describe brevemente qué necesitas comprar, retirar o enviar.' : 'Indica tu sector o punto de referencia en Barinas.');
-          (!det ? detailInput : locInput).focus();
-          return;
+        mCustomWrap.classList.toggle('hidden', !(isM || isD) || mAllySelect.value !== '__otro__');
+        mInputs.classList.toggle('hidden', isT);
+        mInputs.classList.toggle('single-col', isD);
+        mDetailBox.classList.toggle('hidden', isD || isT);
+        mDestBox.classList.toggle('hidden', !isE);
+        mLocBox.classList.toggle('ticket-row-full', isE);
+        if (isM) { mDetail.placeholder = 'Descripción del mandadito'; mLoc.placeholder = '¿Dónde te ubicas?'; mNote.textContent = 'Pago Móvil, efectivo o transferencia'; }
+        else if (isD) { mLoc.placeholder = 'Tu ubicación en Barinas'; mNote.textContent = 'En WhatsApp te preguntaremos qué deseas pedir'; }
+        else if (isE) { mDetail.placeholder = '¿Qué vas a enviar?'; mLoc.placeholder = '¿Dónde te ubicas? (punto de retiro)'; mNote.textContent = 'Retiro y entrega a agencias o direcciones en Barinas'; }
+        else { mNote.textContent = 'Plataforma aliada de viajes urbanos'; }
+        mDinoBox.classList.toggle('hidden', !isT);
+        mWaIcon.classList.toggle('hidden', isT);
+        mSubmitTxt.textContent = isT ? 'Ir a DinoDrivers ↗' : 'Cotizar por WhatsApp';
+      }
+      tabs.forEach(b => b.addEventListener('click', () => selectTab(b.dataset.service)));
+      selectTab('Mandadito');
+
+      document.getElementById('mandaditoForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (svc === 'Traslado') { window.open(DINO, '_blank', 'noopener,noreferrer'); return; }
+        const loc = mLoc.value.trim();
+        const mLink = typeof window.rappiBuildMapsLink === 'function' ? window.rappiBuildMapsLink(mLoc) : '';
+        const mapLine = mLink ? `
+• Google Maps: ${mLink}` : '';
+        const store = mAllySelect.value === '__otro__' ? mCustom.value.trim() : mAllySelect.value.trim();
+        let msg = '';
+        if (svc === 'Mandadito') {
+          const det = mDetail.value.trim();
+          const needC = mAllySelect.value === '__otro__' && !store;
+          if (!store || !det || !loc) {
+            if (!store) (needC ? mCustom : mAllySelect).classList.add('is-invalid');
+            if (!det) mDetail.classList.add('is-invalid');
+            if (!loc) mLoc.classList.add('is-invalid');
+            mErr.textContent = !store ? 'Selecciona el negocio o escribe su nombre.' : (!det ? 'Describe el mandadito.' : 'Indica tu ubicación o márcala en el mapa.');
+            return;
+          }
+          msg = `Hola Rappi Drivers, necesito un Mandadito:
+• Negocio / lugar: ${store}
+• Descripción: ${det}
+• Mi ubicación: ${loc}${mapLine}`;
+        } else if (svc === 'Delivery') {
+          const needC = mAllySelect.value === '__otro__' && !store;
+          if (!store || !loc) {
+            if (!store) (needC ? mCustom : mAllySelect).classList.add('is-invalid');
+            if (!loc) mLoc.classList.add('is-invalid');
+            mErr.textContent = !store ? 'Selecciona el comercio o escribe su nombre.' : 'Indica tu ubicación o márcala en el mapa.';
+            return;
+          }
+          msg = `Hola Rappi Drivers, quiero pedir un Delivery:
+• Comercio / lugar: ${store}
+• Mi ubicación: ${loc}${mapLine}
+Quedo atento para indicarles qué deseo pedir.`;
+        } else {
+          const que = mDetail.value.trim(), dest = mDest.value.trim();
+          if (!que || !dest || !loc) {
+            if (!que) mDetail.classList.add('is-invalid');
+            if (!dest) mDest.classList.add('is-invalid');
+            if (!loc) mLoc.classList.add('is-invalid');
+            mErr.textContent = !que ? 'Indica qué vas a enviar.' : (!dest ? 'Indica a dónde lo vas a enviar.' : 'Indica tu ubicación para el retiro.');
+            return;
+          }
+          msg = `Hola Rappi Drivers, quiero cotizar un Envío:
+• Qué voy a enviar: ${que}
+• Destino / agencia: ${dest}
+• Mi ubicación (retiro): ${loc}${mapLine}`;
         }
         clearErr();
-        const mAlly = (svc === 'Delivery' && document.getElementById('mAllySelect')) ? document.getElementById('mAllySelect').value.trim() : '';
-        const mLink = typeof window.rappiBuildMapsLink === 'function' ? window.rappiBuildMapsLink(mLoc) : '';
-        const msg = `Hola Rappi Drivers, quiero cotizar el servicio de ${svc}: ${det}.${mAlly ? '\n• Comercio aliado: ' + mAlly : ''}\n• Me encuentro en: ${loc}${mLink ? '\n• Google Maps: ' + mLink : ''}`;
-        errEl.style.color = '#169C46';
-        errEl.innerHTML = window.rappiSuccessHtml ? window.rappiSuccessHtml('Abriendo WhatsApp con tu cotización lista para enviar.') : 'Abriendo WhatsApp con tu cotización…';
-        window.open(`https://wa.me/${window.RAPPI_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        mErr.style.color = '#169C46';
+        mErr.textContent = '✓ Abriendo WhatsApp con tu cotización lista para enviar.';
+        window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
     })();
   </script>
