@@ -99,16 +99,24 @@
               <button type="button" class="ticket-tab" data-service="Traslado" data-ph="" role="tab" aria-selected="false">Traslados</button>
             </div>
 
+            <div class="delivery-ally-row hidden" id="mAllyRow">
+              <label class="skip-link" for="mAllySelect">Comercio aliado de Rappi Drivers</label>
+              <select id="mAllySelect" class="delivery-ally-select" data-delivery-ally-select>
+                <option value="">Elige un comercio aliado de Barinas…</option>
+              </select>
+            </div>
+
             <div class="ticket-inputs" id="mInputs">
               <div class="input-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
                 <label class="skip-link" for="mDetail">¿Qué servicio quieres?</label>
                 <input id="mDetail" type="text" required placeholder="¿Qué servicio quieres?">
               </div>
-              <div class="input-box">
+              <div class="input-box input-box-map">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7 11.5 7.3 11.8a1 1 0 0 0 1.4 0C13 21.5 20 15.4 20 10a8 8 0 0 0-8-8Z"/></svg>
                 <label class="skip-link" for="mLoc">Tu sector en Barinas</label>
                 <input id="mLoc" type="text" required placeholder="¿Dónde te encuentras?">
+                <button type="button" class="map-trigger-btn" data-open-map="mLoc" aria-label="Elegir ubicación en el mapa de Google Maps">📍 Mapa</button>
               </div>
             </div>
 
@@ -239,7 +247,7 @@
 
       <div class="footer-bottom">
         <span>© <span id="yearNow">2026</span> Rappi Drivers, C.A. · Barinas, Venezuela</span>
-        <button type="button" class="footer-cookie-btn" data-modal="modalCookies">0 cookies de rastreo · Política de Cookies</button>
+        <button type="button" class="footer-cookie-btn" data-modal="modalCookies">Política de Cookies</button>
       </div>
     </div>
   </footer>
@@ -304,12 +312,16 @@
           return;
         }
         clearErr();
-        const msg = `Hola Rappi Drivers, quiero cotizar el servicio de ${svc}: ${det}.\n• Me encuentro en: ${loc}`;
+        const mAlly = (svc === 'Delivery' && document.getElementById('mAllySelect')) ? document.getElementById('mAllySelect').value.trim() : '';
+        const mLink = typeof window.rappiBuildMapsLink === 'function' ? window.rappiBuildMapsLink(mLoc) : '';
+        const msg = `Hola Rappi Drivers, quiero cotizar el servicio de ${svc}: ${det}.${mAlly ? '\n• Comercio aliado: ' + mAlly : ''}\n• Me encuentro en: ${loc}${mLink ? '\n• Google Maps: ' + mLink : ''}`;
         errEl.style.color = '#169C46';
         errEl.innerHTML = window.rappiSuccessHtml ? window.rappiSuccessHtml('Abriendo WhatsApp con tu cotización lista para enviar.') : 'Abriendo WhatsApp con tu cotización…';
         window.open(`https://wa.me/${window.RAPPI_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
     })();
   </script>
+  <script src="./assets/rappi-map.js" defer></script>
+  <script src="./assets/rappi-sponsors.js" defer></script>
 </body>
 </html>

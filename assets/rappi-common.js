@@ -167,7 +167,7 @@
     <div class="modal-body">
       <p><strong>¿Este sitio instala cookies de rastreo? No.</strong></p>
       <ul>
-        <li><strong>0 cookies propias ni de terceros:</strong> este sitio web informativo no instala cookies publicitarias, analíticas ni de seguimiento (sin píxeles de Meta ni Google Analytics).</li>
+        <li><strong>Cookies propias funcionales:</strong> Rappi Drivers utiliza cookies propias de preferencias (<code>rappi_cookie_consent</code>, <code>rappi_pref_tab</code> y <code>rappi_last_loc</code>) para recordar tu servicio frecuente y ubicación en el mapa.</li>
         <li><strong>Sin rastreo local:</strong> no guardamos perfiles de navegación ni identificadores comerciales en tu dispositivo.</li>
         <li><strong>Enlaces externos:</strong> al hacer clic para abrir WhatsApp, Google Play, App Store o redes sociales, esas plataformas aplican sus propias políticas de cookies.</li>
       </ul>
