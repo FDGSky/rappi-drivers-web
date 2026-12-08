@@ -1,6 +1,7 @@
 (function () {
   const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.virtech.rappidrivers.client';
   const IOS_URL = 'https://apps.apple.com/app/rappi-drivers/id6823273016';
+  const PAGE_SIZE = 11;
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -8,8 +9,8 @@
   }
 
   function initials(name) {
-    const words = String(name || '').split(/[\s·.]+/).filter(Boolean);
-    const core = words.filter(w => !['de', 'del', 'la', 'el', 'en', 'los', 'pizzería', 'carnicería', 'bodegón'].includes(w.toLowerCase()));
+    const words = String(name || '').split(/[\s·.()]+/).filter(Boolean);
+    const core = words.filter(w => !['de', 'del', 'la', 'el', 'en', 'los', 'pizzería', 'carnicería', 'bodegón', 'restaurante', 'restobar', 'panadería', 'heladería', 'distribuidora', 'zapatería'].includes(w.toLowerCase()));
     const src = core.length ? core : words;
     return src.length === 1 ? src[0].slice(0, 2).toUpperCase() : (src[0][0] + src[1][0]).toUpperCase();
   }
@@ -105,38 +106,77 @@
       return;
     }
 
-    // 1. Populate Hero Delivery Ally Selector (index.html & mandadito.html)
+    // 1. Populate Hero Mandadito & Delivery Ally Selectors (sorted neatly + Otro)
     const deliveryAllies = allies.filter(a => a.enDelivery !== false);
     document.querySelectorAll('[data-delivery-ally-select]').forEach(sel => {
+      const firstTxt = (sel.options[0] && sel.options[0].textContent) || 'Selecciona el negocio o comercio…';
       sel.replaceChildren();
       const def = document.createElement('option');
       def.value = '';
-      def.textContent = 'Selecciona el negocio o comercio…';
+      def.textContent = firstTxt;
       sel.appendChild(def);
+      const other = document.createElement('option');
+      other.value = '__otro__';
+      other.textContent = 'Otro negocio o lugar (escribir nombre)…';
+      sel.appendChild(other);
       deliveryAllies.forEach(a => {
         const opt = document.createElement('option');
         opt.value = a.nombre;
         opt.textContent = `${a.nombre} · ${a.rubro}`;
         sel.appendChild(opt);
       });
-      const other = document.createElement('option');
-      other.value = '__otro__';
-      other.textContent = 'Otro negocio o lugar (escribir nombre)…';
-      sel.appendChild(other);
     });
 
-    // 2. Render Classified Sponsors / Aliados Directory (#comercios-aliados)
+    // 2. Render Classified Sponsors / Aliados Directory with Search + Show More
     const pillsWrap = document.getElementById('sponsorFilterPills');
     const gridWrap = document.getElementById('sponsorsDirectoryGrid');
     if (!pillsWrap || !gridWrap) return;
 
+    // Insert instant search input right before category pills
+    let searchEl = document.getElementById('sponsorSearchInput');
+    if (!searchEl) {
+      const bar = document.createElement('div');
+      bar.className = 'sponsor-search-bar';
+      bar.innerHTML = `
+        <input id="sponsorSearchInput" type="search" placeholder="Buscar entre los ${allies.length} aliados y sponsors de Barinas…" aria-label="Buscar aliado o sponsor en Barinas">
+        <span id="sponsorCountBadge" class="sp-count-badge">${allies.length} aliados</span>
+      `;
+      pillsWrap.parentNode.insertBefore(bar, pillsWrap);
+      searchEl = document.getElementById('sponsorSearchInput');
+    }
+    const countBadge = document.getElementById('sponsorCountBadge');
+
+    let moreWrap = document.getElementById('sponsorMoreWrap');
+    if (!moreWrap) {
+      moreWrap = document.createElement('div');
+      moreWrap.id = 'sponsorMoreWrap';
+      moreWrap.className = 'sp-more-wrap';
+      gridWrap.parentNode.insertBefore(moreWrap, gridWrap.nextSibling);
+    }
+
     const cats = ['Todos', ...Array.from(new Set(allies.map(a => a.categoria).filter(Boolean)))];
     let activeCat = 'Todos';
+    let query = '';
+    let expanded = false;
+
+    function norm(t) {
+      return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
 
     function renderGrid() {
-      const list = activeCat === 'Todos' ? allies : allies.filter(a => a.categoria === activeCat);
+      const q = norm(query.trim());
+      const filtered = allies.filter(a => {
+        if (activeCat !== 'Todos' && a.categoria !== activeCat) return false;
+        if (!q) return true;
+        return norm(a.nombre).includes(q) || norm(a.rubro).includes(q) || norm(a.categoria).includes(q) || norm(a.instagram).includes(q);
+      });
+      if (countBadge) countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'aliado' : 'aliados'}`;
+
+      const showAll = expanded || Boolean(q) || activeCat !== 'Todos';
+      const visible = showAll ? filtered : filtered.slice(0, PAGE_SIZE);
+
       gridWrap.replaceChildren();
-      list.forEach((a, idx) => {
+      visible.forEach((a, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'ally-tile sponsor-card';
@@ -157,20 +197,46 @@
         gridWrap.appendChild(btn);
       });
 
-      // Keep "Suma tu negocio" CTA card at the end
       const join = document.createElement('a');
       join.href = '#aliados';
       join.className = 'ally-tile ally-tile-cta';
       join.innerHTML = `
         <div class="ally-top">
           <span class="ally-icon" aria-hidden="true">+</span>
-          <span class="ally-num">${String(list.length + 1).padStart(2, '0')}</span>
+          <span class="ally-num">${String(visible.length + 1).padStart(2, '0')}</span>
         </div>
         <strong>Suma tu negocio</strong>
         <span class="ally-desc">Registra tu marca como aliado o sponsor en Barinas</span>
       `;
       gridWrap.appendChild(join);
+
+      moreWrap.replaceChildren();
+      if (!showAll && filtered.length > PAGE_SIZE) {
+        const rem = filtered.length - PAGE_SIZE;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-ink';
+        btn.textContent = `Ver todos los aliados (+${rem} comercios más)`;
+        btn.addEventListener('click', () => { expanded = true; renderGrid(); });
+        moreWrap.appendChild(btn);
+      } else if (expanded && !q && activeCat === 'Todos' && filtered.length > PAGE_SIZE) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-ink';
+        btn.textContent = 'Mostrar menos aliados ▴';
+        btn.addEventListener('click', () => {
+          expanded = false;
+          renderGrid();
+          document.getElementById('comercios-aliados').scrollIntoView({ behavior: 'smooth' });
+        });
+        moreWrap.appendChild(btn);
+      }
     }
+
+    searchEl.addEventListener('input', () => {
+      query = searchEl.value;
+      renderGrid();
+    });
 
     pillsWrap.replaceChildren();
     cats.forEach(cat => {
