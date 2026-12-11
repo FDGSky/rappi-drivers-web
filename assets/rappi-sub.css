@@ -1,37 +1,39 @@
-/* Rappi Drivers — Shared Neo-Tactile Street Poster Design System (Subpages) */
+/* Rappi Drivers — Shared DinoDrivers Style + Rappi Brand Kit Palette (Subpages) */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
 :root {
-  --paper: #FBF9F2;
-  --paper-2: #F2EEE0;
+  --paper: #FFFFFF;
+  --paper-2: #F7FAF0;
   --white: #FFFFFF;
-  --yellow: #FFD400;
-  --yellow-deep: #F0C600;
-  --yellow-tint: #FFF5BD;
-  --ink: #14110A;
-  --ink-2: #2C2618;
-  --muted: #58513F;
-  --line: #14110A;
-  --line-soft: rgba(20, 17, 10, 0.16);
-  --wa: #169C46;
-  --wa-hover: #118239;
+  --yellow: #C3E664;
+  --yellow-deep: #B2D94D;
+  --yellow-tint: #EDF5DA;
+  --ink: #1D230F;
+  --ink-2: #36401C;
+  --muted: #5C634C;
+  --line: rgba(29, 35, 15, 0.14);
+  --line-soft: rgba(29, 35, 15, 0.10);
+  --wa: #D9381E;
+  --wa-hover: #B92C14;
   --err: #B42318;
-  --shadow-hard: 4px 4px 0 #14110A;
-  --shadow-hard-lg: 7px 7px 0 #14110A;
-  --shadow-yellow: 5px 5px 0 #FFD400;
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --max: 1220px;
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --shadow-hard: 0 12px 36px rgba(29, 35, 15, 0.06);
+  --shadow-hard-lg: 0 24px 64px rgba(29, 35, 15, 0.10);
+  --shadow-yellow: 0 8px 22px rgba(140, 149, 48, 0.24);
+  --radius-xs: 999px;
+  --radius-sm: 18px;
+  --radius-md: 26px;
+  --max: 1200px;
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 108px; overflow-x: clip; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.58;
   color: var(--ink);
   background: var(--paper);
   overflow-x: clip;
@@ -41,184 +43,147 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font-family: inherit; font-size: 15px; }
 
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+:focus-visible { outline: 2.5px solid var(--wa); outline-offset: 3px; }
 .on-dark :focus-visible, .site-footer :focus-visible, .hero :focus-visible { outline-color: var(--yellow); }
 
 .skip-link {
   position: absolute; left: -9999px; top: 12px; z-index: 999;
-  background: var(--yellow); color: var(--ink); border: 2px solid var(--ink);
-  padding: 10px 16px; font-weight: 800; font-size: 14px; border-radius: var(--radius-xs);
+  background: var(--ink); color: var(--white);
+  padding: 10px 18px; font-weight: 700; font-size: 14px; border-radius: 999px;
 }
 .skip-link:focus { left: 16px; }
-.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-section[id] { scroll-margin-top: 84px; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+section[id] { scroll-margin-top: 100px; }
 .hidden { display: none !important; }
 
-/* ===== NEO-TACTILE URBAN HEADER (IDENTICAL TO INDEX.HTML) ===== */
+/* ===== FROSTED GLASS HEADER (SUBPAGES — HARMONIZED WITH DINODRIVERS) ===== */
 .site-header {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 140;
-  background: linear-gradient(180deg, rgba(20, 17, 10, 0.90) 0%, rgba(20, 17, 10, 0.25) 100%);
-  border-bottom: 2px solid transparent;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(29, 35, 15, 0.08);
+  transition: background-color 0.22s ease-out, box-shadow 0.22s ease-out;
 }
 .site-header.scrolled,
 .site-header.header-solid {
-  background: var(--paper);
-  border-bottom-color: var(--ink);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 32px rgba(29, 35, 15, 0.08);
 }
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 76px;
+  min-height: 74px;
 }
-.brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
 .brand img {
-  width: 44px; height: 44px;
-  border-radius: var(--radius-xs);
+  width: 40px; height: 40px;
+  border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--yellow);
-  background: var(--ink);
-}
-.site-header.scrolled .brand img,
-.site-header.header-solid .brand img {
-  border-color: var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-name {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 19px;
-  letter-spacing: -0.025em;
-  color: var(--white);
-  transition: color 0.18s ease;
+  font-size: 18.5px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 .brand-city {
   font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--yellow);
-  transition: color 0.18s ease;
+  font-weight: 600;
+  color: #5D651B;
 }
-.site-header.scrolled .brand-name,
-.site-header.header-solid .brand-name { color: var(--ink); }
-.site-header.scrolled .brand-city,
-.site-header.header-solid .brand-city { color: var(--muted); }
 
-.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links { display: flex; align-items: center; gap: 2px; }
 .nav-links a {
-  padding: 8px 14px;
-  border-radius: var(--radius-xs);
+  padding: 9px 15px;
+  border-radius: 999px;
   font-size: 14.5px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+  color: var(--ink-2);
   min-height: 42px;
   display: inline-flex;
   align-items: center;
-  border: 2px solid transparent;
-  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  transition: background 0.16s ease-out, color 0.16s ease-out;
 }
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
-  background: rgba(255, 212, 0, 0.18);
-  border-color: rgba(255, 212, 0, 0.55);
-  color: var(--yellow);
-}
-.site-header.scrolled .nav-links a,
-.site-header.header-solid .nav-links a { color: var(--ink); }
-.site-header.scrolled .nav-links a:hover,
-.site-header.scrolled .nav-links a[aria-current="page"],
-.site-header.header-solid .nav-links a:hover,
-.site-header.header-solid .nav-links a[aria-current="page"] {
-  background: var(--yellow);
-  border-color: var(--ink);
+  background: var(--yellow-tint);
   color: var(--ink);
 }
 
 .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
-/* Tactile Offset Print Buttons */
+/* Pill Buttons (Dino Geometry + Rappi Kit + High-Contrast Focal CTA) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   min-height: 46px;
-  padding: 10px 20px;
-  border-radius: var(--radius-xs);
+  padding: 10px 22px;
+  border-radius: 999px;
   font-size: 14.5px;
-  font-weight: 800;
-  border: 2px solid var(--ink);
+  font-weight: 700;
+  border: 0;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.14s ease;
+  transition: transform 0.16s ease-out, box-shadow 0.18s ease-out, background-color 0.18s ease-out;
 }
-.btn:active { transform: translate(2px, 2px); box-shadow: none !important; }
+.btn:active { transform: scale(0.97); }
 .btn-yellow {
   background: var(--yellow);
   color: var(--ink);
-  box-shadow: var(--shadow-hard);
+  box-shadow: var(--shadow-yellow);
 }
-.btn-yellow:hover { background: var(--yellow-deep); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.btn-yellow:hover { background: var(--yellow-deep); transform: translateY(-1px); }
 .btn-ink {
   background: var(--ink);
-  color: var(--yellow);
-  box-shadow: 4px 4px 0 var(--yellow);
+  color: var(--white);
+  box-shadow: 0 8px 22px rgba(29, 35, 15, 0.18);
 }
-.btn-ink:hover { background: #262012; transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--yellow); }
+.btn-ink:hover { background: var(--ink-2); transform: translateY(-1px); }
 .btn-wa {
   background: var(--wa);
   color: var(--white);
-  border-color: var(--ink);
-  box-shadow: var(--shadow-hard);
+  box-shadow: 0 8px 22px rgba(217, 56, 30, 0.26);
 }
-.btn-wa:hover { background: var(--wa-hover); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
-
-.site-header:not(.scrolled):not(.header-solid) .header-cta {
-  border-color: var(--yellow);
-  box-shadow: 3px 3px 0 rgba(255, 212, 0, 0.35);
-}
+.btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
 
 .menu-toggle {
   display: none;
-  width: 44px; height: 44px;
-  border-radius: var(--radius-xs);
-  border: 2px solid var(--yellow);
-  background: rgba(20, 17, 10, 0.72);
-  color: var(--yellow);
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line-soft);
+  background: var(--white);
+  color: var(--ink);
   align-items: center; justify-content: center;
   cursor: pointer;
-}
-.site-header.scrolled .menu-toggle,
-.site-header.header-solid .menu-toggle {
-  background: var(--yellow);
-  border-color: var(--ink);
-  color: var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .mobile-drawer {
   display: none;
-  background: var(--paper);
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--line-soft);
   padding: 14px 24px 22px;
+  box-shadow: var(--shadow-hard-lg);
 }
 .mobile-drawer.open { display: block; }
 .mobile-drawer a {
   display: flex; align-items: center; min-height: 46px;
-  font-size: 16px; font-weight: 700; color: var(--ink);
-  border-bottom: 1.5px solid var(--line-soft);
+  font-size: 15.5px; font-weight: 600; color: var(--ink);
+  border-bottom: 1px solid var(--line-soft);
 }
-.mobile-drawer a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 4px; }
+.mobile-drawer a[aria-current="page"] { color: #5D651B; font-weight: 700; }
 .mobile-drawer a:last-child { border-bottom: 0; margin-top: 14px; }
-.mobile-drawer a.btn-yellow { color: var(--ink); justify-content: center; border-bottom: 2px solid var(--ink); }
-.mobile-drawer a.btn-wa { color: var(--white); justify-content: center; border-bottom: 2px solid var(--ink); }
+.mobile-drawer a.btn-yellow { color: var(--ink); justify-content: center; }
+.mobile-drawer a.btn-wa { color: var(--white); justify-content: center; }
 
 /* ===== FULL-BLEED NEO-TACTILE HERO (SUBPAGES) ===== */
 .hero {

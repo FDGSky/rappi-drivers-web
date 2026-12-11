@@ -87,8 +87,8 @@ a.mq-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; 
   .mq-item { scroll-snap-align: center; }
 }
 
-/* ---- Tema Rappi Drivers · Neo-Táctil Street Poster ---- */
-.allies-marquee { padding: 52px 0 12px; background: var(--paper, #FBF9F2); }
+/* ---- Tema Rappi Drivers · Exact DinoDrivers Sunlit Pearl / Brand Kit Palette ---- */
+.allies-marquee { padding: 48px 0 16px; background: var(--pearl, #FFFFFF); }
 .allies-marquee .mq-head {
   display: flex;
   flex-direction: column;
@@ -104,18 +104,26 @@ a.mq-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; 
   font-size: clamp(22px, 2.8vw, 34px);
   font-weight: 800;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--ink, #14110A);
+  color: var(--forest, #1D230F);
   line-height: 1.15;
   text-align: center;
 }
-.allies-marquee .mq-rows {
-  background: var(--paper, #FBF9F2);
-  border-top: 2px solid #14110A;
-  border-bottom: 2px solid #14110A;
+.allies-marquee .mq-note {
+  color: var(--muted, #5C634C);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-.allies-marquee .marquee { color: var(--ink, #14110A); padding-block: 20px; }
+.allies-marquee .mq-rows {
+  background: var(--pearl, #FFFFFF);
+  border-top: 1px solid var(--hairline-strong, rgba(29, 35, 15, 0.16));
+  border-bottom: 1px solid var(--hairline-strong, rgba(29, 35, 15, 0.16));
+}
+.allies-marquee .marquee { color: var(--ink, #1D230F); padding-block: 20px; }
 .allies-marquee .mq-link { filter: grayscale(70%) opacity(0.76); padding-inline: 8px; }
 .allies-marquee .mq-logo { max-height: 44px; width: auto; transition: transform 0.2s ease; }
 .allies-marquee .mq-link:hover,
-.allies-marquee .mq-link:focus-visible { filter: none; transform: translate(-1px, -1px); }
+.allies-marquee .mq-link:focus-visible { filter: none; }
+.allies-marquee .mq-link:hover .mq-logo,
+.allies-marquee .mq-link:focus-visible .mq-logo { transform: scale(1.04); }
