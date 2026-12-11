@@ -3,22 +3,22 @@
 
 :root {
   --paper: #FFFFFF;
-  --paper-2: #F7FAF0;
+  --paper-2: #FAF8F1;
   --white: #FFFFFF;
-  --yellow: #C3E664;
-  --yellow-deep: #B2D94D;
-  --yellow-tint: #EDF5DA;
-  --ink: #1D230F;
-  --ink-2: #36401C;
-  --muted: #5C634C;
-  --line: rgba(29, 35, 15, 0.14);
-  --line-soft: rgba(29, 35, 15, 0.10);
-  --wa: #D9381E;
-  --wa-hover: #B92C14;
+  --yellow: #FFD400;
+  --yellow-deep: #ECC300;
+  --yellow-tint: #F7F0D4;
+  --ink: #14110A;
+  --ink-2: #332C1E;
+  --muted: #615A49;
+  --line: rgba(20, 17, 10, 0.14);
+  --line-soft: rgba(20, 17, 10, 0.10);
+  --wa: #169C46;
+  --wa-hover: #118038;
   --err: #B42318;
-  --shadow-hard: 0 12px 36px rgba(29, 35, 15, 0.06);
-  --shadow-hard-lg: 0 24px 64px rgba(29, 35, 15, 0.10);
-  --shadow-yellow: 0 8px 22px rgba(140, 149, 48, 0.24);
+  --shadow-hard: 0 12px 36px rgba(20, 17, 10, 0.06);
+  --shadow-hard-lg: 0 24px 64px rgba(20, 17, 10, 0.10);
+  --shadow-yellow: 0 8px 22px rgba(255, 212, 0, 0.30);
   --radius-xs: 999px;
   --radius-sm: 18px;
   --radius-md: 26px;

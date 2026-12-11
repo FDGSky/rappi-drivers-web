@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rappi Drivers — Delivery, Mandaditos y Envíos en Barinas</title>
-  <meta name="description" content="Mandaditos, compras locales, delivery, encomiendas y auxilio vial en Barinas, Socopó y Barinitas. Descarga la app o cotiza directo por WhatsApp.">
-  <meta name="theme-color" content="#1D230F">
+  <title>Rappi Drivers — Delivery de Tiendas, Comida, Mandaditos y Envíos en Barinas</title>
+  <meta name="description" content="Delivery de tiendas, marcas, comida, farmacias, mandaditos y encomiendas en Barinas, Socopó y Barinitas. Traslados urbanos vía DinoDrivers.">
+  <meta name="theme-color" content="#14110A">
   <link rel="canonical" href="https://fdgsky.github.io/rappi-drivers-web/">
   <link rel="icon" href="./assets/rappi_logo.webp" type="image/webp">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_VE">
   <meta property="og:site_name" content="Rappi Drivers">
   <meta property="og:title" content="Rappi Drivers — Delivery, Mandaditos y Envíos en Barinas">
-  <meta property="og:description" content="Mandaditos, compras locales, delivery y envíos con motorizados en Barinas, Socopó y Barinitas. Descarga la app oficial o cotiza por WhatsApp.">
+  <meta property="og:description" content="Delivery de tiendas, marcas locales, comida, farmacias, mandaditos y encomiendas en Barinas, Socopó y Barinitas.">
   <meta property="og:url" content="https://fdgsky.github.io/rappi-drivers-web/">
   <meta property="og:image" content="https://fdgsky.github.io/rappi-drivers-web/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Rappi Drivers — Delivery y Mandaditos en Barinas">
-  <meta name="twitter:description" content="Mandaditos, compras locales, delivery y envíos con motorizados en Barinas, Socopó y Barinitas.">
+  <meta name="twitter:description" content="Delivery de tiendas, marcas, comida, mandaditos y encomiendas en Barinas, Socopó y Barinitas.">
   <meta name="twitter:image" content="https://fdgsky.github.io/rappi-drivers-web/og-preview.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Rappi Drivers, C.A.",
-    "description": "Servicio de mandaditos, compras locales, delivery, encomiendas y auxilio vial en Barinas, Socopó y Barinitas, Venezuela.",
+    "description": "Delivery de tiendas, marcas, comida, farmacias, mandaditos y encomiendas en Barinas, Socopó y Barinitas, Venezuela.",
     "url": "https://fdgsky.github.io/rappi-drivers-web/",
     "image": "https://fdgsky.github.io/rappi-drivers-web/og-preview.jpg",
     "telephone": "+58-422-1808998",
@@ -48,41 +48,39 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ==========================================================================
-       Rappi Drivers — Exact DinoDrivers Design System & Layout Architecture
-       Official Brand Kit Palette (RAP_kit_hoja_de_marca.png):
-         Primario (Lime): #C3E664 | Noche: #36401C | Acento: #8C9530
-         Claro: #FFFFFF           | Tinta: #1D230F
-       High-Contrast Complementary CTA Accent (for most important elements):
-         Coral-Vermilion: #D9381E (hover #B92C14 — 4.63:1+ WCAG AA on white)
+       Rappi Drivers — DinoDrivers Design System × Mykonos Hero × Venpide Clarity
+       Palette:
+         Primary Rappi Yellow: #FFD400 (hover #ECC300) | Warm Mist: #FAF8F1 | Cream: #F7F0D4
+         Obsidian Ink: #14110A / #241E12
+         Contrasting Complementary Accent (opposite Yellow, Venpide-inspired): #1233A6
+         WhatsApp CTA (ALWAYS Green): #169C46 (hover #118038)
        ========================================================================== */
     :root {
       --pearl: #FFFFFF;
-      --mist: #F7FAF0;
-      --sage: #EDF5DA;
-      --sage-deep: #DCEBBE;
-      /* Official Rappi Drivers Brand Kit Tokens */
-      --lime: #C3E664;
-      --lime-hover: #B2D94D;
-      --olive: #8C9530;
-      --olive-ink: #5D651B;
-      --forest: #1D230F;       /* Tinta */
-      --forest-soft: #36401C;  /* Noche */
-      --ink: #1D230F;
-      --ink-2: #36401C;
-      --muted: #5C634C;
-      /* High-Contrast Focal Color (contrasts vividly against #C3E664 Lime) */
-      --cta: #D9381E;
-      --cta-hover: #B92C14;
-      --cta-soft: rgba(217, 56, 30, 0.14);
+      --mist: #FAF8F1;
+      --sage: #F7F0D4;
+      --sage-deep: #EFE3B2;
+      --gold: #FFD400;
+      --gold-hover: #ECC300;
+      --amber-ink: #8A6200;
+      --forest: #14110A;
+      --forest-soft: #262013;
+      --ink: #14110A;
+      --ink-2: #332C1E;
+      --muted: #615A49;
+      /* Complementary High-Contrast Color against Yellow #FFD400 (Venpide-inspired Cobalt) */
+      --cobalt: #1233A6;
+      --cobalt-hover: #0D2784;
+      /* WhatsApp ALWAYS Green */
       --wa: #169C46;
       --wa-hover: #118038;
       --err: #B42318;
-      --hairline: rgba(29, 35, 15, 0.10);
-      --hairline-strong: rgba(29, 35, 15, 0.16);
-      --shadow-air: 0 12px 36px rgba(29, 35, 15, 0.06);
-      --shadow-float: 0 24px 64px rgba(29, 35, 15, 0.10);
-      --shadow-phone: 0 32px 72px rgba(29, 35, 15, 0.22);
-      --r-sm: 18px;
+      --hairline: rgba(20, 17, 10, 0.10);
+      --hairline-strong: rgba(20, 17, 10, 0.16);
+      --shadow-air: 0 12px 36px rgba(20, 17, 10, 0.06);
+      --shadow-float: 0 24px 64px rgba(20, 17, 10, 0.14);
+      --shadow-phone: 0 32px 72px rgba(20, 17, 10, 0.24);
+      --r-sm: 16px;
       --r-md: 26px;
       --r-lg: 34px;
       --r-pill: 999px;
@@ -107,8 +105,8 @@
     a { color: inherit; text-decoration: none; }
     button, input, select { font-family: inherit; font-size: 15px; }
 
-    :focus-visible { outline: 2.5px solid var(--cta); outline-offset: 3px; }
-    .site-footer :focus-visible { outline-color: var(--lime); }
+    :focus-visible { outline: 2.5px solid var(--cobalt); outline-offset: 3px; }
+    .site-footer :focus-visible, .hero :focus-visible { outline-color: var(--gold); }
 
     .skip-link {
       position: absolute; left: -9999px; top: 14px; z-index: 999;
@@ -120,7 +118,7 @@
     .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
     section[id] { scroll-margin-top: 100px; }
 
-    /* ===== FLOATING CENTERED GLASS-PILL NAVBAR (IDENTICAL TO DINODRIVERS) ===== */
+    /* ===== FLOATING CENTERED GLASS-PILL NAVBAR (DINODRIVERS STYLE) ===== */
     .floating-nav-wrap {
       position: fixed;
       top: 14px;
@@ -134,19 +132,19 @@
       pointer-events: auto;
       max-width: 1140px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       border-radius: var(--r-pill);
-      box-shadow: 0 10px 34px rgba(29, 35, 15, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 34px rgba(20, 17, 10, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       padding: 8px 10px 8px 14px;
       transition: background 0.22s ease, box-shadow 0.22s ease;
     }
     .pill-header.scrolled {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       border-color: var(--hairline);
-      box-shadow: 0 16px 42px rgba(29, 35, 15, 0.11);
+      box-shadow: 0 16px 42px rgba(20, 17, 10, 0.12);
     }
     .pill-inner {
       display: flex;
@@ -164,7 +162,7 @@
       letter-spacing: -0.02em;
       color: var(--ink);
     }
-    .brand-sub { font-size: 12.5px; font-weight: 600; color: var(--olive-ink); }
+    .brand-sub { font-size: 12.5px; font-weight: 600; color: var(--amber-ink); }
 
     .nav-links { display: flex; align-items: center; gap: 2px; }
     .nav-links a {
@@ -182,7 +180,7 @@
 
     .header-actions { display: flex; align-items: center; gap: 8px; }
 
-    /* ===== BUTTONS (EXACT DINODRIVERS GEOMETRY + RAPPI KIT PALETTE + HIGH-CONTRAST FOCAL CTA) ===== */
+    /* ===== BUTTONS (DINODRIVERS GEOMETRY + RAPPI YELLOW + COBALT CONTRAST + GREEN WA) ===== */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       min-height: 46px; padding: 10px 22px; border-radius: var(--r-pill);
@@ -191,37 +189,45 @@
       transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
     .btn:active { transform: scale(0.97); }
-    /* Most Important Action Button: High-Contrast Complementary Coral-Vermilion */
+    /* Most important non-WA CTA: High-Contrast Cobalt Blue (complementary to Yellow #FFD400) */
     .btn-cta {
-      background: var(--cta);
+      background: var(--cobalt);
       color: var(--pearl);
-      box-shadow: 0 8px 22px rgba(217, 56, 30, 0.28);
+      box-shadow: 0 8px 22px rgba(18, 51, 166, 0.28);
     }
     .btn-cta:hover {
-      background: var(--cta-hover);
+      background: var(--cobalt-hover);
       transform: translateY(-1px);
-      box-shadow: 0 12px 28px rgba(217, 56, 30, 0.36);
+      box-shadow: 0 12px 28px rgba(18, 51, 166, 0.36);
     }
-    /* Official Rappi Brand Kit Primary Lime Button */
-    .btn-lime {
-      background: var(--lime);
+    /* Official Rappi Yellow Button */
+    .btn-gold {
+      background: var(--gold);
       color: var(--forest);
-      box-shadow: 0 8px 20px rgba(140, 149, 48, 0.24);
+      box-shadow: 0 8px 20px rgba(255, 212, 0, 0.30);
     }
-    .btn-lime:hover {
-      background: var(--lime-hover);
+    .btn-gold:hover {
+      background: var(--gold-hover);
       transform: translateY(-1px);
-      box-shadow: 0 12px 26px rgba(140, 149, 48, 0.32);
+      box-shadow: 0 12px 26px rgba(255, 212, 0, 0.38);
     }
-    /* Official Rappi Brand Kit Dark Tinta/Noche Button */
+    /* Dark Obsidian Button */
     .btn-forest, .btn-ink { background: var(--forest); color: var(--pearl); }
     .btn-forest:hover, .btn-ink:hover { background: var(--forest-soft); transform: translateY(-1px); }
-    /* Soft Sage/Lime-Mist Button */
+    /* Soft Warm Cream Button */
     .btn-sage { background: var(--sage); color: var(--forest); }
     .btn-sage:hover { background: var(--sage-deep); }
-    /* WhatsApp Action Button */
-    .btn-wa { background: var(--cta); color: var(--pearl); box-shadow: 0 8px 22px rgba(217, 56, 30, 0.26); }
-    .btn-wa:hover { background: var(--cta-hover); transform: translateY(-1px); box-shadow: 0 12px 28px rgba(217, 56, 30, 0.34); }
+    /* WhatsApp ALWAYS GREEN */
+    .btn-wa {
+      background: var(--wa);
+      color: var(--pearl);
+      box-shadow: 0 8px 22px rgba(22, 156, 70, 0.26);
+    }
+    .btn-wa:hover {
+      background: var(--wa-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(22, 156, 70, 0.34);
+    }
 
     .pill-cta { min-height: 42px; padding: 9px 20px; }
 
@@ -236,7 +242,7 @@
       pointer-events: auto;
       max-width: 1140px;
       margin: 10px auto 0;
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(20px);
       border: 1px solid var(--hairline);
       border-radius: var(--r-md);
@@ -252,14 +258,14 @@
     .mobile-drawer a:last-child { border-bottom: 0; margin-top: 12px; }
     .mobile-drawer a.btn-cta { color: var(--pearl); justify-content: center; }
 
-    /* ===== FULL-BLEED SUNLIT HERO (EXACT DINODRIVERS LIGHT SCRIM + FROSTED CARD) ===== */
+    /* ===== FULL-BLEED CINEMATIC MYKONOS-STYLE HERO + WIDER FROSTED DINO CARD ===== */
     .hero {
       position: relative;
-      min-height: min(92vh, 790px);
+      min-height: min(96dvh, 840px);
       display: flex;
       align-items: center;
-      padding: 122px 0 88px;
-      background: #F4F9E8;
+      padding: 118px 0 82px;
+      background: #14110A;
       overflow: hidden;
     }
     .hero-bg {
@@ -268,7 +274,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 78% 24%;
+      object-position: 76% 20%;
       z-index: 0;
     }
     .hero-scrim {
@@ -277,50 +283,49 @@
       z-index: 1;
       background:
         linear-gradient(
-          92deg,
-          rgba(255, 255, 255, 0.97) 0%,
-          rgba(255, 255, 255, 0.93) 36%,
-          rgba(255, 255, 255, 0.72) 54%,
-          rgba(255, 255, 255, 0.16) 72%,
-          rgba(255, 255, 255, 0) 84%
+          96deg,
+          rgba(16, 13, 8, 0.92) 0%,
+          rgba(16, 13, 8, 0.78) 46%,
+          rgba(16, 13, 8, 0.34) 76%,
+          rgba(16, 13, 8, 0.18) 100%
         ),
         linear-gradient(
           180deg,
-          rgba(255, 255, 255, 0) 80%,
-          rgba(255, 255, 255, 0.92) 95%,
-          #FFFFFF 100%
+          rgba(16, 13, 8, 0.36) 0%,
+          rgba(16, 13, 8, 0) 26%,
+          rgba(16, 13, 8, 0.68) 100%
         );
       pointer-events: none;
     }
-    .hero-content { position: relative; z-index: 2; max-width: 600px; }
+    .hero-content { position: relative; z-index: 2; max-width: 680px; }
     .hero h1 {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(2.5rem, 4.7vw, 3.85rem);
-      line-height: 1.04;
+      font-size: clamp(2.55rem, 4.9vw, 4.1rem);
+      line-height: 1.03;
       letter-spacing: -0.03em;
-      color: var(--forest);
+      color: var(--pearl);
       margin: 0 0 16px;
     }
-    .hero h1 .accent { color: var(--cta); }
+    .hero h1 .accent { color: var(--gold); }
     .hero-lead {
-      font-size: 17.5px;
+      font-size: 17px;
       line-height: 1.56;
-      color: var(--ink-2);
+      color: rgba(255, 255, 255, 0.86);
       margin: 0 0 24px;
-      max-width: 520px;
+      max-width: 580px;
     }
 
-    /* DinoDrivers Frosted Ride/Quote Card */
+    /* Wider Frosted Glass Quote Card (Dino Style + Venpide Separate Address/Map Row) */
     .ride-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.94);
       border-radius: var(--r-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-float);
-      margin-bottom: 18px;
+      padding: 24px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.34);
+      margin-bottom: 20px;
     }
     .ticket-tabs {
       display: inline-flex;
@@ -329,11 +334,11 @@
       background: var(--sage);
       padding: 4px;
       border-radius: var(--r-pill);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .ticket-tab {
       min-height: 40px;
-      padding: 8px 16px;
+      padding: 8px 17px;
       border: 0;
       border-radius: var(--r-pill);
       background: transparent;
@@ -356,11 +361,11 @@
     }
     .ticket-tab.active {
       background: var(--forest);
-      color: var(--lime);
-      box-shadow: 0 4px 12px rgba(29, 35, 15, 0.18);
+      color: var(--gold);
+      box-shadow: 0 4px 12px rgba(20, 17, 10, 0.22);
     }
 
-    .delivery-ally-row { display: grid; gap: 10px; margin-bottom: 10px; }
+    .delivery-ally-row { display: grid; gap: 10px; margin-bottom: 12px; }
     .delivery-ally-select {
       width: 100%;
       min-height: 48px;
@@ -375,25 +380,38 @@
     }
     .delivery-ally-select:focus {
       background: var(--pearl);
-      border-color: var(--olive);
-      box-shadow: 0 0 0 4px rgba(195, 230, 100, 0.35);
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 4px rgba(18, 51, 166, 0.14);
       outline: none;
     }
+
     .ticket-inputs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    .ticket-inputs.single-col { grid-template-columns: 1fr; }
-    .ticket-row-full { grid-column: 1 / -1; }
+    .ticket-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .ticket-pair.single-col { grid-template-columns: 1fr; }
+
+    /* Dedicated Location Input + Standalone External Map Button (Zero Cramping!) */
+    .loc-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: stretch;
+    }
 
     .input-box {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       min-height: 48px;
-      padding: 0 14px;
+      padding: 0 16px;
       border-radius: var(--r-sm);
       border: 1px solid var(--hairline-strong);
       background: var(--mist);
@@ -401,8 +419,8 @@
     }
     .input-box:focus-within {
       background: var(--pearl);
-      border-color: var(--olive);
-      box-shadow: 0 0 0 4px rgba(195, 230, 100, 0.35);
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 4px rgba(18, 51, 166, 0.14);
     }
     .input-box svg { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; }
     .input-box input {
@@ -414,107 +432,121 @@
       outline: none;
       min-width: 0;
     }
-    .input-box input::placeholder { color: #7C846B; }
+    .input-box input::placeholder { color: #827B6A; }
     .input-box .is-invalid, .delivery-ally-select.is-invalid { border-color: var(--err); }
     .input-box:has(.is-invalid) { border-color: var(--err); background: #FFF1F0; box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12); }
 
+    /* Standalone Map Button OUTSIDE the input */
     .map-trigger-btn {
-      flex-shrink: 0;
-      border: 0;
-      background: var(--lime);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid rgba(20, 17, 10, 0.14);
+      background: var(--gold);
       color: var(--forest);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: var(--r-pill);
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.14s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(255, 212, 0, 0.28);
+      transition: background 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
     }
-    .map-trigger-btn:hover { background: var(--lime-hover); }
-    .map-trigger-btn:active { transform: scale(0.96); }
+    .map-trigger-btn:hover { background: var(--gold-hover); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(255, 212, 0, 0.36); }
+    .map-trigger-btn:active { transform: scale(0.97); }
 
     .ticket-dino-box {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 13px 16px;
+      padding: 14px 16px;
       border-radius: var(--r-sm);
-      background: var(--sage);
-      color: var(--forest);
+      background: #EAF4EC;
+      color: #0D2415;
       font-size: 14.5px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(22, 156, 70, 0.18);
     }
-    .ticket-dino-box img { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; }
+    .ticket-dino-box img { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; }
 
     .ticket-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .ticket-note { font-size: 13.5px; color: var(--muted); font-weight: 500; }
+    /* WhatsApp Submit ALWAYS GREEN */
     .ticket-submit {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       min-height: 48px;
-      padding: 10px 24px;
+      padding: 10px 26px;
       border-radius: var(--r-pill);
       border: 0;
-      background: var(--cta);
+      background: var(--wa);
       color: var(--pearl);
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(217, 56, 30, 0.28);
+      box-shadow: 0 10px 24px rgba(22, 156, 70, 0.30);
       transition: background 0.16s ease, transform 0.15s ease, box-shadow 0.16s ease;
     }
-    .ticket-submit:hover { background: var(--cta-hover); transform: translateY(-1px); box-shadow: 0 14px 30px rgba(217, 56, 30, 0.36); }
+    .ticket-submit:hover { background: var(--wa-hover); transform: translateY(-1px); box-shadow: 0 14px 30px rgba(22, 156, 70, 0.38); }
     .ticket-submit:active { transform: scale(0.97); }
+    .ticket-submit.is-dino {
+      background: var(--forest);
+      color: var(--gold);
+      box-shadow: 0 10px 24px rgba(20, 17, 10, 0.24);
+    }
+    .ticket-submit.is-dino:hover { background: var(--forest-soft); }
     .ticket-error { margin-top: 8px; font-size: 13.5px; font-weight: 600; min-height: 0; }
 
-    /* Dark Official Store Badges (EXACT DINODRIVERS STYLE) */
+    /* Official Store Pills (Hero uses frosted glass over dark Mykonos bg; Light sections use dark obsidian pills) */
     .stores-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     .store-btn {
       display: inline-flex; align-items: center; gap: 11px; min-height: 50px;
       padding: 8px 20px; border-radius: var(--r-pill);
       background: var(--forest); color: var(--pearl);
-      box-shadow: 0 10px 26px rgba(29, 35, 15, 0.16);
+      box-shadow: 0 10px 26px rgba(20, 17, 10, 0.16);
       transition: transform 0.16s ease, background 0.16s ease;
     }
     .store-btn:hover { background: var(--forest-soft); transform: translateY(-2px); }
+    .hero .store-btn {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    }
+    .hero .store-btn:hover { background: rgba(255, 255, 255, 0.24); border-color: var(--gold); }
     .store-btn small { display: block; font-size: 11px; font-weight: 500; opacity: 0.80; line-height: 1.1; }
     .store-btn span { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.2; }
-    .store-btn-lime {
-      background: var(--lime);
-      color: var(--forest);
-      box-shadow: 0 10px 24px rgba(140, 149, 48, 0.24);
-    }
-    .store-btn-lime:hover { background: var(--lime-hover); }
 
     .hero-sub-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 2px 10px rgba(29, 35, 15, 0.08);
-      font-size: 15px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 14.5px;
       font-weight: 700;
-      color: var(--forest);
-      text-decoration: underline;
-      text-underline-offset: 0.22em;
-      text-decoration-color: rgba(217, 56, 30, 0.55);
-      transition: color 120ms ease-out, text-decoration-color 120ms ease-out;
+      color: var(--pearl);
+      transition: background 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
     }
-    .hero-sub-link:hover { color: var(--cta); text-decoration-color: var(--cta); }
+    .hero-sub-link:hover { background: var(--gold); color: var(--forest); border-color: var(--gold); }
 
-    /* ===== COMMON SECTIONS (EXACT DINODRIVERS TYPOGRAPHY & SPACING) ===== */
+    /* ===== COMMON SECTIONS (DINODRIVERS TYPOGRAPHY & SPACING) ===== */
     section.space { padding: 72px 0; }
     .sec-head {
       display: flex; align-items: flex-end; justify-content: space-between;
@@ -525,13 +557,13 @@
       font-size: clamp(2rem, 3.6vw, 2.85rem); line-height: 1.08;
       letter-spacing: -0.025em; color: var(--forest); margin: 0 0 10px;
     }
-    .sec-head p { margin: 0; font-size: 16.5px; color: var(--muted); max-width: 580px; }
+    .sec-head p { margin: 0; font-size: 16.5px; color: var(--muted); max-width: 600px; }
     .sec-head-center {
       flex-direction: column; align-items: center; text-align: center; margin-inline: auto;
     }
     .sec-head-center p { margin-inline: auto; }
 
-    /* ===== ASYMMETRIC LEFT-RAIL SERVICES GALLERY (EXACT DINODRIVERS .modes-sec) ===== */
+    /* ===== ASYMMETRIC LEFT-RAIL SERVICES GALLERY (EXACT DINODRIVERS) ===== */
     .modes-sec { padding: 48px 0 74px; background: var(--pearl); }
     .modes-layout {
       display: grid;
@@ -570,10 +602,10 @@
       font-family: var(--font-display);
       font-size: 13px;
       font-weight: 700;
-      color: var(--olive-ink);
+      color: var(--amber-ink);
       letter-spacing: 0.04em;
     }
-    .mode-rail-btn.active .mode-rail-num { color: var(--lime); }
+    .mode-rail-btn.active .mode-rail-num { color: var(--gold); }
     .mode-rail-btn strong {
       font-family: var(--font-display);
       font-size: 19px;
@@ -585,7 +617,7 @@
       color: var(--muted);
       line-height: 1.4;
     }
-    .mode-rail-btn.active span.mode-sub { color: #D4DFBE; }
+    .mode-rail-btn.active span.mode-sub { color: #DDD6C4; }
 
     .mode-gallery {
       background: var(--mist);
@@ -627,10 +659,10 @@
     .mode-bullets li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); }
     .mode-bullets li::before {
       content: ""; width: 8px; height: 8px; border-radius: 50%;
-      background: var(--olive); flex-shrink: 0;
+      background: var(--gold); box-shadow: 0 0 0 2px rgba(20, 17, 10, 0.16); flex-shrink: 0;
     }
 
-    /* ===== BRIGHT MISTY-LIME SCULPTED APP SHOWCASE (EXACT DINODRIVERS .app-sec) ===== */
+    /* ===== WARM SCULPTED APP WALKTHROUGH (SECTION 5: DARK ACTIVE STEP!) ===== */
     .app-sec {
       padding: 18px 0 64px;
       background: var(--pearl);
@@ -659,8 +691,8 @@
     .step-btn {
       width: 100%;
       text-align: left;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(20, 17, 10, 0.06);
       border-radius: var(--r-md);
       padding: 16px 18px;
       color: var(--ink);
@@ -668,12 +700,15 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
     }
     .step-btn:hover { background: var(--pearl); }
+    /* Darker high-contrast selected step (User feedback from screenshot 5!) */
     .step-btn.active {
-      background: var(--pearl);
-      box-shadow: var(--shadow-air);
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--pearl);
+      box-shadow: 0 18px 42px rgba(20, 17, 10, 0.24);
       transform: translateX(4px);
     }
     .step-num {
@@ -686,12 +721,14 @@
       display: inline-flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
-    .step-btn.active .step-num { background: var(--cta); color: var(--pearl); }
+    .step-btn.active .step-num { background: var(--gold); color: var(--forest); }
     .step-btn strong { display: block; font-size: 16px; font-weight: 700; color: var(--forest); margin-bottom: 3px; }
     .step-btn div span { display: block; font-size: 14px; color: var(--muted); line-height: 1.45; }
+    .step-btn.active strong { color: var(--pearl); }
+    .step-btn.active div span { color: #DDD6C4; }
 
     .honest-note {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       border-radius: var(--r-sm);
       padding: 13px 16px;
       font-size: 14px;
@@ -700,7 +737,7 @@
     }
     .honest-note strong { color: var(--forest); }
 
-    /* Dark Sleek Phone Shell on Light Stage with 3D Swap (EXACT DINODRIVERS) */
+    /* Dark Sleek Phone Shell on Warm Stage with 3D Swap */
     .phone-stage {
       display: flex;
       flex-direction: column;
@@ -711,7 +748,7 @@
     .phone-shell {
       width: 288px;
       max-width: 100%;
-      background: #14190A;
+      background: #14110A;
       border-radius: 42px;
       padding: 11px;
       box-shadow: var(--shadow-phone);
@@ -720,16 +757,16 @@
     }
     .phone-shell.swap-left {
       transform: rotateY(-12deg) translateX(-8px) scale(0.96);
-      box-shadow: 0 22px 52px rgba(217, 56, 30, 0.22);
+      box-shadow: 0 22px 52px rgba(18, 51, 166, 0.24);
     }
     .phone-shell.swap-right {
       transform: rotateY(12deg) translateX(8px) scale(0.96);
-      box-shadow: 0 22px 52px rgba(217, 56, 30, 0.22);
+      box-shadow: 0 22px 52px rgba(18, 51, 166, 0.24);
     }
     .phone-viewport {
       border-radius: 32px;
       overflow: hidden;
-      background: #1D230F;
+      background: #14110A;
       aspect-ratio: 384 / 774;
       position: relative;
     }
@@ -744,7 +781,7 @@
     .shot-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .shot-pill {
       min-height: 40px; padding: 8px 18px; border-radius: var(--r-pill);
-      border: 0; background: rgba(255, 255, 255, 0.78);
+      border: 0; background: rgba(255, 255, 255, 0.80);
       color: var(--ink-2); font-size: 14px; font-weight: 700; cursor: pointer;
       display: inline-grid; place-items: center;
       transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
@@ -756,11 +793,11 @@
     .shot-pill:hover { background: var(--pearl); }
     .shot-pill.active {
       background: var(--forest);
-      color: var(--lime);
-      box-shadow: 0 8px 20px rgba(29, 35, 15, 0.18);
+      color: var(--gold);
+      box-shadow: 0 8px 20px rgba(20, 17, 10, 0.22);
     }
 
-    /* ===== SWISS-GRID MINIMAL TOP-HAIRLINE TRANSPARENCY ROW (EXACT DINODRIVERS) ===== */
+    /* ===== SWISS-GRID MINIMAL TOP-HAIRLINE TRANSPARENCY ROW (DINODRIVERS) ===== */
     .trust-sec { background: var(--pearl); padding: 66px 0; }
     .swiss-grid {
       display: grid;
@@ -777,13 +814,13 @@
       position: absolute;
       top: -1.5px; left: 0;
       width: 48px; height: 2.5px;
-      background: var(--cta);
+      background: var(--cobalt);
     }
     .swiss-num {
       font-family: var(--font-display);
       font-size: 13.5px;
       font-weight: 800;
-      color: var(--cta);
+      color: var(--cobalt);
       letter-spacing: 0.06em;
       margin-bottom: 12px;
     }
@@ -792,9 +829,9 @@
       font-size: 21px; font-weight: 800; color: var(--forest); margin: 0 0 9px;
     }
     .swiss-col p { font-size: 15px; color: var(--muted); margin: 0; }
-    .swiss-col a { color: var(--olive-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .swiss-col a { color: var(--cobalt); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
-    /* ===== SPONSORS & ALLIES DIRECTORY (HARMONIZED WITH DINO CARDS & PILLS) ===== */
+    /* ===== SPONSORS & ALLIES DIRECTORY (CLEAR RAPPI DELIVERY vs DINO TRANSPORT) ===== */
     .allies-sec { background: var(--pearl); padding: 24px 0 72px; }
     .sponsor-search-bar {
       display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
@@ -806,11 +843,11 @@
       transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .sponsor-search-bar input:focus {
-      background: var(--pearl); border-color: var(--olive); box-shadow: 0 0 0 4px rgba(195, 230, 100, 0.35);
+      background: var(--pearl); border-color: var(--cobalt); box-shadow: 0 0 0 4px rgba(18, 51, 166, 0.14);
     }
     .sp-count-badge {
-      font-size: 13.5px; font-weight: 700; color: var(--forest);
-      background: var(--lime); padding: 9px 16px; border-radius: var(--r-pill);
+      font-size: 13.5px; font-weight: 800; color: var(--forest);
+      background: var(--gold); padding: 9px 16px; border-radius: var(--r-pill);
     }
     .sponsor-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
     .sp-filter-pill {
@@ -820,7 +857,7 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
     .sp-filter-pill:hover { background: var(--sage); color: var(--forest); }
-    .sp-filter-pill[aria-selected="true"] { background: var(--forest); color: var(--lime); }
+    .sp-filter-pill[aria-selected="true"] { background: var(--forest); color: var(--gold); }
 
     .allies-grid {
       display: grid;
@@ -839,18 +876,19 @@
       display: inline-flex; align-items: center; justify-content: center;
       height: 40px; min-width: 40px; border-radius: 12px; padding: 0 8px;
       background: var(--pearl); color: var(--forest); font-weight: 800; font-size: 13.5px;
-      box-shadow: 0 2px 8px rgba(29, 35, 15, 0.06);
+      box-shadow: 0 2px 8px rgba(20, 17, 10, 0.06);
     }
     .ally-icon-logo img { max-height: 26px; width: auto; object-fit: contain; }
-    .ally-num { font-family: var(--font-display); font-size: 12.5px; font-weight: 700; color: var(--olive-ink); }
+    .ally-num { font-family: var(--font-display); font-size: 12.5px; font-weight: 700; color: var(--amber-ink); }
     .ally-tile strong { font-family: var(--font-display); font-size: 16.5px; font-weight: 800; color: var(--forest); margin-bottom: 4px; line-height: 1.2; }
     .ally-desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
-    .sp-card-cta { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--cta); }
+    .sp-card-cta { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--cobalt); }
+    .sp-card-cta-dino { color: var(--wa-hover); }
     .ally-tile-cta { background: var(--sage); }
-    .ally-tile-cta .ally-icon { background: var(--forest); color: var(--lime); font-size: 20px; }
+    .ally-tile-cta .ally-icon { background: var(--forest); color: var(--gold); font-size: 20px; }
     .sp-more-wrap { margin-top: 26px; display: flex; justify-content: center; }
 
-    /* ===== EQUAL-HEIGHT SCULPTED DRIVER & PARTNER RECRUITMENT (EXACT DINODRIVERS .driver-sec) ===== */
+    /* ===== EQUAL-HEIGHT SCULPTED DRIVER & PARTNER RECRUITMENT (DINODRIVERS) ===== */
     .driver-sec { background: var(--mist); padding: 92px 0 76px; }
     .driver-head h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
     .driver-grid {
@@ -916,8 +954,8 @@
     }
     .form-switch button.active {
       background: var(--forest);
-      color: var(--lime);
-      box-shadow: 0 6px 16px rgba(29, 35, 15, 0.16);
+      color: var(--gold);
+      box-shadow: 0 6px 16px rgba(20, 17, 10, 0.18);
     }
 
     .partner-form { display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 20px; }
@@ -926,7 +964,7 @@
     .field.full { grid-column: 1 / -1; }
     .field label { font-size: 13.5px; font-weight: 700; color: var(--forest); }
     .inline-link, .inline-privacy-link {
-      font-size: 13.5px; font-weight: 700; color: var(--cta);
+      font-size: 13.5px; font-weight: 700; color: var(--cobalt);
       text-decoration: underline; text-underline-offset: 3px;
       background: none; border: 0; padding: 0; cursor: pointer;
     }
@@ -938,8 +976,8 @@
     }
     .field input:focus, .field select:focus {
       background: var(--pearl);
-      border-color: var(--olive);
-      box-shadow: 0 0 0 4px rgba(195, 230, 100, 0.35);
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 4px rgba(18, 51, 166, 0.14);
       outline: none;
     }
 
@@ -950,29 +988,30 @@
     .check-row input[type="checkbox"] {
       appearance: none; -webkit-appearance: none;
       width: 21px; height: 21px; min-width: 21px;
-      border-radius: 7px; border: 1.5px solid var(--olive-ink); background: var(--pearl);
+      border-radius: 7px; border: 1.5px solid var(--forest); background: var(--pearl);
       margin: 2px 0 0; cursor: pointer; position: relative;
     }
     .check-row input[type="checkbox"]:checked { background: var(--forest); border-color: var(--forest); }
     .check-row input[type="checkbox"]:checked::after {
       content: ""; position: absolute; left: 6px; top: 2px;
       width: 5px; height: 10px;
-      border: solid var(--lime); border-width: 0 2.2px 2.2px 0;
+      border: solid var(--gold); border-width: 0 2.2px 2.2px 0;
       transform: rotate(45deg);
     }
 
+    /* WhatsApp Form Submit ALWAYS GREEN */
     .form-submit {
       width: 100%; min-height: 52px; border-radius: var(--r-pill); border: 0;
-      background: var(--cta); color: var(--pearl); font-size: 15.5px; font-weight: 700;
+      background: var(--wa); color: var(--pearl); font-size: 15.5px; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
       cursor: pointer; padding: 12px 22px;
-      box-shadow: 0 10px 26px rgba(217, 56, 30, 0.28);
+      box-shadow: 0 10px 26px rgba(22, 156, 70, 0.28);
       transition: background 0.16s ease, transform 0.15s ease;
     }
-    .form-submit:hover { background: var(--cta-hover); transform: translateY(-1px); }
+    .form-submit:hover { background: var(--wa-hover); transform: translateY(-1px); }
     .form-feedback { margin-top: 8px; font-size: 14px; font-weight: 600; min-height: 20px; }
 
-    /* ===== CENTERED MINIMAL HAIRLINE FAQ (EXACT DINODRIVERS) ===== */
+    /* ===== CENTERED MINIMAL HAIRLINE FAQ (DINODRIVERS) ===== */
     .faq-sec { background: var(--pearl); padding: 72px 0 56px; }
     .faq-list {
       max-width: 800px;
@@ -998,10 +1037,10 @@
       font-family: var(--font-body); font-size: 20px; font-weight: 500; flex-shrink: 0;
       transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--cta); color: var(--pearl); }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--cobalt); color: var(--pearl); }
     .faq-body { padding: 0 4px 22px; font-size: 15.5px; color: var(--muted); max-width: 720px; }
 
-    /* ===== CENTERED AIRY OFFICIAL CHANNELS (EXACT DINODRIVERS) ===== */
+    /* ===== CENTERED AIRY OFFICIAL CHANNELS (DINODRIVERS) ===== */
     .social-strip { background: var(--pearl); padding: 36px 0 64px; }
     .social-row { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
     .social-row h2 {
@@ -1017,12 +1056,12 @@
       background: var(--sage); font-size: 14.5px; font-weight: 700; color: var(--forest);
       transition: background 0.16s ease, color 0.16s ease, transform 0.15s ease;
     }
-    .social-btn:hover { background: var(--forest); color: var(--lime); transform: translateY(-2px); }
-    .social-btn-wa { background: var(--cta); color: var(--pearl); }
-    .social-btn-wa:hover { background: var(--cta-hover); color: var(--pearl); }
+    .social-btn:hover { background: var(--forest); color: var(--gold); transform: translateY(-2px); }
+    .social-btn-wa { background: var(--wa); color: var(--pearl); }
+    .social-btn-wa:hover { background: var(--wa-hover); color: var(--pearl); }
     .social-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-    /* ===== INSET FLOATING ROUNDED DARK-TINTA CARD FOOTER (EXACT DINODRIVERS) ===== */
+    /* ===== INSET FLOATING ROUNDED DARK OBSIDIAN FOOTER CARD (DINODRIVERS) ===== */
     .footer-outer {
       padding: 0 clamp(14px, 2.5vw, 32px) max(clamp(14px, 2.5vw, 32px), env(safe-area-inset-bottom));
       background: var(--pearl);
@@ -1031,7 +1070,7 @@
       max-width: 1320px;
       margin: 0 auto;
       background: var(--forest);
-      color: #DCE6C8;
+      color: #E2DDD0;
       border-radius: 36px;
       padding: 54px clamp(24px, 4vw, 56px) 34px;
     }
@@ -1045,35 +1084,35 @@
     .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .footer-brand img { width: 44px; height: 44px; border-radius: 50%; }
     .footer-brand strong { font-family: var(--font-display); font-size: 20px; color: var(--pearl); display: block; }
-    .footer-col h4 { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--lime); margin: 0 0 14px; }
+    .footer-col h4 { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--gold); margin: 0 0 14px; }
     .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
     .footer-col a, .footer-col button {
-      font-size: 14px; font-weight: 500; color: #DCE6C8;
+      font-size: 14px; font-weight: 500; color: #E2DDD0;
       background: none; border: 0; padding: 2px 0; text-align: left; cursor: pointer;
     }
-    .footer-col a:hover, .footer-col button:hover { color: var(--lime); text-decoration: underline; text-underline-offset: 0.2em; }
+    .footer-col a:hover, .footer-col button:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 0.2em; }
     .footer-bottom {
       padding-top: 22px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-      font-size: 14px; color: #A6B48F;
+      font-size: 14px; color: #B4AE9D;
     }
     .footer-cookie-btn {
       display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(195, 230, 100, 0.12); color: var(--lime);
-      border: 1px solid rgba(195, 230, 100, 0.38); border-radius: var(--r-pill);
+      background: rgba(255, 212, 0, 0.12); color: var(--gold);
+      border: 1px solid rgba(255, 212, 0, 0.38); border-radius: var(--r-pill);
       padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .footer-cookie-btn:hover { background: var(--lime); color: var(--forest); }
+    .footer-cookie-btn:hover { background: var(--gold); color: var(--forest); }
     .hidden { display: none !important; }
 
-    /* ===== SCULPTED LEGAL, SPONSOR & MAP MODALS (EXACT DINODRIVERS) ===== */
+    /* ===== SCULPTED LEGAL, SPONSOR & MAP MODALS ===== */
     dialog.legal-modal {
       width: min(660px, calc(100vw - 32px)); max-height: 85vh;
       border: 0; border-radius: var(--r-lg); padding: 0;
-      box-shadow: 0 32px 84px rgba(29, 35, 15, 0.32);
+      box-shadow: 0 32px 84px rgba(20, 17, 10, 0.34);
       background: var(--pearl); color: var(--ink);
     }
-    dialog.legal-modal::backdrop { background: rgba(29, 35, 15, 0.56); backdrop-filter: blur(6px); }
+    dialog.legal-modal::backdrop { background: rgba(20, 17, 10, 0.58); backdrop-filter: blur(6px); }
     .modal-head {
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
       padding: 22px 26px; border-bottom: 1px solid var(--hairline);
@@ -1098,7 +1137,7 @@
     .sp-meta-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
     .sp-tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: var(--r-pill); background: var(--mist); color: var(--ink-2); }
     .sp-desc { font-size: 14.5px; color: var(--muted); margin: 0 0 8px; }
-    .sp-ext-link { font-size: 13.5px; font-weight: 700; color: var(--olive-ink); }
+    .sp-ext-link { font-size: 13.5px; font-weight: 700; color: var(--cobalt); }
     .sp-ext-muted { font-size: 13px; color: var(--muted); }
     .sp-app-cta { background: var(--sage); border-radius: var(--r-md); padding: 18px; }
     .sp-app-cta strong { display: block; font-size: 15.5px; color: var(--forest); margin-bottom: 6px; }
@@ -1113,16 +1152,16 @@
     }
     .map-gps-btn {
       align-self: flex-start; border: 0; border-radius: var(--r-pill);
-      background: var(--forest); color: var(--lime);
+      background: var(--forest); color: var(--gold);
       font-size: 13.5px; font-weight: 700; padding: 8px 16px; cursor: pointer;
     }
     .map-zones { display: flex; flex-wrap: wrap; gap: 6px; }
     .map-zone-chip {
       border: 0; background: var(--pearl); color: var(--ink-2);
       font-size: 12.5px; font-weight: 700; padding: 6px 12px;
-      border-radius: var(--r-pill); cursor: pointer; box-shadow: 0 2px 6px rgba(29, 35, 15, 0.06);
+      border-radius: var(--r-pill); cursor: pointer; box-shadow: 0 2px 6px rgba(20, 17, 10, 0.06);
     }
-    .map-zone-chip:hover { background: var(--lime); color: var(--forest); }
+    .map-zone-chip:hover { background: var(--gold); color: var(--forest); }
     .map-canvas { width: 100%; height: 320px; background: var(--sage); }
     .map-footer {
       display: flex; align-items: center; justify-content: space-between;
@@ -1130,7 +1169,7 @@
     }
     .map-readout { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .map-readout strong { font-size: 14.5px; color: var(--forest); }
-    .map-readout a { font-size: 12.5px; font-weight: 600; color: var(--olive-ink); text-decoration: underline; }
+    .map-readout a { font-size: 12.5px; font-weight: 600; color: var(--cobalt); text-decoration: underline; }
 
     /* Validation & 470ms SVG Check */
     .field input.is-invalid, .field select.is-invalid {
@@ -1145,35 +1184,32 @@
     .rappi-check-tick { stroke: var(--wa); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-dasharray: 24; stroke-dashoffset: 24; animation: rDraw 210ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards; }
     @keyframes rDraw { to { stroke-dashoffset: 0; } }
 
-    /* Exact DinoDrivers Dark Floating Cookie Bar */
+    /* Dark Floating Cookie Bar */
     .rappi-cookie-bar {
       position: fixed; right: 18px; bottom: 18px; z-index: 300;
       width: min(380px, calc(100vw - 36px)); padding: 16px 18px; border-radius: 18px;
-      background: rgba(29, 35, 15, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      color: #FFFFFF; box-shadow: 0 20px 48px rgba(29, 35, 15, 0.28); font-size: 13px; line-height: 1.45;
+      background: rgba(20, 17, 10, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      color: #FFFFFF; box-shadow: 0 20px 48px rgba(20, 17, 10, 0.30); font-size: 13px; line-height: 1.45;
     }
     .rappi-cookie-bar[hidden] { display: none !important; }
     .rappi-cookie-bar strong { display: block; font-size: 14px; margin-bottom: 4px; }
     .rappi-cookie-bar p { margin: 0 0 12px; color: rgba(255, 255, 255, 0.78); }
     .rappi-cookie-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .rappi-cookie-actions button { min-height: 36px; padding: 0 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.22); }
-    .rappi-ck-accept { background: var(--lime); color: var(--forest); border-color: var(--lime) !important; }
+    .rappi-ck-accept { background: var(--gold); color: var(--forest); border-color: var(--gold) !important; }
     .rappi-ck-ess { background: rgba(255, 255, 255, 0.10); color: #FFFFFF; }
 
-    /* Panel reveal animations (EXACT DINODRIVERS) */
+    /* Panel reveal animations */
     @keyframes panelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     dialog.legal-modal[open] { animation: modalIn 210ms cubic-bezier(0.22, 1, 0.36, 1) both; }
     .mode-panel:not(.hidden) { animation: panelIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    /* ===== RESPONSIVE (EXACT DINODRIVERS BREAKPOINTS + 375px BULLETPROOF) ===== */
+    /* ===== RESPONSIVE (375px BULLETPROOF) ===== */
     @media (max-width: 980px) {
       .nav-links { display: none; }
       .menu-toggle { display: inline-flex; }
-      .hero-bg { transform: none; object-position: 66% center; }
-      .hero-scrim {
-        background: linear-gradient(180deg, rgba(247, 250, 240, 0.94) 0%, rgba(247, 250, 240, 0.88) 58%, rgba(247, 250, 240, 0.52) 86%, #FFFFFF 100%);
-      }
+      .hero-bg { object-position: 68% 20%; }
       .modes-layout, .app-canvas, .driver-grid, .swiss-grid { grid-template-columns: 1fr; }
       .mode-rail-btn.active { transform: none; }
       .mode-media { height: 240px; }
@@ -1184,9 +1220,11 @@
       .wrap { padding: 0 16px; }
       .floating-nav-wrap { padding: 0 12px; top: 10px; }
       section.space, .driver-sec, .faq-sec, .trust-sec { padding: 48px 0; }
-      .hero { min-height: auto; padding: 100px 0 60px; }
+      .hero { min-height: auto; padding: 98px 0 60px; }
       .header-actions .pill-cta { display: none; }
-      .ticket-inputs, .form-grid, .footer-grid, .allies-grid { grid-template-columns: 1fr; }
+      .ride-card { padding: 18px; border-radius: var(--r-md); }
+      .ticket-pair, .loc-row, .form-grid, .footer-grid, .allies-grid { grid-template-columns: 1fr; }
+      .map-trigger-btn { width: 100%; }
       .ticket-tabs { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); border-radius: 18px; }
       .ticket-footer { flex-direction: column; align-items: stretch; }
       .ticket-submit { width: 100%; }
@@ -1204,7 +1242,7 @@
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
 
-  <!-- FLOATING CENTERED GLASS-PILL NAVBAR (IDENTICAL TO DINODRIVERS) -->
+  <!-- FLOATING CENTERED GLASS-PILL NAVBAR (DINODRIVERS STYLE) -->
   <div class="floating-nav-wrap">
     <header class="pill-header" id="topHeader">
       <div class="pill-inner">
@@ -1219,7 +1257,7 @@
         <nav class="nav-links" aria-label="Navegación principal">
           <a href="#servicios">Servicios</a>
           <a href="#app">Cómo funciona</a>
-          <a href="#comercios-aliados">Aliados</a>
+          <a href="#comercios-aliados">Tiendas y Aliados</a>
           <a href="./conductores.html">Conductores</a>
           <a href="./comercios.html">Comercios</a>
           <a href="#faq">Preguntas</a>
@@ -1237,7 +1275,7 @@
     <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Menú principal">
       <a href="#servicios">Servicios</a>
       <a href="#app">Cómo funciona</a>
-      <a href="#comercios-aliados">Comercios Aliados</a>
+      <a href="#comercios-aliados">Tiendas y Aliados</a>
       <a href="./mandadito.html">Mandadito y Delivery</a>
       <a href="./conductores.html">Conductores</a>
       <a href="./comercios.html">Afiliar Comercio</a>
@@ -1247,7 +1285,7 @@
   </div>
 
   <main id="contenido">
-    <!-- FULL-BLEED SUNLIT HERO (IDENTICAL DINODRIVERS STRUCTURE) -->
+    <!-- FULL-BLEED CINEMATIC MYKONOS-STYLE HERO + WIDER FROSTED QUOTE CARD -->
     <section class="hero" id="inicio">
       <img class="hero-bg" src="./assets/rappi_hero.webp" alt="Motorizado de Rappi Drivers listo para entregas en Barinas" width="1376" height="768">
       <div class="hero-scrim" aria-hidden="true"></div>
@@ -1255,7 +1293,7 @@
       <div class="wrap">
         <div class="hero-content">
           <h1>Tu ciudad en la puerta<br><span class="accent">de tu casa.</span></h1>
-          <p class="hero-lead">Delivery, mandaditos, compras locales, encomiendas y auxilio vial en Barinas, Socopó y Barinitas. Cotiza al instante por WhatsApp o pide desde la app.</p>
+          <p class="hero-lead">Delivery de tiendas, marcas, comida, farmacias, mandaditos y encomiendas en Barinas, Socopó y Barinitas. ¿Necesitas traslado o transporte? Te conectamos con DinoDrivers.</p>
 
           <form class="ride-card" id="quickOrderForm" novalidate>
             <div class="ticket-tabs" role="tablist" aria-label="Elige tu servicio">
@@ -1268,41 +1306,50 @@
             <div class="delivery-ally-row" id="deliveryAllyRow">
               <label class="skip-link" for="heroAllySelect">Negocio o comercio aliado</label>
               <select id="heroAllySelect" class="delivery-ally-select" data-delivery-ally-select>
-                <option value="">Selecciona el negocio o comercio…</option>
+                <option value="">Elige el negocio o lugar…</option>
               </select>
               <div class="input-box custom-store-wrap hidden" id="customStoreWrap">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9h16v11H4V9Z"/><path d="M9 20v-6h6v6"/></svg>
                 <label class="skip-link" for="customStoreInput">Nombre del negocio o lugar</label>
-                <input id="customStoreInput" type="text" placeholder="Escribe el nombre del negocio o lugar">
+                <input id="customStoreInput" type="text" placeholder="Escribe el nombre de la tienda o lugar">
               </div>
             </div>
 
             <div class="ticket-inputs" id="ticketInputs">
-              <div class="input-box" id="detailBox">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
-                <label class="skip-link" for="serviceDetailInput">Descripción del servicio</label>
-                <input id="serviceDetailInput" type="text" placeholder="Descripción del mandadito">
+              <div class="ticket-pair" id="ticketPair">
+                <div class="input-box" id="detailBox">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+                  <label class="skip-link" for="serviceDetailInput">Descripción del servicio</label>
+                  <input id="serviceDetailInput" type="text" placeholder="Descripción del mandadito">
+                </div>
+                <div class="input-box hidden" id="destBox">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <label class="skip-link" for="destInput">¿A dónde lo vas a enviar?</label>
+                  <input id="destInput" type="text" placeholder="¿A dónde lo vas a enviar?">
+                </div>
               </div>
-              <div class="input-box hidden" id="destBox">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                <label class="skip-link" for="destInput">¿A dónde lo vas a enviar?</label>
-                <input id="destInput" type="text" placeholder="¿A dónde lo vas a enviar?">
-              </div>
-              <div class="input-box input-box-map" id="locBox">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7 11.5 7.3 11.8a1 1 0 0 0 1.4 0C13 21.5 20 15.4 20 10a8 8 0 0 0-8-8Z"/></svg>
-                <label class="skip-link" for="locationInput">¿Dónde te ubicas?</label>
-                <input id="locationInput" type="text" placeholder="¿Dónde te ubicas?">
-                <button type="button" class="map-trigger-btn" data-open-map="locationInput" aria-label="Elegir ubicación en el mapa de Google Maps">📍 Mapa</button>
+
+              <!-- Venpide-inspired Dedicated Location Row with Standalone External Map Button -->
+              <div class="loc-row" id="locRow">
+                <div class="input-box" id="locBox">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7 11.5 7.3 11.8a1 1 0 0 0 1.4 0C13 21.5 20 15.4 20 10a8 8 0 0 0-8-8Z"/></svg>
+                  <label class="skip-link" for="locationInput">¿Dónde te ubicas?</label>
+                  <input id="locationInput" type="text" placeholder="¿Dónde te ubicas? (Ej. Alto Barinas, Av. 23 de Enero)">
+                </div>
+                <button type="button" class="map-trigger-btn" data-open-map="locationInput" aria-label="Elegir ubicación en el mapa de Google Maps">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Mapa
+                </button>
               </div>
             </div>
 
             <div class="ticket-dino-box hidden" id="ticketDinoBox">
-              <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="34" height="34">
-              <span>Los traslados urbanos en carro o moto se solicitan directamente con nuestro aliado <strong>DinoDrivers</strong>.</span>
+              <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="36" height="36">
+              <span>Todo lo que sea <strong>transporte en carro o moto y búsqueda de servicios de movilidad</strong> se coordina directamente con nuestro aliado <strong>DinoDrivers</strong>.</span>
             </div>
 
             <div class="ticket-footer">
-              <span class="ticket-note" id="ticketNote">Te cotizamos directo por WhatsApp</span>
+              <span class="ticket-note" id="ticketNote">Te cotizamos tu mandadito directo por WhatsApp</span>
               <button type="submit" class="ticket-submit" id="ticketSubmitBtn">
                 <svg id="ticketWaIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 0 0-8.48 15.14L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.29.15.46.12.64-.07.17-.2.74-.86.93-1.16.2-.29.39-.24.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
                 <span id="ticketSubmitTxt">Cotizar por WhatsApp</span>
@@ -1334,51 +1381,51 @@
       </div>
     </section>
 
-    <!-- TRUST BAR: CINTILLO INFINITO DE ALIADOS (EXACT DINODRIVERS STYLE) -->
+    <!-- TRUST BAR: CINTILLO INFINITO CON 14 LOGOS DE ALIADOS -->
     <section class="allies-marquee" data-allies-marquee aria-labelledby="mq-rappi-title">
       <div class="wrap mq-head">
         <h2 class="mq-title" id="mq-rappi-title">MARCAS Y COMERCIOS ALIADOS</h2>
         <p class="mq-note">Barinas · Socopó · Barinitas</p>
       </div>
       <div class="mq-rows">
-        <div class="marquee" style="--mq-speed:36s">
+        <div class="marquee" style="--mq-speed:46s">
           <div class="marquee-track"></div>
         </div>
       </div>
     </section>
 
-    <!-- ASYMMETRIC LEFT-RAIL SERVICES SWITCHER (EXACT DINODRIVERS .modes-sec) -->
+    <!-- ASYMMETRIC LEFT-RAIL SERVICES SWITCHER (RAPPI DELIVERY vs DINO TRANSPORTE) -->
     <section class="modes-sec" id="servicios">
       <div class="wrap">
         <div class="sec-head">
           <div>
             <h2>Elige el servicio que necesitas</h2>
-            <p>Selecciona un bloque para ver cómo operamos tus mandaditos, compras, encomiendas y traslados.</p>
+            <p>Deliveries de tiendas, marcas y mandaditos con Rappi Drivers. Traslados y servicios de transporte directamente con DinoDrivers.</p>
           </div>
-          <a href="./mandadito.html" class="btn btn-lime">Ver página de Mandadito →</a>
+          <a href="./mandadito.html" class="btn btn-gold">Ver página de Mandadito →</a>
         </div>
 
         <div class="modes-layout">
           <div class="mode-rail" role="tablist" aria-label="Servicios de Rappi Drivers">
             <button type="button" class="mode-rail-btn active" data-panel="m-mandadito" role="tab" aria-selected="true">
-              <span class="mode-rail-num">01</span>
+              <span class="mode-rail-num">01 · RAPPI DRIVERS</span>
               <strong>Mandadito Express</strong>
-              <span class="mode-sub">Diligencias rápidas, llaves, documentos y paquetes en Barinas.</span>
+              <span class="mode-sub">Diligencias rápidas, llaves, documentos y paquetes en tu ciudad.</span>
             </button>
             <button type="button" class="mode-rail-btn" data-panel="m-delivery" role="tab" aria-selected="false">
-              <span class="mode-rail-num">02</span>
-              <strong>Compras y Comida</strong>
-              <span class="mode-sub">Farmacias, supermercados, restaurantes y comercios locales.</span>
+              <span class="mode-rail-num">02 · RAPPI DRIVERS</span>
+              <strong>Delivery de Tiendas y Marcas</strong>
+              <span class="mode-sub">Restaurantes, farmacias, bodegones, postres y comercios locales.</span>
             </button>
             <button type="button" class="mode-rail-btn" data-panel="m-envios" role="tab" aria-selected="false">
-              <span class="mode-rail-num">03</span>
+              <span class="mode-rail-num">03 · RAPPI DRIVERS</span>
               <strong>Envíos y Encomiendas</strong>
-              <span class="mode-sub">Retiro en domicilio y entrega en agencias de envíos nacionales.</span>
+              <span class="mode-sub">Retiro en domicilio o tienda y entrega en agencias nacionales.</span>
             </button>
             <button type="button" class="mode-rail-btn" data-panel="m-traslados" role="tab" aria-selected="false">
-              <span class="mode-rail-num">04</span>
-              <strong>Traslados DinoDrivers</strong>
-              <span class="mode-sub">Viajes urbanos en carro o moto con nuestro aliado oficial.</span>
+              <span class="mode-rail-num">04 · VÍA DINODRIVERS</span>
+              <strong>Transporte y Servicios</strong>
+              <span class="mode-sub">Traslados en carro o moto y servicios de movilidad en DinoDrivers.</span>
             </button>
           </div>
 
@@ -1389,14 +1436,14 @@
               </div>
               <div class="mode-body">
                 <div class="mode-title-row"><h3>Mandadito Express</h3></div>
-                <p>Hacemos diligencias rápidas por ti dentro de Barinas, Socopó y Barinitas sin que tengas que salir de casa ni del trabajo.</p>
+                <p>Hacemos diligencias rápidas y compras puntuales por ti dentro de Barinas, Socopó y Barinitas sin que tengas que salir.</p>
                 <ul class="mode-bullets">
                   <li>Recogida y entrega de documentos, llaves, repuestos o paquetes.</li>
                   <li>Cotización directa por WhatsApp según tu ubicación exacta.</li>
                   <li>Comunicación directa con el motorizado hasta la entrega.</li>
                 </ul>
                 <div>
-                  <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Mandadito%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-cta">Pedir por WhatsApp →</a>
+                  <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Mandadito%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-wa">Pedir por WhatsApp →</a>
                 </div>
               </div>
             </article>
@@ -1406,15 +1453,15 @@
                 <img src="./assets/svc_delivery.webp" alt="Delivery de compras en farmacias, supermercados y comercios de Barinas" width="760" height="567" loading="eager">
               </div>
               <div class="mode-body">
-                <div class="mode-title-row"><h3>Compras y Comida</h3></div>
-                <p>Compramos y llevamos pedidos desde farmacias, supermercados, restaurantes y comercios locales directo a tu puerta.</p>
+                <div class="mode-title-row"><h3>Delivery de Tiendas y Marcas</h3></div>
+                <p>Compramos y llevamos tus pedidos desde restaurantes, farmacias, supermercados, heladerías, ropa y tiendas locales directo a tu puerta.</p>
                 <ul class="mode-bullets">
-                  <li>Disponible tanto desde la aplicación móvil como por WhatsApp.</li>
-                  <li>Compras puntuales en farmacias, supermercados y comida local.</li>
+                  <li>Disponible tanto desde la app de Rappi Drivers como por WhatsApp.</li>
+                  <li>Más de 100 tiendas, marcas y comercios activos en la ciudad.</li>
                   <li>Pago por Pago Móvil, efectivo o transferencia.</li>
                 </ul>
                 <div>
-                  <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Delivery%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-cta">Pedir por WhatsApp →</a>
+                  <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Delivery%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-wa">Pedir por WhatsApp →</a>
                 </div>
               </div>
             </article>
@@ -1432,7 +1479,7 @@
                   <li>Te enviamos el soporte del despacho realizado.</li>
                 </ul>
                 <div>
-                  <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Env%C3%ADo%20Nacional%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-cta">Coordinar por WhatsApp →</a>
+                  <a href="https://wa.me/584221808998?text=Hola%20Rappi%20Drivers%2C%20quiero%20cotizar%20un%20Env%C3%ADo%20Nacional%20en%20Barinas." target="_blank" rel="noopener noreferrer" class="btn btn-wa">Coordinar por WhatsApp →</a>
                 </div>
               </div>
             </article>
@@ -1444,12 +1491,12 @@
               <div class="mode-body">
                 <div class="mode-title-row">
                   <img src="./assets/dino_logo.webp" alt="Logo DinoDrivers" width="32" height="32" loading="eager">
-                  <h3>Traslados con DinoDrivers</h3>
+                  <h3>Transporte y Servicios con DinoDrivers</h3>
                 </div>
-                <p>¿Necesitas moverte por la ciudad en carro o moto? Te conectamos con DinoDrivers, nuestra plataforma aliada de viajes urbanos.</p>
+                <p>Todo lo relacionado con transporte de pasajeros en carro o moto, traslados urbanos y servicios de movilidad se solicita directamente en <strong>DinoDrivers</strong>.</p>
                 <ul class="mode-bullets">
-                  <li>Opciones de viaje en carro o en motocicleta.</li>
-                  <li>Acuerdas tu tarifa directamente dentro de la app de DinoDrivers.</li>
+                  <li>Viajes urbanos en carro o en motocicleta acordando tu tarifa.</li>
+                  <li>Servicios de traslado y movilidad gestionados en DinoDrivers.</li>
                   <li>Disponible en Google Play y Apple App Store.</li>
                 </ul>
                 <div>
@@ -1462,13 +1509,13 @@
       </div>
     </section>
 
-    <!-- BRIGHT TINTED SCULPTED APP WALKTHROUGH (EXACT DINODRIVERS .app-sec) -->
+    <!-- WARM SCULPTED APP WALKTHROUGH (SECTION 5: DARK SELECTED STEP!) -->
     <section class="app-sec" id="app">
       <div class="wrap">
         <div class="app-canvas">
           <div class="app-copy">
             <h2>Así funciona Rappi Drivers</h2>
-            <p>Recorre las 4 pantallas reales de nuestra aplicación oficial para pedir mandaditos, fijar tu ubicación exacta y explorar comercios.</p>
+            <p>Recorre las 4 pantallas reales de nuestra aplicación oficial para pedir mandaditos, fijar tu ubicación exacta y comprar en tiendas locales.</p>
 
             <div class="step-list" role="tablist" aria-label="Pasos de uso de la aplicación">
               <button type="button" class="step-btn active" data-idx="0" role="tab" aria-selected="true">
@@ -1482,8 +1529,8 @@
               <button type="button" class="step-btn" data-idx="1" role="tab" aria-selected="false">
                 <span class="step-num">2</span>
                 <div>
-                  <strong>Explora servicios desde el Inicio</strong>
-                  <span>Accede en un toque a delivery, compras locales, encomiendas y comercios destacados.</span>
+                  <strong>Explora deliverys desde el Inicio</strong>
+                  <span>Accede en un toque a tiendas, comida, farmacias, encomiendas y marcas destacadas.</span>
                 </div>
               </button>
 
@@ -1505,7 +1552,7 @@
             </div>
 
             <div class="honest-note">
-              <strong>Tarifa clara antes de despachar:</strong> confirmamos siempre el costo del traslado antes de asignar tu motorizado. Aceptamos Pago Móvil, efectivo y transferencia.
+              <strong>Tarifa clara antes de despachar:</strong> confirmamos siempre el costo del delivery antes de asignar tu motorizado. Aceptamos Pago Móvil, efectivo y transferencia.
             </div>
 
             <div class="stores-row" style="margin-bottom:0;">
@@ -1549,25 +1596,25 @@
       </div>
     </section>
 
-    <!-- SWISS-GRID MINIMAL TOP-HAIRLINE TRANSPARENCY ROW (EXACT DINODRIVERS) -->
+    <!-- SWISS-GRID MINIMAL TOP-HAIRLINE TRANSPARENCY ROW -->
     <section class="trust-sec" id="seguridad">
       <div class="wrap">
         <div class="sec-head sec-head-center">
           <h2>Transparencia en cada entrega</h2>
-          <p>Claridad en tarifas, cobertura visible y atención directa desde nuestro canal verificado de WhatsApp.</p>
+          <p>Claridad en tarifas, cobertura visible y separación clara entre delivery local y traslados urbanos.</p>
         </div>
 
         <div class="swiss-grid">
           <article class="swiss-col">
             <div class="swiss-num">01</div>
             <h3>Tarifa confirmada antes</h3>
-            <p>Te indicamos el costo exacto del traslado antes de despachar al motorizado. Pagas con Pago Móvil, efectivo o transferencia.</p>
+            <p>Te indicamos el costo exacto del delivery o mandadito antes de despachar al motorizado. Pagas con Pago Móvil, efectivo o transferencia.</p>
           </article>
 
           <article class="swiss-col">
             <div class="swiss-num">02</div>
-            <h3>Barinas · Socopó · Barinitas</h3>
-            <p>Cobertura activa con motorizados verificados para delivery, mandaditos, compras locales, encomiendas y auxilio vial.</p>
+            <h3>Delivery aquí · Traslados en Dino</h3>
+            <p>En Rappi Drivers pides tiendas, comida, farmacias y encomiendas en Barinas, Socopó y Barinitas. Para traslados y transporte usa <a href="https://fdgsky.github.io/dino-drivers-web/" target="_blank" rel="noopener noreferrer">DinoDrivers</a>.</p>
           </article>
 
           <article class="swiss-col">
@@ -1579,13 +1626,13 @@
       </div>
     </section>
 
-    <!-- COMERCIOS ALIADOS (HARMONIZED DINO DIRECTORY) -->
+    <!-- COMERCIOS ALIADOS (RAPPI DELIVERY vs DINO TRANSPORTE vs MEDIOS) -->
     <section class="allies-sec" id="comercios-aliados">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <h2>Sponsors y Aliados en Barinas</h2>
-            <p>Explora todos los comercios y aliados clasificados por rubro. Selecciona cualquiera para ver su información y pedir desde la app o WhatsApp.</p>
+            <h2>Tiendas, Marcas y Aliados</h2>
+            <p>Pide delivery en tus tiendas y restaurantes favoritos con Rappi Drivers. Los servicios de transporte y traslados te enlazan directo a DinoDrivers.</p>
           </div>
           <a href="./comercios.html" class="btn btn-forest">Afiliar mi comercio →</a>
         </div>
@@ -1595,13 +1642,13 @@
       </div>
     </section>
 
-    <!-- EQUAL-HEIGHT SCULPTED DRIVER & PARTNER RECRUITMENT (EXACT DINODRIVERS .driver-sec) -->
+    <!-- EQUAL-HEIGHT SCULPTED DRIVER & PARTNER RECRUITMENT -->
     <section class="driver-sec" id="aliados">
       <div class="wrap">
         <div class="sec-head driver-head">
           <div>
             <h2>Crece con Rappi Drivers</h2>
-            <p>Postúlate como motorizado repartidor o registra tu comercio como aliado en nuestra red de entregas.</p>
+            <p>Postúlate como motorizado repartidor o registra tu tienda/marca como aliado en nuestra red de entregas.</p>
           </div>
           <a href="./conductores.html" class="btn btn-forest">Abrir página de Conductores →</a>
         </div>
@@ -1622,8 +1669,8 @@
                 <li>Teléfono inteligente con WhatsApp y datos móviles.</li>
               </ul>
               <div>
-                <h3>¿Tienes un comercio?</h3>
-                <p>Restaurantes, farmacias, heladerías, pizzerías y tiendas en Barinas, Socopó y Barinitas pueden afiliarse a nuestra red.</p>
+                <h3>¿Tienes una tienda o marca?</h3>
+                <p>Restaurantes, farmacias, heladerías, pizzerías y tiendas en Barinas, Socopó y Barinitas pueden afiliarse a nuestra red de delivery.</p>
               </div>
             </div>
           </div>
@@ -1737,7 +1784,7 @@
       </div>
     </section>
 
-    <!-- CENTERED MINIMAL HAIRLINE FAQ (EXACT DINODRIVERS) -->
+    <!-- CENTERED MINIMAL HAIRLINE FAQ -->
     <section class="faq-sec" id="faq">
       <div class="wrap">
         <div class="sec-head sec-head-center">
@@ -1748,15 +1795,15 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>¿Cómo solicito un Mandadito o Delivery? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">Puedes descargar la app de Rappi Drivers en Google Play o App Store, o indicarnos arriba qué servicio necesitas y dónde te encuentras para cotizarte al instante por WhatsApp (+58 422-1808998).</div>
+            <div class="faq-body">Puedes descargar la app de Rappi Drivers en Google Play o App Store, o indicarnos arriba qué tienda o mandadito necesitas y tu ubicación para cotizarte al instante por WhatsApp (+58 422-1808998).</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Y si necesito un traslado en carro o moto? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Todo lo que sea transporte urbano de pasajeros, traslados en carro o moto y servicios de movilidad se solicita directamente en nuestro aliado oficial <a href="https://fdgsky.github.io/dino-drivers-web/" target="_blank" rel="noopener noreferrer" class="inline-link">DinoDrivers ↗</a>.</div>
           </details>
           <details class="faq-item">
             <summary>¿Qué métodos de pago aceptan? <span class="faq-plus" aria-hidden="true">+</span></summary>
             <div class="faq-body">Aceptamos Pago Móvil, efectivo y transferencia bancaria. Siempre confirmamos la cotización del servicio contigo antes de despachar el motorizado.</div>
-          </details>
-          <details class="faq-item">
-            <summary>¿Pueden comprar en farmacias o supermercados de Barinas? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">Sí. Compramos y entregamos desde farmacias, supermercados y comercios de Barinas, Socopó y Barinitas como servicio de compra y mensajería a solicitud del cliente.</div>
           </details>
           <details class="faq-item">
             <summary>¿Qué artículos no se pueden transportar? <span class="faq-plus" aria-hidden="true">+</span></summary>
@@ -1766,7 +1813,7 @@
       </div>
     </section>
 
-    <!-- CENTERED AIRY OFFICIAL CHANNELS (EXACT DINODRIVERS) -->
+    <!-- CENTERED AIRY OFFICIAL CHANNELS -->
     <section class="social-strip" aria-label="Canales oficiales de Rappi Drivers">
       <div class="wrap social-row">
         <div>
@@ -1799,7 +1846,7 @@
     </section>
   </main>
 
-  <!-- INSET FLOATING ROUNDED DARK-TINTA FOOTER CARD (IDENTICAL TO DINODRIVERS) -->
+  <!-- INSET FLOATING ROUNDED DARK OBSIDIAN FOOTER CARD (DINODRIVERS STYLE) -->
   <div class="footer-outer">
     <footer class="site-footer">
       <div class="footer-grid">
@@ -1808,10 +1855,10 @@
             <img src="./assets/rappi_logo.webp" alt="Logo Rappi Drivers" width="44" height="44" loading="eager">
             <div>
               <strong>Rappi Drivers, C.A.</strong>
-              <span style="font-size:14px;color:#A6B48F;">Barinas · Socopó · Barinitas</span>
+              <span style="font-size:14px;color:#B4AE9D;">Barinas · Socopó · Barinitas</span>
             </div>
           </div>
-          <p style="font-size:14px;color:#A6B48F;margin:0;">Delivery, mandaditos, encomiendas y auxilio vial. Atención por aplicación móvil y WhatsApp oficial (+58 422-1808998).</p>
+          <p style="font-size:14px;color:#B4AE9D;margin:0;">Delivery de tiendas, marcas, comida, mandaditos y encomiendas. Traslados urbanos vía DinoDrivers. WhatsApp oficial: +58 422-1808998.</p>
         </div>
 
         <div class="footer-col">
@@ -1829,7 +1876,7 @@
           <ul>
             <li><a href="#servicios">Servicios</a></li>
             <li><a href="#app">Cómo funciona la App</a></li>
-            <li><a href="#comercios-aliados">Comercios Aliados</a></li>
+            <li><a href="#comercios-aliados">Tiendas y Aliados</a></li>
             <li><a href="#faq">Preguntas frecuentes</a></li>
           </ul>
         </div>
@@ -1854,7 +1901,7 @@
     </footer>
   </div>
 
-  <!-- LEGAL MODALS (Modern Web Guidance: closedby="any" + form method="dialog") -->
+  <!-- LEGAL MODALS -->
   <dialog class="legal-modal" id="modalPrivacidad" closedby="any" aria-labelledby="tPriv">
     <div class="modal-head">
       <h3 id="tPriv">Política de Privacidad</h3>
@@ -1881,10 +1928,10 @@
     <div class="modal-body">
       <p>El uso de la plataforma informativa y los servicios de mensajería de <strong>Rappi Drivers, C.A.</strong> en Barinas, Socopó y Barinitas se rige por las siguientes condiciones generales:</p>
       <ul>
-        <li>Cada traslado o mandadito se cotiza y confirma previamente con el cliente antes del despacho del motorizado.</li>
+        <li>Cada delivery o mandadito se cotiza y confirma previamente con el cliente antes del despacho del motorizado.</li>
         <li>Las compras solicitadas en farmacias, supermercados y comercios locales se realizan como mandato expreso del usuario; los precios de los productos corresponden al comercio elegido.</li>
         <li>Los envíos nacionales consisten en el retiro local y entrega en la agencia de encomiendas indicada por el cliente, bajo las condiciones de dicha agencia.</li>
-        <li>El acceso a este sitio web informativo es público y libre.</li>
+        <li>Los traslados de pasajeros en carro o moto son operados por la plataforma aliada DinoDrivers.</li>
       </ul>
     </div>
   </dialog>
@@ -1998,12 +2045,10 @@
         }
       }
 
-      // Reserve bold text width on tabs (0px horizontal shift)
       document.querySelectorAll('.ticket-tab, .shot-pill').forEach(el => {
         if (!el.dataset.text) el.dataset.text = (el.textContent || '').trim();
       });
 
-      // Header scroll & accessible mobile drawer
       const header = document.getElementById('topHeader');
       const menuToggle = document.getElementById('menuToggle');
       const mobileDrawer = document.getElementById('mobileDrawer');
@@ -2027,12 +2072,14 @@
         }
       });
 
-      // Hero Quote Ticket (100% preserved logic)
+      // Hero Quote Ticket
       let selectedService = 'Mandadito';
       const ticketTabs = document.querySelectorAll('.ticket-tab');
       const ticketInputs = document.getElementById('ticketInputs');
+      const ticketPair = document.getElementById('ticketPair');
       const ticketDinoBox = document.getElementById('ticketDinoBox');
       const ticketNote = document.getElementById('ticketNote');
+      const ticketSubmitBtn = document.getElementById('ticketSubmitBtn');
       const ticketSubmitTxt = document.getElementById('ticketSubmitTxt');
       const ticketWaIcon = document.getElementById('ticketWaIcon');
       const ticketError = document.getElementById('ticketError');
@@ -2044,7 +2091,6 @@
       const detailInput = document.getElementById('serviceDetailInput');
       const destBox = document.getElementById('destBox');
       const destInput = document.getElementById('destInput');
-      const locBox = document.getElementById('locBox');
       const locInput = document.getElementById('locationInput');
 
       function clearTicketErr() {
@@ -2082,36 +2128,37 @@
         if (heroAllySelect && heroAllySelect.options[0]) {
           heroAllySelect.options[0].textContent = isMandadito
             ? 'Elige el negocio o lugar…'
-            : 'Elige el comercio aliado…';
+            : 'Elige la tienda o marca aliada…';
         }
         if (customStoreWrap) {
           customStoreWrap.classList.toggle('hidden', !(isMandadito || isDelivery) || heroAllySelect.value !== '__otro__');
         }
 
         ticketInputs.classList.toggle('hidden', isTraslado);
-        ticketInputs.classList.toggle('single-col', isDelivery);
+        ticketPair.classList.toggle('hidden', isDelivery || isTraslado);
+        ticketPair.classList.toggle('single-col', isMandadito);
         detailBox.classList.toggle('hidden', isDelivery || isTraslado);
         destBox.classList.toggle('hidden', !isEnvio);
-        locBox.classList.toggle('ticket-row-full', isEnvio);
 
         if (isMandadito) {
           detailInput.placeholder = 'Descripción del mandadito';
-          locInput.placeholder = '¿Dónde te ubicas?';
+          locInput.placeholder = '¿Dónde te ubicas? (Ej. Alto Barinas, Av. 23 de Enero)';
           ticketNote.textContent = 'Te cotizamos tu mandadito directo por WhatsApp';
         } else if (isDelivery) {
-          locInput.placeholder = 'Tu ubicación en Barinas';
+          locInput.placeholder = '¿Dónde entregamos tu pedido? (Ej. Alto Barinas)';
           ticketNote.textContent = 'En WhatsApp te preguntaremos qué deseas pedir';
         } else if (isEnvio) {
           detailInput.placeholder = '¿Qué vas a enviar?';
           destInput.placeholder = '¿A dónde lo vas a enviar?';
-          locInput.placeholder = '¿Dónde te ubicas? (punto de retiro)';
+          locInput.placeholder = '¿Dónde retiramos tu paquete?';
           ticketNote.textContent = 'Retiro y entrega a agencias o direcciones';
         } else {
-          ticketNote.textContent = 'Plataforma aliada de viajes urbanos';
+          ticketNote.textContent = 'Transporte y traslados urbanos vía DinoDrivers';
         }
 
         ticketDinoBox.classList.toggle('hidden', !isTraslado);
         ticketWaIcon.classList.toggle('hidden', isTraslado);
+        ticketSubmitBtn.classList.toggle('is-dino', isTraslado);
         ticketSubmitTxt.textContent = isTraslado ? 'Ir a DinoDrivers ↗' : 'Cotizar por WhatsApp';
         document.cookie = `rappi_pref_tab=${encodeURIComponent(name)}; Max-Age=15552000; Path=/; SameSite=Lax`;
       }
@@ -2172,7 +2219,7 @@
             if (!ubicacion) locInput.classList.add('is-invalid');
             ticketError.style.color = '#B42318';
             ticketError.textContent = !lugar
-              ? (needCustom ? 'Escribe el nombre del comercio donde deseas pedir.' : 'Selecciona el comercio o lugar para tu delivery.')
+              ? (needCustom ? 'Escribe el nombre de la tienda donde deseas pedir.' : 'Selecciona la tienda o marca para tu delivery.')
               : 'Indica tu ubicación o márcala en el mapa.';
             (!lugar ? (needCustom ? customStoreInput : heroAllySelect) : locInput).focus();
             return;
@@ -2201,7 +2248,7 @@
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
 
-      // Asymmetric Left-Rail Services Gallery (EXACT DINODRIVERS INTERACTION)
+      // Asymmetric Left-Rail Services Gallery
       const railBtns = document.querySelectorAll('.mode-rail-btn');
       const modePanels = document.querySelectorAll('.mode-panel');
       railBtns.forEach(btn => {
@@ -2216,7 +2263,7 @@
         });
       });
 
-      // 4-Step Synced 3D Phone Swap Carousel (EXACT DINODRIVERS INTERACTION)
+      // 4-Step Synced 3D Phone Swap Carousel
       const phoneTrack = document.getElementById('phoneTrack');
       const phoneShell = document.getElementById('phoneShell');
       const stepBtns = document.querySelectorAll('.step-btn');
@@ -2307,7 +2354,7 @@
         const msg = `Hola Rappi Drivers, deseo postularme como CONDUCTOR:\n• Nombre: ${name}\n• Disponibilidad: ${avail}\n• WhatsApp: ${phone}\n• Moto: ${moto}\n• Sector: ${zone}\n• Documentación vigente lista para verificación presencial.`;
         if (RAPPI_NOTIFY_EMAIL) {
           if (btn) btn.disabled = true;
-          fb.style.color = '#1D230F';
+          fb.style.color = '#14110A';
           fb.textContent = 'Enviando postulación al correo oficial…';
           try {
             await sendEmailNotification(`Nueva postulación Conductor — ${name}`, {
@@ -2361,7 +2408,7 @@
         const msg = `Hola Rappi Drivers, quiero afiliar mi COMERCIO ALIADO:\n• Comercio: ${name}\n• Contacto: ${contact}\n• WhatsApp: ${phone}\n• Rubro: ${cat}\n• Ubicación: ${zone}`;
         if (RAPPI_NOTIFY_EMAIL) {
           if (btn) btn.disabled = true;
-          fb.style.color = '#1D230F';
+          fb.style.color = '#14110A';
           fb.textContent = 'Enviando registro de comercio al correo oficial…';
           try {
             await sendEmailNotification(`Nuevo Comercio Aliado — ${name}`, {

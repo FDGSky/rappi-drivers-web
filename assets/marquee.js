@@ -7,7 +7,7 @@
       const res = await fetch('./assets/data/aliados.json', { signal: AbortSignal.timeout(9000) });
       if (!res.ok) return;
       const data = await res.json();
-      items = (data.aliados || []).filter(a => a && a.activo === true && a.logo && a.enlace);
+      items = (data.aliados || []).filter(a => a && a.activo === true && a.logo);
     } catch (_) {
       return;
     }
@@ -18,7 +18,7 @@
 
     // Ensure enough items per half-track so wide viewports never show a gap
     let base = items.slice();
-    while (base.length < 8) base = base.concat(items);
+    while (base.length < 10) base = base.concat(items);
 
     const buildList = (dup) => {
       const ul = document.createElement('ul');
@@ -31,19 +31,23 @@
         li.className = 'mq-item';
         const link = document.createElement('a');
         link.className = 'mq-link';
-        link.href = a.enlace;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
+        if (a.enlace) {
+          link.href = a.enlace;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        } else {
+          link.href = '#comercios-aliados';
+        }
         if (dup) {
           link.tabIndex = -1;
         } else {
-          link.setAttribute('aria-label', `${a.nombre}${a.rubro ? ' — ' + a.rubro : ''} (abre en nueva pestaña)`);
+          link.setAttribute('aria-label', `${a.nombre}${a.rubro ? ' — ' + a.rubro : ''}`);
         }
 
         const img = document.createElement('img');
         img.className = 'mq-logo';
         img.src = a.logo;
-        const dh = 44;
+        const dh = 42;
         const dw = (a.logoWidth && a.logoHeight) ? Math.round(a.logoWidth * dh / a.logoHeight) : 120;
         img.width = dw;
         img.height = dh;

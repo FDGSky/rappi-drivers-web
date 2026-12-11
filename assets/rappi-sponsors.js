@@ -48,19 +48,28 @@
       ? `<a href="${esc(ally.enlace)}" target="_blank" rel="noopener noreferrer" class="sp-ext-link">${esc(ally.instagram || 'Visitar sitio oficial')} ↗</a>`
       : `<span class="sp-ext-muted">Comercio activo en la red de Barinas</span>`;
 
-    const orderBox = ally.enDelivery === false
+    const DINO_URL = 'https://fdgsky.github.io/dino-drivers-web/';
+    const orderBox = ally.soloDino
       ? `<div class="sp-app-cta">
-           <strong>Alianza oficial de Rappi Drivers</strong>
-           <p>Descarga la App de Rappi Drivers para aprovechar todos nuestros servicios y alianzas en Barinas.</p>
+           <strong>Traslados y servicios vía DinoDrivers</strong>
+           <p>Todo lo relacionado con transporte urbano, traslados o servicios de movilidad se coordina directamente a través de nuestro aliado <strong>DinoDrivers</strong>.</p>
            <div class="sp-app-btns">
-             <a href="${PLAY_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Google Play ↗</a>
-             <a href="${IOS_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-ink">App Store ↗</a>
-             ${ally.enlace ? `<a href="${esc(ally.enlace)}" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Ir al aliado ↗</a>` : ''}
+             <a href="${DINO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Ir a DinoDrivers ↗</a>
+             ${ally.enlace && ally.enlace !== DINO_URL ? `<a href="${esc(ally.enlace)}" target="_blank" rel="noopener noreferrer" class="btn btn-sage">Ver sitio del aliado ↗</a>` : ''}
+           </div>
+         </div>`
+      : ally.enDelivery === false
+      ? `<div class="sp-app-cta">
+           <strong>Aliado oficial en Barinas</strong>
+           <p>Este aliado pertenece a nuestra red de medios, plataformas o espacios locales. ¿Necesitas trasladarte hasta allá? Pide tu viaje con <strong>DinoDrivers</strong>.</p>
+           <div class="sp-app-btns">
+             ${ally.enlace ? `<a href="${esc(ally.enlace)}" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Visitar aliado ↗</a>` : ''}
+             <a href="${DINO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-sage">Ir en DinoDrivers ↗</a>
            </div>
          </div>`
       : `<div class="sp-app-cta">
            <strong>¿Quieres pedir en ${esc(ally.nombre)}?</strong>
-           <p>Para pedir más rápido, ver promociones y seguir tu motorizado en tiempo real, te recomendamos pedir desde la <strong>App oficial de Rappi Drivers</strong>.</p>
+           <p>Para pedir delivery de tiendas, comida y marcas locales más rápido y seguir tu motorizado, usa la <strong>App oficial de Rappi Drivers</strong> o cotiza por WhatsApp.</p>
            <div class="sp-app-btns">
              <a href="${PLAY_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Pedir en Google Play ↗</a>
              <a href="${IOS_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Pedir en App Store ↗</a>
@@ -184,6 +193,9 @@
         const iconHtml = a.logo
           ? `<span class="ally-icon ally-icon-logo"><img src="${esc(a.logo)}" alt="" width="44" height="28" loading="lazy" decoding="async"></span>`
           : `<span class="ally-icon ally-icon-init" aria-hidden="true">${esc(initials(a.nombre))}</span>`;
+        const cardCta = a.soloDino
+          ? 'Ir con DinoDrivers ↗'
+          : (a.enDelivery === false ? 'Ver info del aliado →' : 'Pedir con Rappi →');
         btn.innerHTML = `
           <div class="ally-top">
             ${iconHtml}
@@ -191,7 +203,7 @@
           </div>
           <strong>${esc(a.nombre)}</strong>
           <span class="ally-desc">${esc(a.rubro)} · ${esc(a.ciudad || 'Barinas')}</span>
-          <span class="sp-card-cta">Ver info y pedir →</span>
+          <span class="sp-card-cta${a.soloDino ? ' sp-card-cta-dino' : ''}">${cardCta}</span>
         `;
         btn.addEventListener('click', () => openSponsorModal(a));
         gridWrap.appendChild(btn);

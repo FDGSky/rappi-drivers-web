@@ -14,7 +14,8 @@
       "instagram": "@dinodriversapp",
       "descripcion": "Aliado oficial de traslados urbanos en carro y moto, y asistencia vial RapiAsiste en Barinas.",
       "enDelivery": false,
-      "activo": true
+      "activo": true,
+      "soloDino": true
     },
     {
       "id": "cashea",
@@ -62,18 +63,34 @@
       "activo": true
     },
     {
+      "nombre": "Churromanía",
+      "rubro": "Churros y postres",
+      "categoria": "Postres y Heladerías",
+      "ciudad": "Barinas",
+      "descripcion": "Churros recién hechos, toppings y postres disponibles por delivery en Barinas.",
+      "enlace": "https://www.instagram.com/churromania/",
+      "instagram": "@churromania",
+      "logo": "./assets/allies/churromania.webp",
+      "logoWidth": 224,
+      "logoHeight": 88,
+      "activo": true,
+      "enDelivery": true
+    },
+    {
       "id": "creditotal",
       "nombre": "Creditotal",
       "rubro": "Plataforma de financiamiento",
       "categoria": "Plataformas y Finanzas",
       "ciudad": "Venezuela",
-      "logo": "",
+      "logo": "./assets/allies/creditotal.webp",
       "enlace": "",
       "instagram": "",
       "descripcion": "Plataforma de financiamiento en Venezuela.",
-      "activo": false,
+      "activo": true,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 313,
+      "logoHeight": 88
     },
     {
       "id": "bancaamiga",
@@ -81,13 +98,15 @@
       "rubro": "Banco / servicios financieros",
       "categoria": "Plataformas y Finanzas",
       "ciudad": "Venezuela",
-      "logo": "",
+      "logo": "./assets/allies/bancamiga.webp",
       "enlace": "",
       "instagram": "",
       "descripcion": "Banco / servicios financieros en Venezuela.",
-      "activo": false,
+      "activo": true,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 333,
+      "logoHeight": 88
     },
     {
       "id": "landes-credilandes",
@@ -249,13 +268,15 @@
       "rubro": "Calzado deportivo (vía Max Sport)",
       "categoria": "Moda, Belleza y Deporte",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/skx.webp",
       "enlace": "https://www.instagram.com/skxvenezuela/",
       "instagram": "@skxvenezuela",
       "descripcion": "Calzado deportivo (vía Max Sport) en Barinas.",
-      "activo": false,
+      "activo": true,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 292,
+      "logoHeight": 88
     },
     {
       "id": "autoxpress-barinas",
@@ -269,7 +290,8 @@
       "descripcion": "Autolavado / mantenimiento de motos en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false,
+      "soloDino": true
     },
     {
       "id": "yogurt-frizz",
@@ -319,13 +341,15 @@
       "rubro": "Comida rápida (compras asistidas)",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/mcdonalds.webp",
       "enlace": "",
       "instagram": "",
       "descripcion": "Comida rápida (compras asistidas) en Barinas.",
-      "activo": false,
+      "activo": true,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 341,
+      "logoHeight": 88
     },
     {
       "id": "restaurante-el-bristol",
@@ -535,7 +559,7 @@
       "descripcion": "Salud / laboratorio y exámenes médicos en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "fullpapas",
@@ -641,13 +665,15 @@
       "rubro": "Avícola / pollos y comida (Barinas y Socopó)",
       "categoria": "Bodegones y Alimentos",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ricopollo.webp",
       "enlace": "https://www.instagram.com/ricopollovzla/",
       "instagram": "@ricopollovzla",
       "descripcion": "Avícola / pollos y comida (Barinas y Socopó) en Barinas.",
-      "activo": false,
+      "activo": true,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 310,
+      "logoHeight": 88
     },
     {
       "id": "restobar-el-barco",
@@ -1047,13 +1073,15 @@
       "rubro": "Parrillera",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/toro.webp",
       "enlace": "",
       "instagram": "",
       "descripcion": "Parrillera en Barinas.",
-      "activo": false,
+      "activo": true,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 240,
+      "logoHeight": 180
     },
     {
       "id": "los-perros-de-sandrita",
@@ -1355,13 +1383,15 @@
       "rubro": "Agua potable / servicios",
       "categoria": "Panadería y Víveres",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/acualba.webp",
       "enlace": "",
       "instagram": "",
       "descripcion": "Agua potable / servicios en Barinas.",
-      "activo": false,
+      "activo": true,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 240,
+      "logoHeight": 126
     },
     {
       "id": "mercantil-mariana",
@@ -1403,7 +1433,8 @@
       "descripcion": "Venta de motos en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false,
+      "soloDino": true
     },
     {
       "id": "la-vizcaina",
@@ -1425,13 +1456,16 @@
       "rubro": "Servicios automotrices / multiservicios",
       "categoria": "Motos, Auto y Ferretería",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/rt110.webp",
       "enlace": "",
       "instagram": "",
       "descripcion": "Servicios automotrices / multiservicios en Barinas.",
-      "activo": false,
+      "activo": true,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false,
+      "logoWidth": 232,
+      "logoHeight": 139,
+      "soloDino": true
     },
     {
       "id": "sinotruk",
@@ -1445,7 +1479,8 @@
       "descripcion": "Camiones / transporte pesado en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false,
+      "soloDino": true
     },
     {
       "id": "ferreagro-el-maracucho",
@@ -1515,7 +1550,8 @@
       "descripcion": "Bienes raíces / construcción en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false,
+      "soloDino": true
     },
     {
       "id": "mundo-elec",
@@ -1641,7 +1677,7 @@
       "descripcion": "Barbería en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "ok-barber",
@@ -1655,7 +1691,7 @@
       "descripcion": "Barbería en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "titan-fitness-gym",
@@ -1669,7 +1705,7 @@
       "descripcion": "Gimnasio en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "avila-gym",
@@ -1683,7 +1719,7 @@
       "descripcion": "Gimnasio en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "academia-kelly-cardenas",
@@ -1697,7 +1733,7 @@
       "descripcion": "Academia de baloncesto en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "el-poblado",
@@ -1711,7 +1747,7 @@
       "descripcion": "Club nocturno / eventos (C.C. Catador) en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "tiquemax",
@@ -1719,13 +1755,15 @@
       "rubro": "Boletería / entradas",
       "categoria": "Servicios y Otros",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/tiquemax.webp",
       "enlace": "https://www.tiquemax.com/",
       "instagram": "tiquemax.com",
       "descripcion": "Boletería / entradas en Barinas.",
-      "activo": false,
+      "activo": true,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 309,
+      "logoHeight": 88
     },
     {
       "id": "new-reality",
@@ -1739,7 +1777,7 @@
       "descripcion": "Simulador de realidad virtual en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "hotel-kactus-c-a",
@@ -1753,7 +1791,7 @@
       "descripcion": "Hotel / hospedaje en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "instituto-de-formacion-andres-bello-ifab",
@@ -1767,7 +1805,7 @@
       "descripcion": "Educación / idiomas y diseño gráfico en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "veterinaria-ana-martinez",
@@ -1781,7 +1819,7 @@
       "descripcion": "Veterinaria / salud animal en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "retratos-venezuela",
@@ -1809,7 +1847,8 @@
       "descripcion": "Electricista e instalador de aires en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false,
+      "soloDino": true
     },
     {
       "id": "c-c-los-corrales",
@@ -1823,7 +1862,7 @@
       "descripcion": "Centro comercial en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": false
     },
     {
       "id": "jelions",
@@ -1939,7 +1978,7 @@
     },
     {
       "id": "c-c-cima",
-      "nombre": "** C.C. Cima",
+      "nombre": "C.C. Cima",
       "rubro": "Centro comercial",
       "categoria": "Centros Comerciales",
       "ciudad": "Barinas",
