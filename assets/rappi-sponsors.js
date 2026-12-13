@@ -1,7 +1,7 @@
 (function () {
   const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.virtech.rappidrivers.client';
   const IOS_URL = 'https://apps.apple.com/app/rappi-drivers/id6823273016';
-  const PAGE_SIZE = 11;
+  const PAGE_SIZE = 12;
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -228,7 +228,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn btn-ink';
-        btn.textContent = `Ver todos los aliados (+${rem} comercios más)`;
+        btn.textContent = `Ver los ${filtered.length} aliados (+${rem} comercios más)`;
         btn.addEventListener('click', () => { expanded = true; renderGrid(); });
         moreWrap.appendChild(btn);
       } else if (expanded && !q && activeCat === 'Todos' && filtered.length > PAGE_SIZE) {
