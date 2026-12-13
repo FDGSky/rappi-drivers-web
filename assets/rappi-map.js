@@ -48,9 +48,9 @@
         <form method="dialog"><button type="submit" class="modal-close" aria-label="Cerrar mapa">✕</button></form>
       </div>
       <div class="map-toolbar">
-        <button type="button" class="map-gps-btn" id="rappiMapGps">🎯 Usar mi GPS</button>
+        <button type="button" class="map-gps-btn" id="rappiMapGps"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Usar mi GPS</button>
         <div class="map-zones" aria-label="Zonas frecuentes de Barinas">
-          ${ZONES.map((z, i) => `<button type="button" class="map-zone-chip" data-z="${i}">${z.name}</button>`).join('')}
+          ${ZONES.map((z, i) => `<button type="button" class="map-zone-chip" data-z="${i}" aria-pressed="false">${z.name}</button>`).join('')}
         </div>
       </div>
       <div id="rappiMapCanvas" class="map-canvas" role="application" aria-label="Mapa interactivo de Barinas para elegir ubicación"></div>
@@ -120,11 +120,19 @@
         });
         gTiles.addTo(mapInst);
         marker = L.marker(BARINAS, { draggable: true }).addTo(mapInst);
+        const clearZoneSelection = () => {
+          dlg.querySelectorAll('.map-zone-chip').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+        };
         mapInst.on('click', (ev) => {
+          clearZoneSelection();
           updatePin(ev.latlng.lat, ev.latlng.lng, 'Punto en mapa');
           reverseLabel(ev.latlng.lat, ev.latlng.lng);
         });
         marker.on('dragend', () => {
+          clearZoneSelection();
           const pos = marker.getLatLng();
           updatePin(pos.lat, pos.lng, 'Punto en mapa');
           reverseLabel(pos.lat, pos.lng);
@@ -134,12 +142,16 @@
           btn.addEventListener('click', () => {
             const z = ZONES[Number(btn.dataset.z)];
             if (!z) return;
+            clearZoneSelection();
+            btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
             mapInst.setView([z.lat, z.lng], 15);
             updatePin(z.lat, z.lng, `${z.name}, Barinas`);
           });
         });
 
         const gpsBtn = document.getElementById('rappiMapGps');
+        const gpsDefaultHtml = gpsBtn ? gpsBtn.innerHTML : 'Usar mi GPS';
         if (gpsBtn) {
           gpsBtn.addEventListener('click', () => {
             if (!navigator.geolocation) {
@@ -149,14 +161,15 @@
             gpsBtn.textContent = 'Buscando GPS…';
             navigator.geolocation.getCurrentPosition(
               pos => {
-                gpsBtn.textContent = '🎯 Usar mi GPS';
+                gpsBtn.innerHTML = gpsDefaultHtml;
+                clearZoneSelection();
                 const { latitude, longitude } = pos.coords;
                 mapInst.setView([latitude, longitude], 16);
                 updatePin(latitude, longitude, 'Mi ubicación GPS');
                 reverseLabel(latitude, longitude);
               },
               () => {
-                gpsBtn.textContent = '🎯 Usar mi GPS';
+                gpsBtn.innerHTML = gpsDefaultHtml;
                 document.getElementById('rappiMapLabel').textContent = 'No se pudo activar el GPS. Toca el mapa para marcar tu punto.';
               },
               { enableHighAccuracy: true, timeout: 8000 }

@@ -976,6 +976,26 @@ dialog.legal-modal[open] {
 .rappi-ck-ess { background: #FFFFFF; color: #14110A; }
 @media (max-width: 600px) {
   #sponsorModalBody { padding: 18px; }
-.sp-modal-top { flex-direction: column; }
+  .sp-modal-top { flex-direction: column; }
   .map-canvas { margin-inline: 18px; width: calc(100% - 36px) !important; height: 260px; }
 }
+
+/* Warm Orange Accent, Dark Selected Map Zones & Tactile Microinteractions */
+:root {
+  --orange: #D9480F;
+  --orange-hover: #B53808;
+  --rappi-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.map-zone-chip { transition: background 0.16s ease, color 0.16s ease, transform 0.16s var(--rappi-spring); }
+.map-zone-chip.active,
+.map-zone-chip[aria-pressed="true"] {
+  background: var(--ink) !important;
+  color: var(--yellow) !important;
+  box-shadow: 0 6px 16px rgba(20, 17, 10, 0.24);
+}
+.btn:active, .map-zone-chip:active, .map-gps-btn:active { transform: scale(0.96); }
+a { text-underline-offset: 0.2em; }
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .map-zone-chip:active, .map-gps-btn:active { transform: none; }
+}
+

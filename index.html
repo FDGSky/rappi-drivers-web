@@ -48,11 +48,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ==========================================================================
-       Rappi Drivers — DinoDrivers Design System × Mykonos Hero × Venpide Clarity
-       Palette:
+       Rappi Drivers — Authentic Warm Yellow & Orange Delivery Identity
+       Palette (60-30-10 + HSB Golden Ratio dark selections):
          Primary Rappi Yellow: #FFD400 (hover #ECC300) | Warm Mist: #FAF8F1 | Cream: #F7F0D4
-         Obsidian Ink: #14110A / #241E12
-         Contrasting Complementary Accent (opposite Yellow, Venpide-inspired): #1233A6
+         Obsidian Ink: #14110A / #262013
+         Warm Rappi Orange Accent (WCAG AA on white): #D9480F (hover #B53808)
          WhatsApp CTA (ALWAYS Green): #169C46 (hover #118038)
        ========================================================================== */
     :root {
@@ -62,15 +62,15 @@
       --sage-deep: #EFE3B2;
       --gold: #FFD400;
       --gold-hover: #ECC300;
-      --amber-ink: #8A6200;
+      --amber-ink: #8A5300;
       --forest: #14110A;
       --forest-soft: #262013;
       --ink: #14110A;
       --ink-2: #332C1E;
       --muted: #615A49;
-      /* Complementary High-Contrast Color against Yellow #FFD400 (Venpide-inspired Cobalt) */
-      --cobalt: #1233A6;
-      --cobalt-hover: #0D2784;
+      /* Authentic Warm Orange Accent (high contrast against white/cream, zero unrelated blue) */
+      --cobalt: #D9480F;
+      --cobalt-hover: #B53808;
       /* WhatsApp ALWAYS Green */
       --wa: #169C46;
       --wa-hover: #118038;
@@ -843,7 +843,7 @@
       transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .sponsor-search-bar input:focus {
-      background: var(--pearl); border-color: var(--cobalt); box-shadow: 0 0 0 4px rgba(18, 51, 166, 0.14);
+      background: var(--pearl); border-color: var(--cobalt); box-shadow: 0 0 0 4px rgba(217, 72, 15, 0.16);
     }
     .sp-count-badge {
       font-size: 13.5px; font-weight: 800; color: var(--forest);
@@ -1232,8 +1232,76 @@
       .app-canvas { border-radius: 28px; padding: 26px 18px; }
       .site-footer { border-radius: 26px; padding: 38px 20px 26px; }
     }
+    /* Dark selected map zone chip, dashed route tracker & warm Editorial KPI strip */
+    .map-zone-chip { transition: background 0.16s ease, color 0.16s ease, transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .map-zone-chip.active,
+    .map-zone-chip[aria-pressed="true"] {
+      background: var(--forest);
+      color: var(--gold);
+      box-shadow: 0 6px 16px rgba(20, 17, 10, 0.24);
+    }
+    .step-list { position: relative; padding-left: 22px; }
+    .step-list::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 18px;
+      bottom: 18px;
+      width: 2px;
+      background: repeating-linear-gradient(180deg, rgba(20, 17, 10, 0.22) 0 6px, transparent 6px 12px);
+    }
+    .step-route-dot {
+      position: absolute;
+      left: 1px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 0 4px rgba(217, 72, 15, 0.18);
+      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .rappi-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0 0 24px;
+    }
+    .rappi-kpi-card {
+      background: var(--mist);
+      border: 1px solid rgba(20, 17, 10, 0.07);
+      border-radius: var(--r-md);
+      padding: 20px 22px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .rappi-kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-air); }
+    .rappi-kpi-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cobalt); margin-bottom: 8px;
+    }
+    .rappi-kpi-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cobalt); }
+    .rappi-kpi-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--forest);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+    .rappi-kpi-label { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+    @media (max-width: 780px) {
+      .rappi-kpi-grid { grid-template-columns: 1fr; }
+      .step-list { padding-left: 0; }
+      .step-list::before, .step-route-dot { display: none; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .phone-track, .phone-shell, .btn, .store-btn, .ticket-tab, .mode-rail-btn, .step-btn, .shot-pill, .social-btn, .form-submit { transition: none !important; }
+      .phone-track, .phone-shell, .btn, .store-btn, .ticket-tab, .mode-rail-btn, .step-btn, .shot-pill, .social-btn, .form-submit, .step-route-dot, .map-zone-chip { transition: none !important; }
       dialog.legal-modal[open], .mode-panel:not(.hidden), .rappi-check-circle, .rappi-check-tick { animation: none !important; stroke-dashoffset: 0 !important; }
     }
   </style>
@@ -1517,7 +1585,8 @@
             <h2>Así funciona Rappi Drivers</h2>
             <p>Recorre las 4 pantallas reales de nuestra aplicación oficial para pedir mandaditos, fijar tu ubicación exacta y comprar en tiendas locales.</p>
 
-            <div class="step-list" role="tablist" aria-label="Pasos de uso de la aplicación">
+            <div class="step-list" id="rappiStepList" role="tablist" aria-label="Pasos de uso de la aplicación">
+              <span class="step-route-dot" id="stepRouteDot" aria-hidden="true"></span>
               <button type="button" class="step-btn active" data-idx="0" role="tab" aria-selected="true">
                 <span class="step-num">1</span>
                 <div>
@@ -1635,6 +1704,24 @@
             <p>Pide delivery en tus tiendas y restaurantes favoritos con Rappi Drivers. Los servicios de transporte y traslados te enlazan directo a DinoDrivers.</p>
           </div>
           <a href="./comercios.html" class="btn btn-forest">Afiliar mi comercio →</a>
+        </div>
+
+        <div class="rappi-kpi-grid" aria-label="Cifras de cobertura de Rappi Drivers">
+          <article class="rappi-kpi-card">
+            <span class="rappi-kpi-tag">Red Comercial</span>
+            <strong class="rappi-kpi-num" data-count-to="157" data-count-prefix="+">+157</strong>
+            <p class="rappi-kpi-label">Tiendas, restaurantes, farmacias y comercios aliados disponibles para pedir delivery.</p>
+          </article>
+          <article class="rappi-kpi-card">
+            <span class="rappi-kpi-tag">Cobertura Local</span>
+            <strong class="rappi-kpi-num" data-count-to="3" data-count-suffix=" ciudades">3 ciudades</strong>
+            <p class="rappi-kpi-label">Operación activa en Barinas, Socopó y Barinitas con entregas puerta a puerta.</p>
+          </article>
+          <article class="rappi-kpi-card">
+            <span class="rappi-kpi-tag">Atención Humana</span>
+            <strong class="rappi-kpi-num" data-count-to="100" data-count-suffix="%">100%</strong>
+            <p class="rappi-kpi-label">Tarifa confirmada antes de despachar y seguimiento directo por WhatsApp o App.</p>
+          </article>
         </div>
 
         <div id="sponsorFilterPills" class="sponsor-filters" role="tablist" aria-label="Filtrar aliados por categoría"></div>
@@ -2268,8 +2355,18 @@
       const phoneShell = document.getElementById('phoneShell');
       const stepBtns = document.querySelectorAll('.step-btn');
       const shotPills = document.querySelectorAll('.shot-pill');
+      const stepRouteDot = document.getElementById('stepRouteDot');
+      const stepListEl = document.getElementById('rappiStepList');
       let currentIdx = 0;
       let swapTimer = null;
+
+      function syncRouteDot(idx) {
+        if (!stepRouteDot || !stepListEl) return;
+        const activeBtn = stepBtns[idx];
+        if (!activeBtn) return;
+        const y = activeBtn.offsetTop + Math.min(26, activeBtn.offsetHeight / 2) - 18;
+        stepRouteDot.style.transform = `translateY(${Math.max(0, y)}px)`;
+      }
 
       function goToSlide(nextIdx) {
         if (nextIdx === currentIdx) return;
@@ -2282,6 +2379,7 @@
           b.setAttribute('aria-selected', String(active));
         });
         shotPills.forEach(p => p.classList.toggle('active', Number(p.dataset.idx) === nextIdx));
+        syncRouteDot(nextIdx);
 
         phoneShell.classList.remove('swap-left', 'swap-right');
         void phoneShell.offsetWidth;
@@ -2295,6 +2393,39 @@
       }
       stepBtns.forEach(b => b.addEventListener('click', () => goToSlide(Number(b.dataset.idx))));
       shotPills.forEach(p => p.addEventListener('click', () => goToSlide(Number(p.dataset.idx))));
+      syncRouteDot(0);
+      window.addEventListener('resize', () => syncRouteDot(currentIdx), { passive: true });
+
+      // Rolling KPI Count-Up (prefers-reduced-motion safe)
+      (function initRappiKpis() {
+        const els = Array.from(document.querySelectorAll('[data-count-to]'));
+        if (!els.length) return;
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const paint = (el, val) => {
+          el.textContent = `${el.dataset.countPrefix || ''}${val.toLocaleString('es-VE')}${el.dataset.countSuffix || ''}`;
+        };
+        if (reduce || !('IntersectionObserver' in window)) {
+          els.forEach(el => paint(el, Number(el.dataset.countTo || 0)));
+          return;
+        }
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (!en.isIntersecting) return;
+            const el = en.target;
+            io.unobserve(el);
+            const target = Number(el.dataset.countTo || 0);
+            const t0 = performance.now();
+            const tick = now => {
+              const p = Math.min(1, (now - t0) / 680);
+              paint(el, Math.round(target * (1 - Math.pow(1 - p, 3))));
+              if (p < 1) requestAnimationFrame(tick);
+              else paint(el, target);
+            };
+            requestAnimationFrame(tick);
+          });
+        }, { threshold: 0.25 });
+        els.forEach(el => io.observe(el));
+      })();
 
       // Partner Form Switch
       const tabDriver = document.getElementById('tabDriver');
