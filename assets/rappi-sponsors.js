@@ -41,7 +41,9 @@
     title.textContent = ally.nombre;
 
     const media = ally.logo
-      ? `<div class="sp-modal-logo"><img src="${esc(ally.logo)}" alt="Logo oficial de ${esc(ally.nombre)}" width="140" height="48"></div>`
+      ? (ally.logoTipo === 'avatar'
+        ? `<div class="sp-modal-logo sp-modal-logo-avatar"><img src="${esc(ally.logo)}" alt="Logo oficial de ${esc(ally.nombre)}" width="56" height="56"></div>`
+        : `<div class="sp-modal-logo"><img src="${esc(ally.logo)}" alt="Logo oficial de ${esc(ally.nombre)}" width="140" height="48"></div>`)
       : `<div class="sp-modal-badge" aria-hidden="true">${esc(initials(ally.nombre))}</div>`;
 
     const extLink = ally.enlace
@@ -107,7 +109,7 @@
   async function initSponsors() {
     let allies = [];
     try {
-      const res = await fetch('./assets/data/aliados.json', { signal: AbortSignal.timeout(9000) });
+      const res = await fetch('./assets/data/aliados.json?v=20261214b', { signal: AbortSignal.timeout(9000) });
       if (!res.ok) return;
       const data = await res.json();
       allies = data.aliados || [];
@@ -191,7 +193,9 @@
         btn.className = 'ally-tile sponsor-card';
         const num = String(idx + 1).padStart(2, '0');
         const iconHtml = a.logo
-          ? `<span class="ally-icon ally-icon-logo"><img src="${esc(a.logo)}" alt="" width="44" height="28" loading="lazy" decoding="async"></span>`
+          ? (a.logoTipo === 'avatar'
+            ? `<span class="ally-icon ally-icon-avatar"><img src="${esc(a.logo)}" alt="" width="42" height="42" loading="lazy" decoding="async"></span>`
+            : `<span class="ally-icon ally-icon-logo"><img src="${esc(a.logo)}" alt="" width="44" height="28" loading="lazy" decoding="async"></span>`)
           : `<span class="ally-icon ally-icon-init" aria-hidden="true">${esc(initials(a.nombre))}</span>`;
         const cardCta = a.soloDino
           ? 'Ir con DinoDrivers ↗'

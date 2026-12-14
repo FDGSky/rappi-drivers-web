@@ -4,7 +4,7 @@
     if (!containers.length) return;
     let items = [];
     try {
-      const res = await fetch('./assets/data/aliados.json', { signal: AbortSignal.timeout(9000) });
+      const res = await fetch('./assets/data/aliados.json?v=20261214b', { signal: AbortSignal.timeout(9000) });
       if (!res.ok) return;
       const data = await res.json();
       items = (data.aliados || []).filter(a => a && a.activo === true && a.logo);

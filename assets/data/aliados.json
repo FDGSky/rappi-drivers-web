@@ -128,13 +128,16 @@
       "rubro": "Pizzería y pollo a la broaster",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_pizzeria_hermanos_mendoza.webp",
       "enlace": "https://www.instagram.com/hermanosmendoza.pizzeria/",
       "instagram": "@hermanosmendoza.pizzeria",
       "descripcion": "Pizzería y pollo a la broaster en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "el-patio-bistro-barinas",
@@ -142,13 +145,16 @@
       "rubro": "Restaurante / hamburguesas, pepitos, shawarma",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_el_patio_bistro_barinas.webp",
       "enlace": "https://www.instagram.com/elpatiobistrobarinas/",
       "instagram": "@elpatiobistrobarinas",
       "descripcion": "Restaurante / hamburguesas, pepitos, shawarma en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "carniceria-karnivora",
@@ -156,13 +162,16 @@
       "rubro": "Carnicería / distribuidora de carnes, pollo y cerdo",
       "categoria": "Bodegones y Alimentos",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_carniceria_karnivora.webp",
       "enlace": "https://www.instagram.com/carniceriakarnivora/",
       "instagram": "@carniceriakarnivora",
       "descripcion": "Carnicería / distribuidora de carnes, pollo y cerdo en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "burger-park",
@@ -170,13 +179,16 @@
       "rubro": "Comida rápida / hamburguesas",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_burger_park.webp",
       "enlace": "https://www.instagram.com/burgerparkbarinas/",
       "instagram": "@burgerparkbarinas",
       "descripcion": "Comida rápida / hamburguesas en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "flor-de-oro",
@@ -184,13 +196,16 @@
       "rubro": "Floristería, papelería y globos",
       "categoria": "Servicios y Otros",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_flor_de_oro.webp",
       "enlace": "https://www.instagram.com/flordeoro.ve/",
       "instagram": "@flordeoro.ve",
       "descripcion": "Floristería, papelería y globos en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "m3-motors",
@@ -198,13 +213,16 @@
       "rubro": "Repuestos y taller de motos",
       "categoria": "Motos, Auto y Ferretería",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_m3_motors.webp",
       "enlace": "https://www.instagram.com/m3motors.ve/",
       "instagram": "@m3motors.ve",
       "descripcion": "Repuestos y taller de motos en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "la-cinquena-hamburguesas",
@@ -240,13 +258,16 @@
       "rubro": "Víveres / abasto / alimentos",
       "categoria": "Panadería y Víveres",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_todo_en_abby.webp",
+      "enlace": "https://www.tiktok.com/@todoenabby",
+      "instagram": "@todoenabby",
       "descripcion": "Víveres / abasto / alimentos en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "mostri-food",
@@ -299,13 +320,16 @@
       "rubro": "Heladería / yogurt helado",
       "categoria": "Postres y Heladerías",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_yogurt_frizz.webp",
       "enlace": "https://www.instagram.com/yogurtfrizz.ve/",
       "instagram": "@yogurtfrizz.ve",
       "descripcion": "Heladería / yogurt helado en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "llano-dorado",
@@ -327,13 +351,16 @@
       "rubro": "Comida rápida / pollo y nuggets",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_nuggys_food.webp",
+      "enlace": "https://www.tiktok.com/@nuggysfood",
+      "instagram": "@nuggysfood",
       "descripcion": "Comida rápida / pollo y nuggets en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "mcdonald-s",
@@ -385,13 +412,16 @@
       "rubro": "Pizzería",
       "categoria": "Servicios y Otros",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_pizzeria_el_budare.webp",
+      "enlace": "https://www.tiktok.com/@elbudarebarinas",
+      "instagram": "@elbudarebarinas",
       "descripcion": "Pizzería en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "hatice-food",
@@ -441,13 +471,16 @@
       "rubro": "Churrería / postres (Barinas)",
       "categoria": "Postres y Heladerías",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_churros_cafe.webp",
       "enlace": "https://www.instagram.com/churroscafe_trad/",
       "instagram": "@churroscafe_trad",
       "descripcion": "Churrería / postres (Barinas) en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "moes-restaurant",
@@ -455,13 +488,16 @@
       "rubro": "Hamburguesas y perros calientes (Alto Barinas)",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Alto Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_moes_restaurant.webp",
       "enlace": "https://www.instagram.com/moesrestaurant/",
       "instagram": "@moesrestaurant",
       "descripcion": "Hamburguesas y perros calientes (Alto Barinas) en Alto Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "pizzeria-nero-kaffe",
@@ -483,13 +519,16 @@
       "rubro": "Restaurante / grill y hamburguesas (Barinas)",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_rancho_grill.webp",
+      "enlace": "https://www.tiktok.com/@ranchogrillbarinas",
+      "instagram": "@ranchogrillbarinas",
       "descripcion": "Restaurante / grill y hamburguesas (Barinas) en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "tequenos-gala",
@@ -511,13 +550,16 @@
       "rubro": "Postres / donas (Barinas)",
       "categoria": "Postres y Heladerías",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_wilmer_donuts.webp",
+      "enlace": "https://www.tiktok.com/@wilmerdonuts",
+      "instagram": "@wilmerdonuts",
       "descripcion": "Postres / donas (Barinas) en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "heladeria-la-cinquena",
@@ -581,13 +623,16 @@
       "rubro": "Restaurante / comida rápida",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_el_point_del_sazon.webp",
       "enlace": "https://www.instagram.com/elpointdelsazon/",
       "instagram": "@elpointdelsazon",
       "descripcion": "Restaurante / comida rápida en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "tortas-de-laura",
@@ -723,13 +768,16 @@
       "rubro": "Pollo asado / asador",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_paq_pocho_locos_por_el_asado.webp",
       "enlace": "https://www.instagram.com/paquepocho19/",
       "instagram": "@paquepocho19",
       "descripcion": "Pollo asado / asador en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "genesis-grill",
@@ -793,13 +841,16 @@
       "rubro": "Hamburguesas y pizzas",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "https://www.tiktok.com/@ALBIZU",
-      "instagram": "@ALBIZU",
+      "logo": "./assets/allies/ig_albizu_burger.webp",
+      "enlace": "https://www.tiktok.com/@albizuburguerbarinas",
+      "instagram": "@albizuburguerbarinas",
       "descripcion": "Hamburguesas y pizzas en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "avocados-sushi",
@@ -905,13 +956,16 @@
       "rubro": "Pizzas, parrillas y menú ejecutivo",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_chacao_restaurant.webp",
+      "enlace": "https://www.tiktok.com/@chacao.restaurant",
+      "instagram": "@chacao.restaurant",
       "descripcion": "Pizzas, parrillas y menú ejecutivo en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "relampago-burger",
@@ -975,13 +1029,16 @@
       "rubro": "Sopas, carne y cochino al barril",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_el_fogon_de_luciano.webp",
+      "enlace": "https://www.tiktok.com/@elfogondeluciano",
+      "instagram": "@elfogondeluciano",
       "descripcion": "Sopas, carne y cochino al barril en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "super-doggies",
@@ -1003,13 +1060,16 @@
       "rubro": "Cerdo al barril",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_barril_grill.webp",
+      "enlace": "https://www.tiktok.com/@barrilgrillbarinas",
+      "instagram": "@barrilgrillbarinas",
       "descripcion": "Cerdo al barril en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "pizzas-express-barinas",
@@ -1059,13 +1119,16 @@
       "rubro": "Bebidas y desgranado",
       "categoria": "Comida y Pizzerías",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_maracumango.webp",
+      "enlace": "https://www.tiktok.com/@maracumango_barinas",
+      "instagram": "@maracumango_barinas",
       "descripcion": "Bebidas y desgranado en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "parrillera-el-toro-gordito",
@@ -1117,13 +1180,16 @@
       "rubro": "Panadería y cafetería",
       "categoria": "Panadería y Víveres",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_panaderia_los_gochos.webp",
+      "enlace": "https://www.tiktok.com/@panaderialosgochos",
+      "instagram": "@panaderialosgochos",
       "descripcion": "Panadería y cafetería en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "trigo-dorado",
@@ -1145,13 +1211,16 @@
       "rubro": "Panadería, pastelería y donas",
       "categoria": "Postres y Heladerías",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_panaderos_express.webp",
       "enlace": "https://www.tiktok.com/@Panaderosexpress",
       "instagram": "@Panaderosexpress",
       "descripcion": "Panadería, pastelería y donas en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "yommy-heladeria",
@@ -1159,13 +1228,16 @@
       "rubro": "Heladería",
       "categoria": "Postres y Heladerías",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_yommy_heladeria.webp",
       "enlace": "https://www.tiktok.com/@yommyheladeria",
       "instagram": "@yommyheladeria",
       "descripcion": "Heladería en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "mantk2",
@@ -1215,13 +1287,16 @@
       "rubro": "Repostería / galletas rellenas",
       "categoria": "Postres y Heladerías",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_chio_s_cookies.webp",
+      "enlace": "https://www.tiktok.com/@chios.cookies",
+      "instagram": "@chios.cookies",
       "descripcion": "Repostería / galletas rellenas en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "donushots-barinas",
@@ -1229,13 +1304,16 @@
       "rubro": "Donas artesanales",
       "categoria": "Postres y Heladerías",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_donushots_barinas.webp",
+      "enlace": "https://www.tiktok.com/@donushots",
+      "instagram": "@donushots",
       "descripcion": "Donas artesanales en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "alimentos-los-llanos",
@@ -1243,13 +1321,16 @@
       "rubro": "Productora / distribuidora de alimentos y proteínas",
       "categoria": "Bodegones y Alimentos",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_alimentos_los_llanos.webp",
       "enlace": "https://www.instagram.com/alimentoslosllanos/",
       "instagram": "@alimentoslosllanos",
       "descripcion": "Productora / distribuidora de alimentos y proteínas en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "bodegon-la-dinastia",
@@ -1257,13 +1338,16 @@
       "rubro": "Bodegón, víveres y carnicería",
       "categoria": "Panadería y Víveres",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_bodegon_la_dinastia.webp",
       "enlace": "https://www.instagram.com/bodegonladinastia/",
       "instagram": "@bodegonladinastia",
       "descripcion": "Bodegón, víveres y carnicería en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "distribuidora-kc-grupo-kc",
@@ -1271,13 +1355,16 @@
       "rubro": "Mayorista / distribuidora",
       "categoria": "Bodegones y Alimentos",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_distribuidora_kc_grupo_kc.webp",
       "enlace": "https://www.instagram.com/kcgrupo/",
       "instagram": "@kcgrupo",
       "descripcion": "Mayorista / distribuidora en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "trago-express",
@@ -1299,13 +1386,16 @@
       "rubro": "Papas pre-fritas",
       "categoria": "Bodegones y Alimentos",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_papas_del_campo.webp",
       "enlace": "https://www.instagram.com/papasdelcampo.ve/",
       "instagram": "@papasdelcampo.ve",
       "descripcion": "Papas pre-fritas en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "distribuidora-maxiembutidos-c-a",
@@ -1473,14 +1563,16 @@
       "rubro": "Camiones / transporte pesado",
       "categoria": "Motos, Auto y Ferretería",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/sinotruk.webp",
       "enlace": "",
       "instagram": "",
       "descripcion": "Camiones / transporte pesado en Barinas.",
       "activo": false,
       "estado": "standby",
       "enDelivery": false,
-      "soloDino": true
+      "soloDino": true,
+      "logoWidth": 209,
+      "logoHeight": 68
     },
     {
       "id": "ferreagro-el-maracucho",
@@ -1502,13 +1594,15 @@
       "rubro": "Ferreagro / ferretería",
       "categoria": "Motos, Auto y Ferretería",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ferreagro_delgadillo.webp",
       "enlace": "",
       "instagram": "",
       "descripcion": "Ferreagro / ferretería en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 117,
+      "logoHeight": 88
     },
     {
       "id": "ferreadcesa",
@@ -1516,13 +1610,16 @@
       "rubro": "Ferretería y materiales de construcción",
       "categoria": "Motos, Auto y Ferretería",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_ferreadcesa.webp",
+      "enlace": "https://www.tiktok.com/@ferreadcesa",
+      "instagram": "@ferreadcesa",
       "descripcion": "Ferretería y materiales de construcción en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "pinturas-jam",
@@ -1530,13 +1627,16 @@
       "rubro": "Pinturas / ferretería",
       "categoria": "Motos, Auto y Ferretería",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_pinturas_jam.webp",
+      "enlace": "https://www.tiktok.com/@pinturasjambarinas",
+      "instagram": "@pinturasjambarinas",
       "descripcion": "Pinturas / ferretería en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "ortec-house-antonio-meza-ortec",
@@ -1544,14 +1644,17 @@
       "rubro": "Bienes raíces / construcción",
       "categoria": "Motos, Auto y Ferretería",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_ortec_house_antonio_meza_ortec.webp",
       "enlace": "https://www.instagram.com/ortec_house.ve/",
       "instagram": "@ortec_house.ve",
       "descripcion": "Bienes raíces / construcción en Barinas.",
       "activo": false,
       "estado": "standby",
       "enDelivery": false,
-      "soloDino": true
+      "soloDino": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "mundo-elec",
@@ -1559,13 +1662,16 @@
       "rubro": "Electrodomésticos",
       "categoria": "Tecnología y Hogar",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_mundo_elec.webp",
+      "enlace": "https://www.tiktok.com/@mundoelec.ve",
+      "instagram": "@mundoelec.ve",
       "descripcion": "Electrodomésticos en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "candal-tech",
@@ -1573,13 +1679,16 @@
       "rubro": "Celulares y financiamiento",
       "categoria": "Tecnología y Hogar",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_candal_tech.webp",
       "enlace": "https://www.instagram.com/candaltech.ve/",
       "instagram": "@candaltech.ve",
       "descripcion": "Celulares y financiamiento en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "cloud-store",
@@ -1597,17 +1706,20 @@
     },
     {
       "id": "driftzero",
-      "nombre": "DRIFTZERO \\",
-      "rubro": "`@DRIFTZERO \\",
-      "categoria": "Servicios y Otros",
+      "nombre": "DRIFTZERO | STUDIO",
+      "rubro": "Tienda de ropa",
+      "categoria": "Moda, Belleza y Deporte",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
-      "descripcion": "`@DRIFTZERO \\ en Barinas.",
+      "logo": "./assets/allies/ig_driftzero.webp",
+      "enlace": "https://www.tiktok.com/@driftzerostudio",
+      "instagram": "@driftzerostudio",
+      "descripcion": "Tienda de ropa urbana y streetwear en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "zafiro",
@@ -1643,13 +1755,16 @@
       "rubro": "Tienda de ropa",
       "categoria": "Moda, Belleza y Deporte",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_imperium.webp",
+      "enlace": "https://www.tiktok.com/@imperium.barinas",
+      "instagram": "@imperium.barinas",
       "descripcion": "Tienda de ropa en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": true
+      "enDelivery": true,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "tienda-de-lentes-y-gorras-mano-tengo-fe",
@@ -1671,13 +1786,16 @@
       "rubro": "Barbería",
       "categoria": "Moda, Belleza y Deporte",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_ruanos.webp",
+      "enlace": "https://www.tiktok.com/@ruanos.barberia",
+      "instagram": "@ruanos.barberia",
       "descripcion": "Barbería en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "ok-barber",
@@ -1713,13 +1831,16 @@
       "rubro": "Gimnasio",
       "categoria": "Moda, Belleza y Deporte",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_avila_gym.webp",
       "enlace": "https://www.tiktok.com/@Avilagym.ve",
       "instagram": "@Avilagym.ve",
       "descripcion": "Gimnasio en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "academia-kelly-cardenas",
@@ -1741,13 +1862,16 @@
       "rubro": "Club nocturno / eventos (C.C. Catador)",
       "categoria": "Servicios y Otros",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_el_poblado.webp",
       "enlace": "https://www.instagram.com/elpoblado.ve/",
       "instagram": "@elpoblado.ve",
       "descripcion": "Club nocturno / eventos (C.C. Catador) en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "tiquemax",
@@ -1771,13 +1895,16 @@
       "rubro": "Simulador de realidad virtual",
       "categoria": "Tecnología y Hogar",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_new_reality.webp",
+      "enlace": "https://www.tiktok.com/@newrealitybarinas",
+      "instagram": "@newrealitybarinas",
       "descripcion": "Simulador de realidad virtual en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "hotel-kactus-c-a",
@@ -1785,13 +1912,16 @@
       "rubro": "Hotel / hospedaje",
       "categoria": "Servicios y Otros",
       "ciudad": "Barinas",
-      "logo": "",
-      "enlace": "",
-      "instagram": "",
+      "logo": "./assets/allies/ig_hotel_kactus_c_a.webp",
+      "enlace": "https://www.tiktok.com/@hotelkactus1",
+      "instagram": "@hotelkactus1",
       "descripcion": "Hotel / hospedaje en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "instituto-de-formacion-andres-bello-ifab",
@@ -1799,13 +1929,15 @@
       "rubro": "Educación / idiomas y diseño gráfico",
       "categoria": "Servicios y Otros",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ifab.webp",
       "enlace": "https://www.instagram.com/ifabbarinas/",
       "instagram": "@ifabbarinas",
       "descripcion": "Educación / idiomas y diseño gráfico en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 208,
+      "logoHeight": 88
     },
     {
       "id": "veterinaria-ana-martinez",
@@ -1856,13 +1988,16 @@
       "rubro": "Centro comercial",
       "categoria": "Servicios y Otros",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_c_c_los_corrales.webp",
       "enlace": "https://www.instagram.com/cc.loscorrales/",
       "instagram": "@cc.loscorrales",
       "descripcion": "Centro comercial en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "jelions",
@@ -1912,13 +2047,16 @@
       "rubro": "Medio / portal regional",
       "categoria": "Medios y Portales",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_epa_barinas.webp",
       "enlace": "https://www.instagram.com/epabarinas/",
       "instagram": "@epabarinas",
       "descripcion": "Medio / portal regional en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "barinas-tendencias",
@@ -1926,13 +2064,16 @@
       "rubro": "Medio / portal regional",
       "categoria": "Medios y Portales",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_barinas_tendencias.webp",
       "enlace": "https://www.instagram.com/barinas.tendencias/",
       "instagram": "@barinas.tendencias",
       "descripcion": "Medio / portal regional en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "el-chiguirito-ve",
@@ -1940,13 +2081,16 @@
       "rubro": "Medio / portal regional",
       "categoria": "Medios y Portales",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_el_chiguirito_ve.webp",
       "enlace": "https://www.instagram.com/elchiguiritove/",
       "instagram": "@elchiguiritove",
       "descripcion": "Medio / portal regional en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "soy-barinas",
@@ -1954,13 +2098,16 @@
       "rubro": "Medio / portal regional",
       "categoria": "Medios y Portales",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_soy_barinas.webp",
       "enlace": "https://www.instagram.com/soybarinass/",
       "instagram": "@soybarinass",
       "descripcion": "Medio / portal regional en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "lo-vendes-facil",
@@ -1982,13 +2129,16 @@
       "rubro": "Centro comercial",
       "categoria": "Centros Comerciales",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_c_c_cima.webp",
       "enlace": "https://www.instagram.com/cccimabarinas/",
       "instagram": "@cccimabarinas",
       "descripcion": "Centro comercial en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "c-c-el-dorado",
@@ -1996,13 +2146,16 @@
       "rubro": "Centro comercial",
       "categoria": "Centros Comerciales",
       "ciudad": "Barinas",
-      "logo": "",
+      "logo": "./assets/allies/ig_c_c_el_dorado.webp",
       "enlace": "https://www.instagram.com/ccdoradobarinas/",
       "instagram": "@ccdoradobarinas",
       "descripcion": "Centro comercial en Barinas.",
       "activo": false,
       "estado": "standby",
-      "enDelivery": false
+      "enDelivery": false,
+      "logoWidth": 160,
+      "logoHeight": 160,
+      "logoTipo": "avatar"
     },
     {
       "id": "c-c-catador",
