@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/rappi-sub.css">
+  <link rel="stylesheet" href="./assets/rappi-sub.css?v=20261214">
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
@@ -262,7 +262,7 @@
     </div>
   </footer>
 
-  <script src="./assets/rappi-common.js"></script>
+  <script src="./assets/rappi-common.js?v=20261214"></script>
   <script>
     (function () {
       const WA = '584221808998';
@@ -331,7 +331,7 @@
       tabs.forEach(b => b.addEventListener('click', () => selectTab(b.dataset.service)));
       selectTab('Mandadito');
 
-      document.getElementById('mandaditoForm').addEventListener('submit', e => {
+      document.getElementById('mForm').addEventListener('submit', e => {
         e.preventDefault();
         if (svc === 'Traslado') { window.open(DINO, '_blank', 'noopener,noreferrer'); return; }
         const loc = mLoc.value.trim();
@@ -387,7 +387,7 @@ Quedo atento para indicarles qué deseo pedir.`;
       });
     })();
   </script>
-  <script src="./assets/rappi-map.js" defer></script>
-  <script src="./assets/rappi-sponsors.js" defer></script>
+  <script src="./assets/rappi-map.js?v=20261214" defer></script>
+  <script src="./assets/rappi-sponsors.js?v=20261214" defer></script>
 </body>
 </html>
